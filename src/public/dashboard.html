@@ -1,0 +1,452 @@
+<!-- public/dashboard.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard de Transcripciones</title>
+  <script src="/socket.io/socket.io.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .header {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .header h1 {
+      color: #667eea;
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .stat-card {
+      flex: 1;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .stat-card .label {
+      font-size: 0.9em;
+      opacity: 0.9;
+      margin-bottom: 5px;
+    }
+
+    .stat-card .value {
+      font-size: 2em;
+      font-weight: bold;
+    }
+
+    .controls {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .controls button {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .controls button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .controls button:active {
+      transform: translateY(0);
+    }
+
+    .controls button.danger {
+      background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+    }
+
+    .controls button.danger:hover {
+      box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+    }
+
+    .status-indicator {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #4caf50;
+      animation: pulse 2s infinite;
+    }
+
+    .status-indicator.disconnected {
+      background: #f44336;
+      animation: none;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.5;
+      }
+    }
+
+    .transcriptions {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      min-height: 400px;
+    }
+
+    .transcriptions h2 {
+      color: #333;
+      margin-bottom: 20px;
+      font-size: 1.8em;
+    }
+
+    .transcription-item {
+      background: #f8f9fa;
+      border-left: 4px solid #667eea;
+      padding: 20px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      animation: slideIn 0.3s ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .transcription-item:hover {
+      transform: translateX(5px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .transcription-item.error {
+      border-left-color: #f44336;
+      background: #ffebee;
+    }
+
+    .transcription-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .transcription-id {
+      font-size: 0.85em;
+      color: #666;
+      font-family: 'Courier New', monospace;
+    }
+
+    .transcription-timestamp {
+      font-size: 0.85em;
+      color: #999;
+    }
+
+    .transcription-duration {
+      display: inline-block;
+      background: #667eea;
+      color: white;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 0.8em;
+      margin-left: 10px;
+    }
+
+    .transcription-text {
+      color: #333;
+      line-height: 1.6;
+      font-size: 1.1em;
+      margin-top: 10px;
+    }
+
+    .transcription-error {
+      color: #f44336;
+      font-weight: 500;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #999;
+    }
+
+    .empty-state svg {
+      width: 100px;
+      height: 100px;
+      margin-bottom: 20px;
+      opacity: 0.5;
+    }
+
+    .empty-state h3 {
+      font-size: 1.5em;
+      margin-bottom: 10px;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: #999;
+    }
+
+    .spinner {
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid #667eea;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 20px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🎤 Dashboard de Transcripciones</h1>
+      <div class="stats">
+        <div class="stat-card">
+          <div class="label">Total Transcripciones</div>
+          <div class="value" id="total-count">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Exitosas</div>
+          <div class="value" id="success-count">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Errores</div>
+          <div class="value" id="error-count">0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button onclick="refreshData()">🔄 Actualizar</button>
+      <button class="danger" onclick="clearHistory()">🗑️ Limpiar Historial</button>
+      <div class="status">
+        <div class="status-indicator" id="status-indicator"></div>
+        <span id="status-text">Conectado</span>
+      </div>
+    </div>
+
+    <div class="transcriptions">
+      <h2>Transcripciones Recientes</h2>
+      <div id="transcriptions-list">
+        <div class="loading">
+          <div class="spinner"></div>
+          <p>Conectando al servidor...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const socket = io();
+    let transcriptions = [];
+
+    // Conectar al servidor
+    socket.on('connect', () => {
+      console.log('✅ Conectado al servidor');
+      updateStatus(true);
+    });
+
+    socket.on('disconnect', () => {
+      console.log('❌ Desconectado del servidor');
+      updateStatus(false);
+    });
+
+    // Recibir historial inicial
+    socket.on('transcriptions:history', (data) => {
+      console.log('📥 Historial recibido:', data.count, 'transcripciones');
+      transcriptions = data.transcriptions;
+      renderTranscriptions();
+      updateStats();
+    });
+
+    // Nueva transcripción
+    socket.on('transcription:new', (transcription) => {
+      console.log('🆕 Nueva transcripción:', transcription.id);
+      transcriptions.unshift(transcription);
+      renderTranscriptions();
+      updateStats();
+      
+      // Notificación de escritorio
+      if ('Notification' in window && Notification.permission === 'granted') {
+        new Notification('Nueva transcripción', {
+          body: transcription.text.substring(0, 100) + '...',
+          icon: '🎤'
+        });
+      }
+    });
+
+    // Error en transcripción
+    socket.on('transcription:error', (transcription) => {
+      console.log('❌ Error en transcripción:', transcription.id);
+      transcriptions.unshift(transcription);
+      renderTranscriptions();
+      updateStats();
+    });
+
+    // Historial limpiado
+    socket.on('transcriptions:cleared', () => {
+      console.log('🗑️ Historial limpiado');
+      transcriptions = [];
+      renderTranscriptions();
+      updateStats();
+    });
+
+    function updateStatus(connected) {
+      const indicator = document.getElementById('status-indicator');
+      const text = document.getElementById('status-text');
+      
+      if (connected) {
+        indicator.classList.remove('disconnected');
+        text.textContent = 'Conectado';
+      } else {
+        indicator.classList.add('disconnected');
+        text.textContent = 'Desconectado';
+      }
+    }
+
+    function updateStats() {
+      const total = transcriptions.length;
+      const success = transcriptions.filter(t => t.status === 'success').length;
+      const errors = transcriptions.filter(t => t.status === 'error').length;
+
+      document.getElementById('total-count').textContent = total;
+      document.getElementById('success-count').textContent = success;
+      document.getElementById('error-count').textContent = errors;
+    }
+
+    function renderTranscriptions() {
+      const container = document.getElementById('transcriptions-list');
+      
+      if (transcriptions.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+              <line x1="12" y1="19" x2="12" y2="23"></line>
+              <line x1="8" y1="23" x2="16" y2="23"></line>
+            </svg>
+            <h3>No hay transcripciones aún</h3>
+            <p>Las transcripciones aparecerán aquí en tiempo real</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = transcriptions.map(t => {
+        const date = new Date(t.timestamp);
+        const timeStr = date.toLocaleTimeString('es-BO');
+        const dateStr = date.toLocaleDateString('es-BO');
+        
+        return `
+          <div class="transcription-item ${t.status === 'error' ? 'error' : ''}">
+            <div class="transcription-header">
+              <span class="transcription-id">${t.id}</span>
+              <span class="transcription-timestamp">
+                ${dateStr} ${timeStr}
+                ${t.duration ? `<span class="transcription-duration">${t.duration}ms</span>` : ''}
+              </span>
+            </div>
+            <div class="transcription-text ${t.status === 'error' ? 'transcription-error' : ''}">
+              ${t.status === 'success' ? t.text : `Error: ${t.error}`}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function refreshData() {
+      console.log('🔄 Solicitando actualización...');
+      socket.emit('transcriptions:request');
+    }
+
+    async function clearHistory() {
+      if (!confirm('¿Estás seguro de que quieres limpiar todo el historial?')) {
+        return;
+      }
+
+      try {
+        const response = await fetch('/transcriptions', {
+          method: 'DELETE'
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+          console.log('✅ Historial limpiado');
+        }
+      } catch (error) {
+        console.error('❌ Error al limpiar historial:', error);
+        alert('Error al limpiar el historial');
+      }
+    }
+
+    // Solicitar permisos de notificación
+    if ('Notification' in window && Notification.permission === 'default') {
+      Notification.requestPermission();
+    }
+  </script>
+</body>
+</html>

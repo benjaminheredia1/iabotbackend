@@ -1,0 +1,431 @@
+{
+  "serverId": "unknown",
+  "createdAt": "2025-12-30T19:42:25.768Z",
+  "lastActivity": "2025-12-31T19:22:34.094Z",
+  "translations": [
+    {
+      "id": "trans_1767123745768_abalfenha",
+      "timestamp": "2025-12-30T19:42:25.768Z",
+      "audioReceived": true,
+      "audioSize": 932674,
+      "transcription": "1, 2, 3\n No te preocupes ahora\n Mmm... que raro\n Eso ya es de la credencial en la que yo lo estoy poniendo\n Dice el usuario bloqueado, dice el?",
+      "processingTime": 4279
+    },
+    {
+      "id": "trans_1767123801498_gmzv23ter",
+      "timestamp": "2025-12-30T19:43:21.498Z",
+      "audioReceived": true,
+      "audioSize": 1079284,
+      "transcription": "agregame 2 viki chicken\n Gracias.",
+      "processingTime": 4931
+    },
+    {
+      "id": "trans_1767123869904_4bgujuiuw",
+      "timestamp": "2025-12-30T19:44:29.904Z",
+      "audioReceived": true,
+      "audioSize": 1132922,
+      "transcription": "combo mega sticker 2.0\n esta que me fue de la de la cena de la línea. ¿Ya probaste con la cámara de la base de la pregunta?",
+      "processingTime": 5507
+    },
+    {
+      "id": "trans_1767123917930_oeylqbx6w",
+      "timestamp": "2025-12-30T19:45:17.930Z",
+      "audioReceived": true,
+      "audioSize": 893988,
+      "transcription": "el carrito\n esta que me fue de la de la cena de la línea\n ya probaste con la cámara",
+      "processingTime": 3693
+    },
+    {
+      "id": "trans_1767123957538_4oc5lpy4d",
+      "timestamp": "2025-12-30T19:45:57.538Z",
+      "audioReceived": true,
+      "audioSize": 810444,
+      "transcription": "Limpia el carrito.",
+      "processingTime": 3468
+    },
+    {
+      "id": "trans_1767124081199_05ac97uax",
+      "timestamp": "2025-12-30T19:48:01.199Z",
+      "audioReceived": true,
+      "audioSize": 1012318,
+      "transcription": "limpiar carritos\n Gracias.",
+      "processingTime": 10261
+    },
+    {
+      "id": "trans_1767124205567_u3ae7uddk",
+      "timestamp": "2025-12-30T19:50:05.567Z",
+      "audioReceived": true,
+      "audioSize": 952828,
+      "transcription": "Dame 10 piezas de nuggets de pollo\n Una vez que te conectas a nuestro clip como DSG\n Te habilita el menú de los focos\n Te lo...\n Te lo...\n Por tus piezas no va a agarrar 10\n Igual lo que tiene...\n Solo un sopengo dice, dame 10 piezas de...\n Acá subí en el 10 pedazos nomás\n O querés 10 nodos de focos...\n Literalmente el menú...\n Literalmente el menú dice 10",
+      "processingTime": 6505
+    },
+    {
+      "id": "trans_1767125456278_vws1zulum",
+      "timestamp": "2025-12-30T20:10:56.278Z",
+      "audioReceived": true,
+      "audioSize": 129940,
+      "transcription": "Dame Don't Beat King Chicken",
+      "processingTime": 3366
+    },
+    {
+      "id": "trans_1767125467990_pb0ou1213",
+      "timestamp": "2025-12-30T20:11:07.990Z",
+      "audioReceived": true,
+      "audioSize": 135060,
+      "transcription": "Dame dos Big King Chicken",
+      "processingTime": 3324
+    },
+    {
+      "id": "trans_1767125490794_9nkftbmef",
+      "timestamp": "2025-12-30T20:11:30.794Z",
+      "audioReceived": true,
+      "audioSize": 157140,
+      "transcription": "Dame tres Wofford Juniors.",
+      "processingTime": 3468
+    },
+    {
+      "id": "trans_1767125505704_z6hf3abs7",
+      "timestamp": "2025-12-30T20:11:45.704Z",
+      "audioReceived": true,
+      "audioSize": 150420,
+      "transcription": "Dame dos, doble, worker jr.",
+      "processingTime": 3385
+    },
+    {
+      "id": "trans_1767125577891_u06akuhxp",
+      "timestamp": "2025-12-30T20:12:57.891Z",
+      "audioReceived": true,
+      "audioSize": 119700,
+      "transcription": "Dame tres combo napolitano.",
+      "processingTime": 3337
+    },
+    {
+      "id": "trans_1767125590675_cnfxh5hj5",
+      "timestamp": "2025-12-30T20:13:10.675Z",
+      "audioReceived": true,
+      "audioSize": 145300,
+      "transcription": "Dame tres combo napolitanos.",
+      "processingTime": 3348
+    },
+    {
+      "id": "trans_1767125608014_us03gk1kj",
+      "timestamp": "2025-12-30T20:13:28.015Z",
+      "audioReceived": true,
+      "audioSize": 140820,
+      "transcription": "Dame tres combo napolitana.",
+      "processingTime": 3343
+    },
+    {
+      "id": "trans_1767125656238_1lqviwvjb",
+      "timestamp": "2025-12-30T20:14:16.238Z",
+      "audioReceived": true,
+      "audioSize": 125780,
+      "transcription": "Limpi il carbitto.",
+      "processingTime": 3348
+    },
+    {
+      "id": "trans_1767125665314_begps52z1",
+      "timestamp": "2025-12-30T20:14:25.314Z",
+      "audioReceived": true,
+      "audioSize": 94100,
+      "transcription": "Limpia el carrito.",
+      "processingTime": 3352
+    },
+    {
+      "id": "trans_1767125763918_lfwvz0dxe",
+      "timestamp": "2025-12-30T20:16:03.918Z",
+      "audioReceived": true,
+      "audioSize": 131220,
+      "transcription": "Dame un como beckum kim dole.",
+      "processingTime": 3688
+    },
+    {
+      "id": "trans_1767125778714_elfj3kx5f",
+      "timestamp": "2025-12-30T20:16:18.714Z",
+      "audioReceived": true,
+      "audioSize": 148180,
+      "transcription": "Dame un combo Bacon King doble.",
+      "processingTime": 3690
+    },
+    {
+      "id": "trans_1767125788191_nn3vn1meq",
+      "timestamp": "2025-12-30T20:16:28.191Z",
+      "audioReceived": true,
+      "audioSize": 52180,
+      "transcription": "Limpiar carrito.",
+      "processingTime": 3678
+    },
+    {
+      "id": "trans_1767125806542_esaf5cczh",
+      "timestamp": "2025-12-30T20:16:46.542Z",
+      "audioReceived": true,
+      "audioSize": 122900,
+      "transcription": "um",
+      "processingTime": 3644
+    },
+    {
+      "id": "trans_1767125815117_3pqb8if59",
+      "timestamp": "2025-12-30T20:16:55.117Z",
+      "audioReceived": true,
+      "audioSize": 77460,
+      "transcription": "I'm made of self-dreams.",
+      "processingTime": 3710
+    },
+    {
+      "id": "trans_1767125834750_j6fekzzx6",
+      "timestamp": "2025-12-30T20:17:14.750Z",
+      "audioReceived": true,
+      "audioSize": 137940,
+      "transcription": "Dame dos chesburguers.",
+      "processingTime": 3689
+    },
+    {
+      "id": "trans_1767125846861_u3hmzxfcm",
+      "timestamp": "2025-12-30T20:17:26.861Z",
+      "audioReceived": true,
+      "audioSize": 96020,
+      "transcription": "Dame dos chistes.",
+      "processingTime": 3680
+    },
+    {
+      "id": "trans_1767126130032_9hu4cxbws",
+      "timestamp": "2025-12-30T20:22:10.032Z",
+      "audioReceived": true,
+      "audioSize": 158420,
+      "transcription": "I want a big team",
+      "processingTime": 3663
+    },
+    {
+      "id": "trans_1767126162412_bvbuni639",
+      "timestamp": "2025-12-30T20:22:42.412Z",
+      "audioReceived": true,
+      "audioSize": 154580,
+      "transcription": "I want a big king chicken and a double American chicken",
+      "processingTime": 3408
+    },
+    {
+      "id": "trans_1767126223746_f51iuw8xr",
+      "timestamp": "2025-12-30T20:23:43.746Z",
+      "audioReceived": true,
+      "audioSize": 58260,
+      "transcription": "Get on a bacon chicken",
+      "processingTime": 3629
+    },
+    {
+      "id": "trans_1767126249573_4ia1g1jkc",
+      "timestamp": "2025-12-30T20:24:09.573Z",
+      "audioReceived": true,
+      "audioSize": 178580,
+      "transcription": "Okay, listen motherfucker, I won a double Whopper Junior.",
+      "processingTime": 4655
+    },
+    {
+      "id": "trans_1767126268604_j3cr59hau",
+      "timestamp": "2025-12-30T20:24:28.604Z",
+      "audioReceived": true,
+      "audioSize": 112020,
+      "transcription": "¿Qué es lo que nos queda?",
+      "processingTime": 4579
+    },
+    {
+      "id": "trans_1767126280182_ttmhucmzj",
+      "timestamp": "2025-12-30T20:24:40.182Z",
+      "audioReceived": true,
+      "audioSize": 124500,
+      "transcription": "Quiero una junior...",
+      "processingTime": 4727
+    },
+    {
+      "id": "trans_1767126315705_ezj60qpwi",
+      "timestamp": "2025-12-30T20:25:15.705Z",
+      "audioReceived": true,
+      "audioSize": 99860,
+      "transcription": "-",
+      "processingTime": 4450
+    },
+    {
+      "id": "trans_1767126373634_nyigulmcc",
+      "timestamp": "2025-12-30T20:26:13.634Z",
+      "audioReceived": true,
+      "audioSize": 96020,
+      "transcription": "Dame dos ojos napolichanas.",
+      "processingTime": 4629
+    },
+    {
+      "id": "trans_1767126402675_km4nnzpy9",
+      "timestamp": "2025-12-30T20:26:42.675Z",
+      "audioReceived": true,
+      "audioSize": 134740,
+      "transcription": "Dame un combo, Napolitana.",
+      "processingTime": 4567
+    },
+    {
+      "id": "trans_1767126427011_y5b6cf6qf",
+      "timestamp": "2025-12-30T20:27:07.011Z",
+      "audioReceived": true,
+      "audioSize": 113620,
+      "transcription": "I want a combo Napolitana.",
+      "processingTime": 4555
+    },
+    {
+      "id": "trans_1767126483666_fwk8fescx",
+      "timestamp": "2025-12-30T20:28:03.666Z",
+      "audioReceived": true,
+      "audioSize": 81300,
+      "transcription": "Quiero un combo napoletano.",
+      "processingTime": 4554
+    },
+    {
+      "id": "trans_1767126496229_sfwv41ced",
+      "timestamp": "2025-12-30T20:28:16.229Z",
+      "audioReceived": true,
+      "audioSize": 127060,
+      "transcription": "Quiero dos combos napolitanos.",
+      "processingTime": 4592
+    },
+    {
+      "id": "trans_1767126526177_ddpuycz2u",
+      "timestamp": "2025-12-30T20:28:46.177Z",
+      "audioReceived": true,
+      "audioSize": 157140,
+      "transcription": "Pierdos con voz napolitana",
+      "processingTime": 4595
+    },
+    {
+      "id": "trans_1767126543872_iqh32lchv",
+      "timestamp": "2025-12-30T20:29:03.872Z",
+      "audioReceived": true,
+      "audioSize": 146900,
+      "transcription": "Quiero dos combos napolitana.",
+      "processingTime": 4569
+    },
+    {
+      "id": "trans_1767126564290_tl6ye67gc",
+      "timestamp": "2025-12-30T20:29:24.290Z",
+      "audioReceived": true,
+      "audioSize": 143700,
+      "transcription": "Quiero dos combos napolitanos.",
+      "processingTime": 4542
+    },
+    {
+      "id": "trans_1767188937037_2x5prj61h",
+      "timestamp": "2025-12-31T13:48:57.038Z",
+      "audioReceived": true,
+      "audioSize": 735368,
+      "transcription": "That's what was the problem, because we could say \"I'm not going to do 15, I'm going to do 30, or I'm going to do 40 or 50\".\n Well, I don't know how many fields are, but they say it's all in 90 minutes.\n Obviously, they can see if they decide or not, but it's an algorithm, so what we're doing is we're breaking our algorithm, and that's what we're trying to do.",
+      "processingTime": 3358
+    },
+    {
+      "id": "trans_1767190233586_k48mip2gv",
+      "timestamp": "2025-12-31T14:10:33.586Z",
+      "audioReceived": true,
+      "audioSize": 85192,
+      "transcription": "I'm the king chicken.",
+      "processingTime": 2190
+    },
+    {
+      "id": "trans_1767190274785_tbgjhxo7w",
+      "timestamp": "2025-12-31T14:11:14.786Z",
+      "audioReceived": true,
+      "audioSize": 62760,
+      "transcription": "BITKIN CHICKEN",
+      "processingTime": 1977
+    },
+    {
+      "id": "trans_1767190331201_rw3nhbgp0",
+      "timestamp": "2025-12-31T14:12:11.201Z",
+      "audioReceived": true,
+      "audioSize": 135578,
+      "transcription": "I want a big king chicken",
+      "processingTime": 2512
+    },
+    {
+      "id": "trans_1767199723540_hep5gn9ve",
+      "timestamp": "2025-12-31T16:48:43.540Z",
+      "audioReceived": true,
+      "audioSize": 116074,
+      "transcription": "Dame dos combo napolitana.",
+      "processingTime": 2050
+    },
+    {
+      "id": "trans_1767201820820_uesyfi86q",
+      "timestamp": "2025-12-31T17:23:40.820Z",
+      "audioReceived": true,
+      "audioSize": 82916,
+      "transcription": "2 combo napolitana",
+      "processingTime": 2158
+    },
+    {
+      "id": "trans_1767202648560_606vems0x",
+      "timestamp": "2025-12-31T17:37:28.560Z",
+      "audioReceived": true,
+      "audioSize": 87466,
+      "transcription": "Do-Combo Napolitana",
+      "processingTime": 1848
+    },
+    {
+      "id": "trans_1767202660871_fib7d0giw",
+      "timestamp": "2025-12-31T17:37:40.871Z",
+      "audioReceived": true,
+      "audioSize": 110222,
+      "transcription": "Agregame 2 combo napolitana",
+      "processingTime": 1860
+    },
+    {
+      "id": "trans_1767205423561_65qwg1lo4",
+      "timestamp": "2025-12-31T18:23:43.561Z",
+      "audioReceived": true,
+      "audioSize": 101446,
+      "transcription": "Name 2 combo napolitana",
+      "processingTime": 2206
+    },
+    {
+      "id": "trans_1767205454136_w1556xsc1",
+      "timestamp": "2025-12-31T18:24:14.136Z",
+      "audioReceived": true,
+      "audioSize": 92018,
+      "transcription": "Dos gumbos, Napolita.",
+      "processingTime": 2188
+    },
+    {
+      "id": "trans_1767205474570_xj4tf0i57",
+      "timestamp": "2025-12-31T18:24:34.570Z",
+      "audioReceived": true,
+      "audioSize": 152158,
+      "transcription": "2 Combos Napolitanas",
+      "processingTime": 2170
+    },
+    {
+      "id": "trans_1767205494753_badcek66x",
+      "timestamp": "2025-12-31T18:24:54.753Z",
+      "audioReceived": true,
+      "audioSize": 64062,
+      "transcription": "carrito",
+      "processingTime": 2134
+    },
+    {
+      "id": "trans_1767205509822_0xmw8hg0x",
+      "timestamp": "2025-12-31T18:25:09.822Z",
+      "audioReceived": true,
+      "audioSize": 121926,
+      "transcription": "Dame dos combos napolitana.",
+      "processingTime": 2216
+    },
+    {
+      "id": "trans_1767208940366_62w185s6q",
+      "timestamp": "2025-12-31T19:22:20.366Z",
+      "audioReceived": true,
+      "audioSize": 82266,
+      "transcription": "2 piquing chicken",
+      "processingTime": 1916
+    },
+    {
+      "id": "trans_1767208954094_es04qgnct",
+      "timestamp": "2025-12-31T19:22:34.094Z",
+      "audioReceived": true,
+      "audioSize": 83566,
+      "transcription": "2 combo napolitano",
+      "processingTime": 1830
+    }
+  ]
+}
