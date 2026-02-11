@@ -1,7 +1,6 @@
 // /src/nlp.ts
 import { ProductResult } from './interfaces.js'
-import { GramarVerification } from './gramarVerification.js'
-import Trusthub from 'twilio/lib/rest/Trusthub.js'
+import { GramarVerification } from './grammarVerification.js'
 export class NLP {
   private productVariations: Map<string, Set<string>> = new Map()
   private secondaryNames: Map<string, Set<string>> = new Map()

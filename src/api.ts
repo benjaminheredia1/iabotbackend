@@ -86,9 +86,9 @@ export class APIs {
     return formData;
   }
 
-  private parseWhisperResponse(response: WhisperResponse): string {
+  private parseWhisperResponse(response: WhisperResponse | string): string {
     // Whisper.cpp generalmente retorna { text: "..." }
-    if (response && typeof response.text === 'string') {
+    if (typeof response !== 'string' && response && typeof response.text === 'string') {
       return response.text.trim();
     }
 

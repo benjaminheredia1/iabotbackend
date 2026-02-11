@@ -295,7 +295,7 @@ enumPeople(items: ProductResult[]): ProductResult[] {
    * @returns true si la palabra existe en secondaryNames
    */
   private isSecondaryName(word: string): boolean {
-    for (const [key, variations] of this.secondaryNames) {
+    for (const [, variations] of this.secondaryNames) {
       for (const variation of variations) {
         if (variation.toLowerCase() === word.toLowerCase()) {
           return true
