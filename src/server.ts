@@ -158,7 +158,7 @@ export class MainServer {
 
     // Dashboard
     this.app.get('/dashboard', (_req: Request, res: Response) => {
-      res.sendFile(path.join(__dirname, 'public', 'dashboard.html'));
+      res.sendFile(path.join(__dirname, '../public', 'dashboard.html'));
     });
 
     // 404 handler
