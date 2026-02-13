@@ -62,7 +62,13 @@ export class MainServer {
       throw new Error('MainServer: faltan dependencias (nlp | historyService) para configurar rutas');
     }
 
-    this.app.use('/api', createApiRouter(this.nlp, this.whisperService, this.historyService, this.socketService));
+    // Rutas principales (mount en /api)
+    const apiRouter = createApiRouter(this.nlp, this.whisperService, this.historyService, this.socketService);
+    this.app.use('/api', apiRouter);
+
+    // Alias por compatibilidad: exponer endpoints clave también en la raíz
+    // así `POST /transcribe` funciona como `/api/transcribe`.
+    this.app.use('/', apiRouter);
   }
 
   public async start(port: number): Promise<void> {

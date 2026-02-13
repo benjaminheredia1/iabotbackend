@@ -1,0 +1,79 @@
+{
+  "serverId": "my-server-1",
+  "createdAt": "2026-02-13T14:33:04.161Z",
+  "lastActivity": "2026-02-13T14:39:28.966Z",
+  "translations": [
+    {
+      "id": "trans_1770993184161",
+      "timestamp": "2026-02-13T14:33:04.161Z",
+      "audioReceived": true,
+      "audioSize": 352078,
+      "transcription": "And so, my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
+      "processingTime": 2341
+    },
+    {
+      "id": "trans_1770993242800",
+      "timestamp": "2026-02-13T14:34:02.800Z",
+      "audioReceived": true,
+      "audioSize": 352078,
+      "transcription": "And so, my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
+      "processingTime": 1651
+    },
+    {
+      "id": "trans_1770993353000",
+      "timestamp": "2026-02-13T14:35:53.000Z",
+      "audioReceived": true,
+      "audioSize": 352078,
+      "transcription": "And so, my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
+      "processingTime": 1721
+    },
+    {
+      "id": "trans_1770993365232",
+      "timestamp": "2026-02-13T14:36:05.232Z",
+      "audioReceived": true,
+      "audioSize": 352078,
+      "transcription": "And so, my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
+      "processingTime": 1629
+    },
+    {
+      "id": "trans_1770993373514",
+      "timestamp": "2026-02-13T14:36:13.514Z",
+      "audioReceived": true,
+      "audioSize": 352078,
+      "transcription": "And so, my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
+      "processingTime": 1563
+    },
+    {
+      "id": "trans_1770993540934",
+      "timestamp": "2026-02-13T14:39:00.934Z",
+      "audioReceived": true,
+      "audioSize": 352078,
+      "transcription": "Y así, mis amersos, no le digan lo que su país puede hacer para ti, le digan lo que puede hacer para su país.",
+      "processingTime": 1957
+    },
+    {
+      "id": "trans_1770993549307",
+      "timestamp": "2026-02-13T14:39:09.307Z",
+      "audioReceived": true,
+      "audioSize": 352078,
+      "transcription": "Y así, mis amersos, no le digan lo que su país puede hacer para ti, le digan lo que puede hacer para su país.",
+      "processingTime": 1679
+    },
+    {
+      "id": "trans_1770993555539",
+      "timestamp": "2026-02-13T14:39:15.539Z",
+      "audioReceived": true,
+      "audioSize": 352078,
+      "transcription": "Y así, mis amersos, no le digan lo que su país puede hacer para ti, le digan lo que puede hacer para su país.",
+      "processingTime": 1663
+    },
+    {
+      "id": "trans_1770993568966",
+      "timestamp": "2026-02-13T14:39:28.966Z",
+      "audioReceived": true,
+      "audioSize": 352078,
+      "transcription": "And so, my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
+      "processingTime": 1560
+    }
+  ]
+}

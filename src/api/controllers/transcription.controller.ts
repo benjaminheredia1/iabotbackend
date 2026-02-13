@@ -47,8 +47,10 @@ export class TranscriptionController {
     const phone = String(req.body.phone || '00000000'); // Vital para el contexto del NLP
 
     try {
-      // 1. Transcribir audio
-      const text = await this.whisper.transcribe(audioBuffer);
+      // 1. Transcribir audio (aceptamos parámetros opcionales desde la petición)
+      const lang = String(req.body.language || req.query.language || '').trim() || undefined;
+      const temp = req.body.temperature || req.body.temperatura || req.query.temperature || undefined;
+      const text = await this.whisper.transcribe(audioBuffer, { language: lang, temperature: temp });
       const processingTime = Date.now() - startTime;
 
       if (!text) {

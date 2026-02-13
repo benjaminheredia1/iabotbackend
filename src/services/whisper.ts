@@ -22,11 +22,11 @@ export class WhisperService {
   /**
    * Método principal: Envía el buffer de audio al motor Whisper.
    */
-  public async transcribe(audioBuffer: Buffer): Promise<string> {
+  public async transcribe(audioBuffer: Buffer, opts?: { language?: string; temperature?: string | number; }): Promise<string> {
     this.validateBuffer(audioBuffer);
 
     try {
-      const formData = this.buildFormData(audioBuffer);
+      const formData = this.buildFormData(audioBuffer, opts);
       
       // Enviamos a /inference (asegúrate que tu contenedor Whisper use este endpoint)
       const { data } = await this.client.post<WhisperResponse>('/inference', formData, {
@@ -53,19 +53,21 @@ export class WhisperService {
   /**
    * Construye el cuerpo multipart/form-data.
    */
-  private buildFormData(buffer: Buffer): FormData {
+  private buildFormData(buffer: Buffer, opts?: { language?: string; temperature?: string | number; }): FormData {
     const form = new FormData();
     form.append('file', buffer, {
       filename: 'audio.wav',
       contentType: 'audio/wav'
     });
     
-    // Parámetros de precisión
-    form.append('temperature', '0.0'); // 0.0 es más preciso, valores altos son más "creativos"
+    // Parámetros de precisión (permitimos override vía opts)
+    const temperature = (opts && opts.temperature) ? String(opts.temperature) : '0.0';
+    form.append('temperature', temperature); // 0.0 es más preciso
     form.append('response_format', 'json');
-    
-    // Si necesitas forzar el idioma español, descomenta esta línea:
-    // form.append('language', 'es'); 
+
+    if (opts && opts.language) {
+      form.append('language', String(opts.language));
+    }
 
     return form;
   }
