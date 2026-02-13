@@ -1,0 +1,60 @@
+// /src/api/routes.ts
+import { Router } from 'express';
+import multer from 'multer';
+import express from 'express';
+
+// Importación de Controladores y Servicios
+import { TranscriptionController } from './controllers/transcription.controller';
+import { WhisperService } from '../services/whisper';
+import { SocketService } from '../services/socket.service';
+import { HistoryService } from '../services/history.service';
+import { NLP } from '../core/nlp';
+
+/**
+ * Fabrica el enrutador de la API inyectando todas las dependencias necesarias.
+ */
+export const createApiRouter = (
+  nlp: NLP,
+  whisper: WhisperService,
+  history: HistoryService,
+  socket: SocketService
+): Router => {
+  const router = Router();
+
+  // Inyectamos las 4 dependencias en el controlador
+  const controller = new TranscriptionController(nlp, whisper, history, socket);
+
+  // Configuración de Multer para archivos (Multipart)
+  const upload = multer({
+    storage: multer.memoryStorage(),
+    limits: { fileSize: 50 * 1024 * 1024 } // Límite de 50MB
+  });
+
+  // --- RUTAS DE PROCESAMIENTO ---
+
+  // 1. Vía Multer (FormData con campo 'file')
+  router.post('/transcribe', upload.single('file'), controller.handleMultipart);
+
+  // 2. Vía Base64 (JSON { "audio": "..." })
+  router.post('/transcribe/base64', express.json({ limit: '50mb' }), controller.handleBase64);
+
+  // 3. Vía Binario Puro (Body raw)
+  router.post('/transcribe/raw', express.raw({ type: '*/*', limit: '50mb' }), controller.handleRaw);
+
+
+  // --- RUTAS DE GESTIÓN E HISTORIAL ---
+
+  // Obtener estadísticas globales del sistema
+  router.get('/stats', controller.getStats);
+
+  // Obtener historial de un servidor/dispositivo específico
+  router.get('/server/:serverId/history', controller.getServerHistory);
+
+  // Listar todos los servidores que han enviado audios
+  // router.get('/servers', controller.getServers); // Activa esto cuando implementes getServers en el controlador
+
+  // Limpiar historial general (Uso administrativo)
+  router.delete('/transcriptions', controller.clearHistory);
+
+  return router;
+};

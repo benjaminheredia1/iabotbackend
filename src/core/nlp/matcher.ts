@@ -1,0 +1,178 @@
+// /src/core/nlp/matcher.ts
+import { ProductResult } from '../../types';
+import { logger } from '../../utils/logger';
+import { NLPDictionaries } from './dictionaries';
+
+export class NLPMatcher {
+  /**
+   * Ejecuta la búsqueda en todos los diccionarios disponibles
+   */
+  public searchAll(text: string, dicts: NLPDictionaries): ProductResult[] {
+    const results: ProductResult[] = [
+      ...this.searchInVariations(text, dicts.productVariations, 'product'),
+      ...this.searchInVariations(text, dicts.conjunctionWords, 'conjunction'),
+      ...this.searchInVariations(text, dicts.toppingsVariations, 'topping'),
+      ...this.searchInVariations(text, dicts.specificationsVariations, 'specification'),
+      ...this.searchInVariations(text, dicts.enumWords, 'enum'),
+      ...this.searchInVariations(text, dicts.showWords, 'show'),
+      ...this.searchInVariations(text, dicts.cartWords, 'cart'),
+      ...this.searchInVariations(text, dicts.wipeWords, 'wipe'),
+      ...this.searchInVariations(text, dicts.secondaryNames, 'secondary'),
+      ...this.searchInVariations(text, dicts.menuWords, 'menu'),
+      ...this.searchInVariations(text, dicts.existingWords, 'existing'),
+      ...this.searchInVariations(text, dicts.connectionWords, 'connection'),
+      ...this.searchInVariations(text, dicts.affirmativeWords, 'affirmative'),
+      ...this.searchInVariations(text, dicts.negativeWords, 'negative'),
+      ...this.searchInVariations(text, dicts.wantedWords, 'wanted'),
+      ...this.searchInVariations(text, dicts.sendOrderWords, 'sendorder'),
+      ...this.searchInVariations(text, dicts.cancelOrderWords, 'cancelorder'),
+      ...this.searchInVariations(text, dicts.merchantWords, 'merchant'),
+      ...this.searchInVariations(text, dicts.categoryWords, 'category'),
+      ...this.searchInVariations(text, dicts.peopleWords, 'people'),
+    ];
+
+    return results;
+  }
+
+  /**
+   * Lógica central de búsqueda con soporte para N-gramas y ambigüedad
+   */
+  private searchInVariations(text: string, variationsMap: Map<string, Set<string>>, type: string): ProductResult[] {
+    const results: ProductResult[] = [];
+    const counts: Map<string, number> = new Map();
+    const words = text.toLowerCase().split(/\s+/);
+
+    // 1. Detección de posibles matches (1, 2 y 3 palabras)
+    const allPossibleMatches: Array<{
+      mainKey: string;
+      variation: string;
+      wordIndex: number;
+      wordCount: number;
+    }> = [];
+
+    for (const [mainKey, variations] of variationsMap) {
+      for (const variation of variations) {
+        const lowerVariation = variation.toLowerCase();
+        
+        // Match de 1 palabra
+        words.forEach((word, wordIndex) => {
+          if (this.clean(word) === lowerVariation) {
+            allPossibleMatches.push({ mainKey, variation, wordIndex, wordCount: 1 });
+          }
+        });
+
+        // Match de 2 palabras
+        for (let i = 0; i < words.length - 1; i++) {
+          if (this.clean(`${words[i]} ${words[i + 1]}`) === lowerVariation) {
+            allPossibleMatches.push({ mainKey, variation, wordIndex: i, wordCount: 2 });
+          }
+        }
+
+        // Match de 3 palabras
+        for (let i = 0; i < words.length - 2; i++) {
+          if (this.clean(`${words[i]} ${words[i + 1]} ${words[i + 2]}`) === lowerVariation) {
+            allPossibleMatches.push({ mainKey, variation, wordIndex: i, wordCount: 3 });
+          }
+        }
+      }
+    }
+
+    // 2. Consolidación de matches consecutivos (ej: "Coca" + "Cola")
+    const consolidatedMatches = this.consolidate(allPossibleMatches, words);
+
+    // 3. Filtrado de sub-matches (Si encuentro "Hamburguesa Doble", elimino "Hamburguesa")
+    const filteredMatches = this.filterSubMatches(consolidatedMatches);
+
+    // 4. Detección de Ambigüedad (Mismo texto para diferentes productos)
+    const finalMatches = this.handleAmbiguity(filteredMatches);
+
+    // 5. Formateo de resultados finales
+    for (const match of finalMatches) {
+      const currentCount = (counts.get(match.mainKey) || 0) + 1;
+      counts.set(match.mainKey, currentCount);
+      
+      results.push({
+        productName: `${match.mainKey} ${currentCount}`,
+        foundAs: match.mainKey,
+        position: match.wordIndex,
+        count: currentCount,
+        type: type
+      });
+    }
+
+    return results;
+  }
+
+  // --- Helpers de Procesamiento ---
+
+  private clean(text: string): string {
+    return text.replace(/[¿?¡!,;:.\n\r\t]/g, '').trim();
+  }
+
+  private consolidate(matches: any[], words: string[]): any[] {
+    const consolidated: any[] = [];
+    const processedIndices = new Set<number>();
+
+    for (let i = 0; i < matches.length; i++) {
+      if (processedIndices.has(i)) continue;
+      const current = matches[i];
+      let consecutive = [current];
+      let nextPos = current.wordIndex + current.wordCount;
+
+      for (let j = i + 1; j < matches.length; j++) {
+        const other = matches[j];
+        if (!processedIndices.has(j) && other.mainKey === current.mainKey && other.wordIndex === nextPos) {
+          consecutive.push(other);
+          processedIndices.add(j);
+          nextPos = other.wordIndex + other.wordCount;
+        }
+      }
+
+      if (consecutive.length > 1) {
+        const totalCount = consecutive.reduce((sum, m) => sum + m.wordCount, 0);
+        consolidated.push({
+          ...current,
+          variation: words.slice(current.wordIndex, current.wordIndex + totalCount).join(' '),
+          wordCount: totalCount
+        });
+      } else {
+        consolidated.push(current);
+      }
+      processedIndices.add(i);
+    }
+    return consolidated;
+  }
+
+  private filterSubMatches(matches: any[]): any[] {
+    return matches.filter(m => !matches.some(other => 
+      m !== other && 
+      other.wordCount > m.wordCount && 
+      m.wordIndex >= other.wordIndex && 
+      (m.wordIndex + m.wordCount) <= (other.wordIndex + other.wordCount)
+    ));
+  }
+
+  private handleAmbiguity(matches: any[]): any[] {
+    const groups = new Map<number, any[]>();
+    matches.forEach(m => {
+      if (!groups.has(m.wordIndex)) groups.set(m.wordIndex, []);
+      groups.get(m.wordIndex)!.push(m);
+    });
+
+    let final: any[] = [];
+    groups.forEach((group) => {
+      const keys = new Set(group.map(m => m.mainKey));
+      if (keys.size > 1) {
+        final.push({
+          mainKey: `ambiguous:[${Array.from(keys).join('|')}]`,
+          variation: group[0].variation,
+          wordIndex: group[0].wordIndex,
+          wordCount: group[0].wordCount
+        });
+      } else {
+        final.push(group[0]);
+      }
+    });
+    return final;
+  }
+}
