@@ -8,6 +8,8 @@ export class NLPMatcher {
    * Ejecuta la búsqueda en todos los diccionarios disponibles
    */
   public searchAll(text: string, dicts: NLPDictionaries): ProductResult[] {
+    logger.debug(`[NLPMatcher] searchAll — texto entrada: "${String(text).slice(0, 80)}"`);
+
     const results: ProductResult[] = [
       ...this.searchInVariations(text, dicts.productVariations, 'product'),
       ...this.searchInVariations(text, dicts.conjunctionWords, 'conjunction'),
@@ -31,6 +33,7 @@ export class NLPMatcher {
       ...this.searchInVariations(text, dicts.peopleWords, 'people'),
     ];
 
+    logger.debug(`[NLPMatcher] searchAll — resultados totales: ${results.length}`);
     return results;
   }
 
@@ -38,6 +41,7 @@ export class NLPMatcher {
    * Lógica central de búsqueda con soporte para N-gramas y ambigüedad
    */
   private searchInVariations(text: string, variationsMap: Map<string, Set<string>>, type: string): ProductResult[] {
+    logger.debug(`[NLPMatcher] searchInVariations — type=${type} texto="${String(text).slice(0,60)}"`);
     const results: ProductResult[] = [];
     const counts: Map<string, number> = new Map();
     const words = text.toLowerCase().split(/\s+/);
@@ -77,27 +81,38 @@ export class NLPMatcher {
       }
     }
 
+    logger.debug(`[NLPMatcher] searchInVariations — posibles matches encontrados: ${allPossibleMatches.length}`);
+    if (allPossibleMatches.length > 0) {
+      logger.debug(`[NLPMatcher] sample matches: ${JSON.stringify(allPossibleMatches.slice(0,5))}`);
+    }
+
     // 2. Consolidación de matches consecutivos (ej: "Coca" + "Cola")
     const consolidatedMatches = this.consolidate(allPossibleMatches, words);
+    logger.debug(`[NLPMatcher] consolidatedMatches: ${consolidatedMatches.length}`);
 
     // 3. Filtrado de sub-matches (Si encuentro "Hamburguesa Doble", elimino "Hamburguesa")
     const filteredMatches = this.filterSubMatches(consolidatedMatches);
+    logger.debug(`[NLPMatcher] filteredMatches: ${filteredMatches.length}`);
 
     // 4. Detección de Ambigüedad (Mismo texto para diferentes productos)
     const finalMatches = this.handleAmbiguity(filteredMatches);
+    logger.debug(`[NLPMatcher] finalMatches (post-ambiguity): ${finalMatches.length}`);
 
     // 5. Formateo de resultados finales
     for (const match of finalMatches) {
       const currentCount = (counts.get(match.mainKey) || 0) + 1;
       counts.set(match.mainKey, currentCount);
       
-      results.push({
+      const result = {
         productName: `${match.mainKey} ${currentCount}`,
         foundAs: match.mainKey,
         position: match.wordIndex,
         count: currentCount,
         type: type
-      });
+      } as ProductResult;
+
+      logger.debug(`[NLPMatcher] match -> ${JSON.stringify(result)}`);
+      results.push(result);
     }
 
     return results;

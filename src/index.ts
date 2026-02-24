@@ -5,6 +5,8 @@ import { logger } from './utils/logger';
 // Importación de Servicios
 import { MainServer } from './server';
 import { WhisperService } from './services/whisper';
+import { WhisperRunner } from './services/whisper-runner.service';
+import { WhisperRunnerConfig } from './types';
 import { SocketService } from './services/socket.service';
 import { HistoryService } from './services/history.service';
 
@@ -18,6 +20,12 @@ async function bootstrap() {
     // 1. Inicializar Servicios Base
     const socketService = new SocketService();
     const historyService = new HistoryService();
+
+    // Si queremos iniciar también el binario de whisper.cpp
+    const runnerConfig: WhisperRunnerConfig = config.whisper.runner;
+    const whisperRunner = new WhisperRunner(runnerConfig);
+    whisperRunner.start();
+
     const whisperService = new WhisperService(config.whisper);
 
     // 2. Inicializar el Cerebro (NLP)
@@ -32,12 +40,27 @@ async function bootstrap() {
 
     // 5. Verificación de Salud de Servicios Críticos
     logger.info('🔍 Verificando conexión con Whisper...');
-    const isWhisperReady = await whisperService.checkHealth();
+    
+    let isWhisperReady = false;
+    const maxRetries = 10;
+    const retryDelay = 3000;
+
+    for (let i = 0; i < maxRetries; i++) {
+      isWhisperReady = await whisperService.checkHealth();
+      if (isWhisperReady) break;
+      
+      if (config.whisper.runner.autoStart) {
+        logger.info(`⏳ Esperando a que Whisper termine de cargar el modelo... (${i + 1}/${maxRetries})`);
+        await new Promise(resolve => setTimeout(resolve, retryDelay));
+      } else {
+        break;
+      }
+    }
     
     if (!isWhisperReady) {
-      logger.warn('⚠️ El servicio Whisper no responde. El bot podría no procesar audios.');
+      logger.warn('⚠️ El servicio Whisper no responde tras varios intentos. El bot podría no procesar audios.');
     } else {
-      logger.success('✅ Conexión con Whisper establecida.');
+      logger.success('✅ Conexión con Whisper establecida y lista.');
     }
 
     // 6. Arrancar el Servidor
@@ -47,16 +70,27 @@ async function bootstrap() {
     logger.success(`🏁 Servidor corriendo en puerto ${port}`);
     logger.info(`📊 Dashboard: http://localhost:${port}/dashboard`);
 
-    // 7. Manejo de Cierre Gracioso (Graceful Shutdown)
-    const shutdown = async (signal: string) => {
-      logger.warn(`\n⚠️ Señal ${signal} recibida. Cerrando servidor...`);
-      await server.stop();
+    // 7. Manejo de cierre gracioso (Graceful Shutdown)
+    // cerramos tanto el servidor HTTP como el runner de whisper si fue arrancado
+    const gracefulStop = async (signal: string) => {
+      logger.warn(`\n⚠️ Señal ${signal} recibida. Cerrando ecosistema...`);
+      
+      try {
+        // Damos tiempo al servidor web para cerrar conexiones
+        await server.stop();
+
+        // Detenemos el proceso satélite (whisper) y esperamos a que muera realmente
+        await whisperRunner.stop();
+      } catch (err) {
+        logger.error('Error durante el cierre:', err);
+      }
+      
       logger.info('👋 Servidor cerrado correctamente. ¡Hasta pronto!');
       process.exit(0);
     };
 
-    process.on('SIGINT', () => shutdown('SIGINT'));
-    process.on('SIGTERM', () => shutdown('SIGTERM'));
+    process.on('SIGINT', () => gracefulStop('SIGINT'));
+    process.on('SIGTERM', () => gracefulStop('SIGTERM'));
 
   } catch (error) {
     logger.error('💥 Error fatal durante el arranque:', error);

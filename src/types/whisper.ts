@@ -16,6 +16,23 @@ export interface WhisperConfig {
 }
 
 /**
+ * Información necesaria para manejar el ejecutable de whisper.cpp
+ * (más abajo se pasa a un helper que levanta el binario automáticamente).
+ */
+export interface WhisperRunnerConfig {
+  binPath: string;
+  modelPath: string;
+  port: number;
+  host: string;
+  threads: number;
+  autoStart: boolean;
+  /**
+   * Cualquier argumento extra que quieras pasar al binario (p.ej. "--no-gpu").
+   */
+  extraArgs?: string[];
+}
+
+/**
  * (Opcional) Si decides tipar los errores para manejarlos mejor en el frontend
  */
 export interface WhisperError {

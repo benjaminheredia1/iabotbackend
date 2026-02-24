@@ -1,7 +1,7 @@
 {
   "serverId": "my-server-1",
   "createdAt": "2026-02-13T14:33:04.161Z",
-  "lastActivity": "2026-02-13T14:39:28.966Z",
+  "lastActivity": "2026-02-24T19:00:43.076Z",
   "translations": [
     {
       "id": "trans_1770993184161",
@@ -74,6 +74,38 @@
       "audioSize": 352078,
       "transcription": "And so, my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
       "processingTime": 1560
+    },
+    {
+      "id": "trans_1771940870972",
+      "timestamp": "2026-02-24T13:47:50.972Z",
+      "audioReceived": true,
+      "audioSize": 352078,
+      "transcription": "Y así, mis amersos, no le digan lo que su país puede hacer para ti, le digan lo que puede hacer para su país.",
+      "processingTime": 3957
+    },
+    {
+      "id": "trans_1771959615639",
+      "timestamp": "2026-02-24T19:00:15.639Z",
+      "audioReceived": true,
+      "audioSize": 352078,
+      "transcription": "Y así, mis amersos, no le digan lo que su país puede hacer para ti, le digan lo que puede hacer para su país.",
+      "processingTime": 3423
+    },
+    {
+      "id": "trans_1771959638767",
+      "timestamp": "2026-02-24T19:00:38.767Z",
+      "audioReceived": true,
+      "audioSize": 352078,
+      "transcription": "Y así, mis amersos, no le digan lo que su país puede hacer para ti, le digan lo que puede hacer para su país.",
+      "processingTime": 1460
+    },
+    {
+      "id": "trans_1771959643076",
+      "timestamp": "2026-02-24T19:00:43.076Z",
+      "audioReceived": true,
+      "audioSize": 352078,
+      "transcription": "Y así, mis amersos, no le digan lo que su país puede hacer para ti, le digan lo que puede hacer para su país.",
+      "processingTime": 1470
     }
   ]
 }

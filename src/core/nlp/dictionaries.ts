@@ -102,39 +102,7 @@ export class NLPDictionaries {
   }
 
   private initProductVariations(): void {
-    this.productVariations.set('desayuno', new Set(['desayuno', 'desayunos']));
-    this.productVariations.set('combo', new Set(['combo', 'combos']));
-    this.productVariations.set('huevos', new Set(['huevos', 'huevo']));
-    this.productVariations.set('pan', new Set(['pan', 'panes']));
-    this.productVariations.set('pan sirio', new Set(['sirio', 'sirios']));
-    this.productVariations.set('croque', new Set(['croque', 'croques']));
-    this.productVariations.set('croissant', new Set(['croissant', 'croissants']));
-    this.productVariations.set('quiche', new Set(['quiche', 'quiches']));
-    this.productVariations.set('sonso', new Set(['sonso', 'sonsos']));
-    this.productVariations.set('panqueques', new Set(['panqueques', 'panqueque']));
-    this.productVariations.set('tostada', new Set(['tostada', 'tostadas']));
-    this.productVariations.set('torre', new Set(['torre', 'tores']));
-    this.productVariations.set('ensalada', new Set(['ensalada', 'ensaladas']));
-    this.productVariations.set('trio', new Set(['trio', 'trios']));
-    this.productVariations.set('cuscuz', new Set(['cuscuz', 'cuscus']));
-    this.productVariations.set('escondidinho', new Set(['escondidinho', 'escondidino', 'escondinho', 'escondino']));
-    this.productVariations.set('arroz internacional', new Set(['arroz', 'arros', 'internacional']));
-    this.productVariations.set('tacos lupe', new Set(['tacos', 'taco', 'lupe', 'lupes']));
-    this.productVariations.set('galinhada', new Set(['galinhada', 'galina', 'galinhas', 'galinas']));
-    this.productVariations.set('torta', new Set(['torta', 'tortas']));
-    this.productVariations.set('pastel', new Set(['pastel', 'pasteles', 'pastels']));
-    this.productVariations.set('caipirinha', new Set(['caipirinha', 'caipirinhas']));
-    this.productVariations.set('aperol', new Set(['aperol', 'aperoles', 'aprol', 'aperols']));
-    this.productVariations.set('mojito', new Set(['mojito', 'mojitos']));
-    this.productVariations.set('mimosa', new Set(['mimosa', 'mimosas']));
-    this.productVariations.set('piña colada', new Set(['piña', 'piñas', 'colada', 'coladas', 'pina', 'pinas']));
-    this.productVariations.set('falso', new Set(['falso', 'falsos']));
-    this.productVariations.set('jugo', new Set(['suco', 'sucos', 'jugo', 'jugos']));
-    this.productVariations.set('limonada', new Set(['limonada', 'limonadas']));
-    this.productVariations.set('agua', new Set(['agua', 'aguas']));
-    this.productVariations.set('fanta', new Set(['fanta', 'fantas']));
-    this.productVariations.set('sprite', new Set(['sprite', 'sprites']));
-    this.productVariations.set('coca cola', new Set(['coca', 'cocas', 'cola', 'colas', 'cocacola', 'cocacolas']));
+    this.productVariations.set('sandwich', new Set(['sandwich', 'sandwich', 'sándwich', 'sándwiches', 'sandwiche', 'sandwiches', 'sándwiche', 'sándwiches']));
   }
 
   private initSecondaryNames(): void {
