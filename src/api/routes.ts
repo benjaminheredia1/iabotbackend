@@ -5,6 +5,7 @@ import express from 'express';
 
 // Importación de Controladores y Servicios
 import { TranscriptionController } from './controllers/transcription.controller';
+import { WebhookController } from './controllers/webhook.controller';
 import { WhisperService } from '../services/whisper';
 import { SocketService } from '../services/socket.service';
 import { HistoryService } from '../services/history.service';
@@ -23,6 +24,7 @@ export const createApiRouter = (
 
   // Inyectamos las 4 dependencias en el controlador
   const controller = new TranscriptionController(nlp, whisper, history, socket);
+  const webhookController = new WebhookController();
 
   // Configuración de Multer para archivos (Multipart)
   const upload = multer({
@@ -40,6 +42,12 @@ export const createApiRouter = (
 
   // 3. Vía Binario Puro (Body raw)
   router.post('/transcribe/raw', express.raw({ type: '*/*', limit: '50mb' }), controller.handleRaw);
+
+
+  // --- RUTAS DE WEBHOOKS ---
+  
+  // Webhook para login de tótem
+  router.post('/webhooks/totem-login', webhookController.handleTotemLogin);
 
 
   // --- RUTAS DE GESTIÓN E HISTORIAL ---
