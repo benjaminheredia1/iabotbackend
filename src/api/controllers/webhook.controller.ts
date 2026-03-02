@@ -1,4 +1,6 @@
 import { Request, Response } from 'express';
+import * as fs from 'fs';
+import * as path from 'path';
 import { TotemLoginWebhookDto } from '../../types/webhook.types';
 import { logger } from '../../utils/logger';
 
@@ -7,7 +9,7 @@ export class WebhookController {
 
   public handleTotemLogin = async (req: Request, res: Response): Promise<void> => {
     try {
-      const payload: TotemLoginWebhookDto = req.body;
+      const payload: any = req.body; // Cambiado a 'any' para aceptar el menú completo
 
       // 1. Validar que el evento sea el correcto
       if (payload.event !== 'totem_login') {
@@ -34,11 +36,30 @@ export class WebhookController {
     }
   };
 
-  private processTotemLoginAsync = async (payload: TotemLoginWebhookDto): Promise<void> => {
+  private processTotemLoginAsync = async (payload: any): Promise<void> => {
     try {
       // Lógica asíncrona para procesar el login del tótem
       // Por ejemplo, buscar el menú en la base de datos y prepararlo
       logger.info(`Processing menu sync for location ${payload.locationId} in background...`);
+      
+      // Persistir los datos del menú recibidos del webhook en un archivo JSON local
+      // Esto asegura que el menú esté disponible incluso sin conexión o al reiniciar el tótem
+      const contextsDir = path.join(process.cwd(), 'data', 'contexts');
+      
+      // Crear el directorio si no existe
+      if (!fs.existsSync(contextsDir)) {
+        fs.mkdirSync(contextsDir, { recursive: true });
+      }
+
+      // Guardar el menú en un archivo JSON específico para esta ubicación o cliente
+      const fileName = payload.clientId && payload.locationId 
+        ? `menu_c${payload.clientId}_l${payload.locationId}.json` 
+        : `menu_latest.json`;
+      const menuFilePath = path.join(contextsDir, fileName);
+      
+      // Guardamos todo el payload para persistir el menú y sus datos
+      fs.writeFileSync(menuFilePath, JSON.stringify(payload, null, 2), 'utf-8');
+      logger.info(`Menú persistido correctamente en: ${menuFilePath}`);
       
       // TODO: Implementar la lógica real de sincronización de menú aquí
       // 1. Validar que el clientId y locationId existen en la base de datos de Whisper.

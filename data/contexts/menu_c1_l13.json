@@ -1,0 +1,954 @@
+{
+  "imei": "TOTEMDEMO",
+  "locationId": 13,
+  "clientId": 1,
+  "licenseKey": "totem001",
+  "timestamp": "2026-03-02T18:11:25.499Z",
+  "event": "totem_login",
+  "menu": [
+    {
+      "id": 2143,
+      "name": "Unidad",
+      "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770658055839-959247.jpeg",
+      "priority": 22,
+      "products": [
+        {
+          "id": 453014,
+          "category": "Unidad",
+          "description": "SALTENA PREMIUM (220 GR)",
+          "name": "SALTENA PREMIUM (220 GR)",
+          "price": 13,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1763048215467-417249.png",
+          "toppings": []
+        },
+        {
+          "id": 453015,
+          "category": "Unidad",
+          "description": "SALTEÑA POLLO NORMAL",
+          "name": "SALTEÑA POLLO NORMAL ",
+          "price": 11,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1769121324103-965481.webp",
+          "toppings": []
+        },
+        {
+          "id": 453016,
+          "category": "Unidad",
+          "description": "SALTEÑA POLLO PICANTE ",
+          "name": "SALTEÑA POLLO PICANTE ",
+          "price": 11,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1769121394362-973941.webp",
+          "toppings": []
+        },
+        {
+          "id": 453017,
+          "category": "Unidad",
+          "description": "SALTEÑA CARNE NORMAL ",
+          "name": "SALTEÑA CARNE NORMAL ",
+          "price": 12,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1769119782600-146542.jpg",
+          "toppings": []
+        },
+        {
+          "id": 453018,
+          "category": "Unidad",
+          "description": "SALTEÑA CARNE PICANTE ",
+          "name": "SALTEÑA CARNE PICANTE ",
+          "price": 12,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1769121241947-762489.jpg",
+          "toppings": []
+        }
+      ]
+    },
+    {
+      "id": 806,
+      "name": "Salteñas",
+      "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770658003249-705472.jpg",
+      "priority": 21,
+      "products": [
+        {
+          "id": 453009,
+          "category": "Salteñas",
+          "description": "6 SALTEÑA DE POLLO NORMAL 180 gr",
+          "name": "PACK 6 - POLLO N",
+          "price": 66,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1765803793012-855936.png",
+          "toppings": []
+        }
+      ]
+    },
+    {
+      "id": 1979,
+      "name": "Jugo",
+      "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770657974061-401585.jpg",
+      "priority": 20,
+      "products": [
+        {
+          "id": 453037,
+          "category": "Jugo",
+          "description": "JUGO DE PAPAYA C/LECHE ",
+          "name": "JUGO DE PAPAYA C/LECHE ",
+          "price": 12,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770407008363-122760.jpg",
+          "toppings": []
+        },
+        {
+          "id": 453038,
+          "category": "Jugo",
+          "description": "JUGO DE PAPAYA C/AGUA",
+          "name": "JUGO DE PAPAYA C/AGUA ",
+          "price": 10,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770406780979-919142.jpg",
+          "toppings": []
+        },
+        {
+          "id": 453041,
+          "category": "Jugo",
+          "description": "JUGO DE FRUTILLA C/LECHE ",
+          "name": "JUGO DE FRUTILLA C/LECHE ",
+          "price": 12,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770406936469-356983.jpg",
+          "toppings": []
+        },
+        {
+          "id": 453042,
+          "category": "Jugo",
+          "description": "JUGO DE FRUTILLA C/AGUA",
+          "name": "JUGO DE FRUTILLA C/AGUA ",
+          "price": 10,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770406909696-196401.jpg",
+          "toppings": []
+        }
+      ]
+    },
+    {
+      "id": 609,
+      "name": "Galletas",
+      "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770658028971-107235.jpeg",
+      "priority": 19,
+      "products": [
+        {
+          "id": 453063,
+          "category": "Galletas",
+          "description": "GALLETA DE COCO ENVASADA",
+          "name": "GALLETA DE COCO ENVASADA",
+          "price": 12,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770834961419-822034.jpg",
+          "toppings": []
+        },
+        {
+          "id": 453064,
+          "category": "Galletas",
+          "description": "GALLETA DE ALMENDRA ENVASADA  ",
+          "name": "GALLETA DE ALMENDRA ENVASADA  ",
+          "price": 12,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1769127553865-627745.jpg",
+          "toppings": []
+        },
+        {
+          "id": 453065,
+          "category": "Galletas",
+          "description": "GALLETA DE AVENA ENVASADA ",
+          "name": "GALLETA DE AVENA ENVASADA ",
+          "price": 12,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770835000863-888133.jpg",
+          "toppings": []
+        },
+        {
+          "id": 453066,
+          "category": "Galletas",
+          "description": "GALLETAS DECORADAS CON TEMATICA DEL MES",
+          "name": "GALLETAS DECORADAS ",
+          "price": 15,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770835031738-305724.jpg",
+          "toppings": []
+        }
+      ]
+    },
+    {
+      "id": 330,
+      "name": "Sandwiches",
+      "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770657869224-434159.jpg",
+      "priority": 4,
+      "products": [
+        {
+          "id": 452992,
+          "category": "Sandwiches",
+          "description": "SANDWICH MIXTO+SODA 300 ML",
+          "name": "COMBO SANDWICH MIXTO",
+          "price": 17,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1768592043472-422679.jpg",
+          "toppings": []
+        },
+        {
+          "id": 452993,
+          "category": "Sandwiches",
+          "description": "SANDWICH DE POLLO + PEQUE 300 ML",
+          "name": "COMBO SANDWICH DE POLLO",
+          "price": 17,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1768592120190-404425.jpg",
+          "toppings": []
+        },
+        {
+          "id": 452994,
+          "category": "Sandwiches",
+          "description": "SANDWICH JAMON Y QUESO+SODA PEQUE 300 ML ",
+          "name": "COMBO SANDWICH JAMON Y QUESO ",
+          "price": 17,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1768592315801-526664.jpg",
+          "toppings": []
+        },
+        {
+          "id": 453067,
+          "category": "Sandwiches",
+          "description": "SANDWICH JAMON Y QUESO",
+          "name": "SANDWICH JAMON Y QUESO",
+          "price": 14,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770408101901-152952.jpg",
+          "toppings": []
+        },
+        {
+          "id": 453112,
+          "category": "Sandwiches",
+          "description": "Sandwich relleno de jamon y queso y pollo ",
+          "name": "SANDWICH MIXTO",
+          "price": 14,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770147396671-397018.jpg",
+          "toppings": []
+        },
+        {
+          "id": 453113,
+          "category": "Sandwiches",
+          "description": "Sándwich con relleno de jamón y queso ",
+          "name": "SANDWICH DE POLLO",
+          "price": 14,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770147481177-51093.jpg",
+          "toppings": []
+        }
+      ]
+    },
+    {
+      "id": 2135,
+      "name": "Croissant ",
+      "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770658152069-81355.jpeg",
+      "priority": 3,
+      "products": [
+        {
+          "id": 452978,
+          "category": "Croissant ",
+          "description": "6 CROISSANT DE JAMON Y QUESO ",
+          "name": "SIX PACK CROISSANT DE JAMON Y QUESO ",
+          "price": 80,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1768580080206-508049.jpg",
+          "toppings": []
+        },
+        {
+          "id": 452979,
+          "category": "Croissant ",
+          "description": "3 CROISSANT JAMON Y QUESO ",
+          "name": "TRICK PACK  JAMON Y QUESO ",
+          "price": 42,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1768580365055-529591.jpg",
+          "toppings": []
+        },
+        {
+          "id": 452980,
+          "category": "Croissant ",
+          "description": "3 CROISSANT CHOCOLATE",
+          "name": "TRICK PACK  CROISSANT CHOCOLATE ",
+          "price": 33,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1768580148490-182527.jpg",
+          "toppings": []
+        },
+        {
+          "id": 452985,
+          "category": "Croissant ",
+          "description": "3 CROISSANT NORMAL",
+          "name": "TRICK PACK  CROISSANT NORMAL ",
+          "price": 27,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1768580311827-320854.jpg",
+          "toppings": []
+        },
+        {
+          "id": 452986,
+          "category": "Croissant ",
+          "description": "3 CROISSANT DE DULCE DE LECHE ",
+          "name": "TRI PACK CROISSANT DULCE DE LECHE ",
+          "price": 33,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1768580920541-847420.jpg",
+          "toppings": []
+        },
+        {
+          "id": 452987,
+          "category": "Croissant ",
+          "description": "CROISSANT NORMAL  + CAFÉ AMERICANO 8 OZ BUENA VISTA",
+          "name": "COMBO PERSONAL CROISSANT NORMAL ",
+          "price": 15,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1768582847797-124234.jpg",
+          "toppings": []
+        },
+        {
+          "id": 452988,
+          "category": "Croissant ",
+          "description": "CROISSANT DULCE DE LECHE  + CAFÉ AMERICANO 8 OZ BUENA VISTA",
+          "name": "COMBO PERSONAL CROISSANT DULCE DE LECHE ",
+          "price": 18,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1768582936417-253737.jpg",
+          "toppings": []
+        },
+        {
+          "id": 452995,
+          "category": "Croissant ",
+          "description": "CROISSANT CHOCOLATE+ CAFÉ AMERICANO 8 OZ BUENA VISTA",
+          "name": "COMBO PERSONAL CROISSANT CHOCOLATE",
+          "price": 18,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1765804770480-655296.png",
+          "toppings": []
+        },
+        {
+          "id": 453004,
+          "category": "Croissant ",
+          "description": "CROISSANT SANDWICH JYQ + CAFÉ AMERICANO 8 OZ BUENA VISTA",
+          "name": "COMBO PERSONAL CROISSANT JAMON Y QUESO ",
+          "price": 20,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1768582500422-961391.jpg",
+          "toppings": []
+        },
+        {
+          "id": 453005,
+          "category": "Croissant ",
+          "description": "CROISSANT NORMAL + CAFÉ AMERICANO 8 OZ BUENA VISTA",
+          "name": "COMBO PERSONAL CROISSANT  NORMAL ",
+          "price": 15,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1765805691688-967077.png",
+          "toppings": []
+        },
+        {
+          "id": 453007,
+          "category": "Croissant ",
+          "description": "CROISSANT CHOCOLATE + CAFÉ AMERICANO 8 OZ BUENA VISTA",
+          "name": "COMBO PERSONAL CROISSANT DULCE DE LECHE",
+          "price": 17,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1768582569440-459524.jpg",
+          "toppings": []
+        },
+        {
+          "id": 453011,
+          "category": "Croissant ",
+          "description": "6 CROISSANT NORMAL",
+          "name": "SIX PACK CROISSANT NORMAL ",
+          "price": 52,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1768580529942-771964.jpg",
+          "toppings": []
+        },
+        {
+          "id": 453012,
+          "category": "Croissant ",
+          "description": "6 CROISSANT DULCE DE LECHE",
+          "name": "SIX PACK CROISSANT DULCE DE LECHE ",
+          "price": 64,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1768579354711-342199.jpg",
+          "toppings": []
+        },
+        {
+          "id": 453013,
+          "category": "Croissant ",
+          "description": "6 CROISSANT CHOCOLATE",
+          "name": "SIX PACK CROISSANT CHOCOLATE ",
+          "price": 64,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1768578115098-353438.jpg",
+          "toppings": []
+        },
+        {
+          "id": 453089,
+          "category": "Croissant ",
+          "description": "CROISSANT TRADICIONAL",
+          "name": "CROISSANT TRADICIONAL",
+          "price": 10,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770837756450-47311.jpg",
+          "toppings": []
+        }
+      ]
+    },
+    {
+      "id": 850,
+      "name": "Sodas",
+      "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770658175733-566411.jpeg",
+      "priority": 2,
+      "products": [
+        {
+          "id": 453029,
+          "category": "Sodas",
+          "description": "COCA COLA DE 300 ML",
+          "name": "COCA COLA DE 300 ML",
+          "price": 6,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1769122688778-401660.jpg",
+          "toppings": []
+        },
+        {
+          "id": 453030,
+          "category": "Sodas",
+          "description": "COCA COLA 500 ML",
+          "name": "COCA COLA 500 ML",
+          "price": 10,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1769122840150-25355.jpg",
+          "toppings": []
+        },
+        {
+          "id": 453032,
+          "category": "Sodas",
+          "description": "COCA COLA 2 LITROS",
+          "name": "COCA COLA 2 LITROS",
+          "price": 20,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770408563672-553244.jpg",
+          "toppings": []
+        },
+        {
+          "id": 453033,
+          "category": "Sodas",
+          "description": "CABAÑA  DE LIMON DE 500 ML ",
+          "name": "CABAÑA  DE LIMON DE 500 ML ",
+          "price": 10,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1769123475888-815176.jpg",
+          "toppings": []
+        },
+        {
+          "id": 453034,
+          "category": "Sodas",
+          "description": "CABAÑA DE PAPAYA DE 500 ML ",
+          "name": "CABAÑA DE PAPAYA DE 500 ML ",
+          "price": 10,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1769123513389-626416.jpg",
+          "toppings": []
+        },
+        {
+          "id": 453035,
+          "category": "Sodas",
+          "description": "CABAÑA DE LIMON DE 2 LITROS ",
+          "name": "CABAÑA DE LIMON DE 2 LITROS ",
+          "price": 17,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1769123559006-89240.jpg",
+          "toppings": []
+        },
+        {
+          "id": 453036,
+          "category": "Sodas",
+          "description": "CABAÑA DE PAPAYA DE 2 LITROS ",
+          "name": "CABAÑA DE PAPAYA DE 2 LITROS ",
+          "price": 17,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1769123587535-655514.jpg",
+          "toppings": []
+        }
+      ]
+    },
+    {
+      "id": 1317,
+      "name": "Cafes",
+      "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1763043661265-362780.jpeg",
+      "priority": 1,
+      "products": [
+        {
+          "id": 453045,
+          "category": "Cafes",
+          "description": "CAFÉ EXPRESO 4OZ BUENA VISTA",
+          "name": "CAFÉ EXPRESO 4OZ BUENA VISTA",
+          "price": 8,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770408224585-894909.jpg",
+          "toppings": []
+        },
+        {
+          "id": 453046,
+          "category": "Cafes",
+          "description": "CAFÉ AMERICANO 8OZ BUENA VISTA",
+          "name": "CAFÉ AMERICANO 8OZ BUENA VISTA",
+          "price": 8,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770408252779-719606.jpg",
+          "toppings": []
+        },
+        {
+          "id": 453047,
+          "category": "Cafes",
+          "description": "CAFÉ LATTE 8OZ BUENA VISTA",
+          "name": "CAFÉ LATTE 8OZ BUENA VISTA",
+          "price": 12,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770408283038-234261.jpg",
+          "toppings": []
+        }
+      ]
+    },
+    {
+      "id": 2132,
+      "name": "Combo salteña",
+      "urlImage": "",
+      "priority": 1,
+      "products": [
+        {
+          "id": 452984,
+          "category": "Combo salteña",
+          "description": "10 SALTEÑA DE POLLO NORMAL 180 GR + SODA DE 2 LITROS",
+          "name": "COMBO FAMILIAR DE POLLO N",
+          "price": 125,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1768575718431-570911.jpg",
+          "toppings": []
+        },
+        {
+          "id": 453008,
+          "category": "Combo salteña",
+          "description": "6 SALTEÑA NORMAL DE POLLO NORMAL 180 GR + 1 SODA DE 2 LITROS",
+          "name": "COMBO SIXPACK DE POLLO N",
+          "price": 80,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1768573256355-183015.jpg",
+          "toppings": []
+        },
+        {
+          "id": 453010,
+          "category": "Combo salteña",
+          "description": "6 SALTEÑA  DE POLLO PICANTE 180 GR + 1 SODA DE 2 LITROS",
+          "name": "COMBO SIXPACK DE POLLO PICANTE",
+          "price": 80,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1768572211508-182204.jpg",
+          "toppings": []
+        },
+        {
+          "id": 453097,
+          "category": "Combo salteña",
+          "description": "1 SALTEÑA DE POLLO+SODA PEQUE 300 ML",
+          "name": "COMBO 1-PERSONAL POLLO N",
+          "price": 15,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770124365184-838694.jpg",
+          "toppings": []
+        },
+        {
+          "id": 453098,
+          "category": "Combo salteña",
+          "description": "SALTEÑA POLLO PICANTE +SODA PEQUE 300 ML ",
+          "name": "COMBO 1 PERSONAL POLLO PICANTE",
+          "price": 15,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770124863283-961772.jpg",
+          "toppings": []
+        }
+      ]
+    },
+    {
+      "id": 271,
+      "name": "Horneados",
+      "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1763044072650-423501.png",
+      "priority": 1,
+      "products": [
+        {
+          "id": 453087,
+          "category": "Horneados",
+          "description": "CROISSANT DE DULCE DE LECHE",
+          "name": "CROISSANT DE DULCE DE LECHE",
+          "price": 13,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770837910007-258943.jpg",
+          "toppings": []
+        },
+        {
+          "id": 453090,
+          "category": "Horneados",
+          "description": "CROISSANT DE JAMON Y QUESO",
+          "name": "CROISSANT DE JAMON Y QUESO",
+          "price": 15,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770837817755-894316.jpg",
+          "toppings": []
+        }
+      ]
+    },
+    {
+      "id": 2147,
+      "name": "Packs salteña",
+      "urlImage": "",
+      "priority": 1,
+      "products": [
+        {
+          "id": 452981,
+          "category": "Packs salteña",
+          "description": "24 SALTEÑA DE POLLO NORMAL 180 gr",
+          "name": "PACK 24 - POLLO N",
+          "price": 260,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1768572446011-981554.jpg",
+          "toppings": []
+        },
+        {
+          "id": 452982,
+          "category": "Packs salteña",
+          "description": "2 SALTEÑA DE POLLO NORMAL 180 gr",
+          "name": "PACK 2 - POLLO N",
+          "price": 22,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1765803793012-855936.png",
+          "toppings": []
+        },
+        {
+          "id": 453100,
+          "category": "Packs salteña",
+          "description": "2 SALTEÑAS POLLO PICANTE ",
+          "name": "PACK 2-POLLO PICANTE ",
+          "price": 22,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770125577196-393079.jpg",
+          "toppings": []
+        }
+      ]
+    },
+    {
+      "id": 243,
+      "name": "Postres",
+      "urlImage": "https://storage-patiodriver.s3.amazonaws.com/postres-totem-category-tropical.webp",
+      "priority": 1,
+      "products": [
+        {
+          "id": 453070,
+          "category": "Postres",
+          "description": "BRAZO GITANO DE CHOCOLATE MINI",
+          "name": "BRAZO GITANO DE CHOCOLATE MINI",
+          "price": 22,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770834261150-80625.jpg",
+          "toppings": []
+        },
+        {
+          "id": 453101,
+          "category": "Postres",
+          "description": "Alfajor relleno bañado en chocolate ",
+          "name": "ALFAJOR DE CHOCOLATE ",
+          "price": 8,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770144130889-762522.jpg",
+          "toppings": []
+        },
+        {
+          "id": 453102,
+          "category": "Postres",
+          "description": "2 alfajores de coco relleno de dulce de leche  envasados ",
+          "name": "ALFAJOR DE COCO ENVASADO ",
+          "price": 9,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770144214904-924009.jpg",
+          "toppings": []
+        },
+        {
+          "id": 453104,
+          "category": "Postres",
+          "description": "Brazo gitano relleno de dulce de leche y bañado en chocolate ",
+          "name": "BRAZO GITANO DE CHOCOLATE MINI ",
+          "price": 22,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770144395544-567777.jpg",
+          "toppings": []
+        },
+        {
+          "id": 453106,
+          "category": "Postres",
+          "description": "Cañoncito hojaldrado relleno de dulce de leche",
+          "name": "CAÑONCITO ",
+          "price": 9,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770146122523-951188.jpg",
+          "toppings": []
+        },
+        {
+          "id": 453111,
+          "category": "Postres",
+          "description": "Mil hojas de dulce de leche ",
+          "name": "MIL HOJAS ",
+          "price": 8,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770147255727-557454.jpg",
+          "toppings": []
+        }
+      ]
+    },
+    {
+      "id": 717,
+      "name": "Refrescos",
+      "urlImage": "",
+      "priority": 1,
+      "products": [
+        {
+          "id": 453023,
+          "category": "Refrescos",
+          "description": "REFRESCO DE FRUTILLA 500 ML",
+          "name": "REFRESCO DE FRUTILLA 500 ML",
+          "price": 10,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1769122186937-593113.jpg",
+          "toppings": []
+        }
+      ]
+    },
+    {
+      "id": 2142,
+      "name": "Tarta de pollo 1x8",
+      "urlImage": "",
+      "priority": 1,
+      "products": [
+        {
+          "id": 452990,
+          "category": "Tarta de pollo 1x8",
+          "description": "TARTA POLLO 1X8+PEQUE 300ML ",
+          "name": "COMBO PERSONAL TARTA POLLO ",
+          "price": 19,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1768587426724-66582.jpg",
+          "toppings": []
+        }
+      ]
+    },
+    {
+      "id": 1909,
+      "name": "Tartas",
+      "urlImage": "",
+      "priority": 1,
+      "products": [
+        {
+          "id": 453093,
+          "category": "Tartas",
+          "description": "TARTA DE JAMON Y QUESO ",
+          "name": "TARTA DE JAMON Y QUESO ",
+          "price": 16,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770408665659-418518.jpg",
+          "toppings": []
+        },
+        {
+          "id": 453094,
+          "category": "Tartas",
+          "description": "TARTA VEGETARIANA 1X8",
+          "name": "TARTA VEGETARIANA 1X8",
+          "price": 16,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770408694163-738342.jpg",
+          "toppings": []
+        },
+        {
+          "id": 453096,
+          "category": "Tartas",
+          "description": "TARTA DE CARNE",
+          "name": "TARTA DE CARNE",
+          "price": 18,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770408753191-379836.jpg",
+          "toppings": []
+        }
+      ]
+    },
+    {
+      "id": 2141,
+      "name": "Tartas 1x8",
+      "urlImage": "",
+      "priority": 1,
+      "products": [
+        {
+          "id": 452989,
+          "category": "Tartas 1x8",
+          "description": "TARTA JYQ + PEQUE 300ML ",
+          "name": "COMBO PERSONAL TARTA JYQ MEDIANA 1X8",
+          "price": 19,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1768583362997-310452.jpg",
+          "toppings": []
+        },
+        {
+          "id": 452991,
+          "category": "Tartas 1x8",
+          "description": "TARTA VEGETARIANA1X8 + PEQUE 300 ML",
+          "name": "COMBO PERSONAL TARTA VEGETARIANA ",
+          "price": 19,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1768591410678-35052.jpg",
+          "toppings": []
+        }
+      ]
+    }
+  ]
+}

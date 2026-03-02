@@ -1,0 +1,812 @@
+{
+  "imei": "TOTEM015",
+  "locationId": 11,
+  "clientId": 1,
+  "licenseKey": "totem001",
+  "timestamp": "2026-03-02T18:09:20.021Z",
+  "event": "totem_login",
+  "menu": [
+    {
+      "id": 255,
+      "name": "Promociones",
+      "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1769028454860-158278.png",
+      "priority": 7,
+      "products": [
+        {
+          "id": 447159,
+          "category": "Promociones",
+          "description": "2 Matambre de Cerdo + 5 Guarniciones ",
+          "name": "2 Matambre de Cerdo Promo ",
+          "price": 92,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/matambrematambre.webp",
+          "toppings": []
+        },
+        {
+          "id": 447165,
+          "category": "Promociones",
+          "description": "Hamburguesa gol ",
+          "name": "Hamburguesa gol prmo",
+          "price": 38,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1769633368287-693075.jpg",
+          "toppings": []
+        },
+        {
+          "id": 447169,
+          "category": "Promociones",
+          "description": "2 bifes de vacio+2 limonadas+ 10 guarniciones",
+          "name": "2 bife de vacio ",
+          "price": 94,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1767979187318-803955.jpg",
+          "toppings": []
+        },
+        {
+          "id": 447171,
+          "category": "Promociones",
+          "description": "Filete de pollo,chuleta de cerdo + 2 limonadas ( Cada plato tiene 5 guarniciones) ",
+          "name": "Promo mixta ",
+          "price": 76,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1768318621872-756004.png",
+          "toppings": [
+            {
+              "id": 296319,
+              "name": "Elegir Combo Mixta",
+              "priority": 1,
+              "maxLimit": 2,
+              "minLimit": 2,
+              "type": "increment",
+              "subToppings": [
+                {
+                  "id": 1730600,
+                  "name": "Filete de Pollo",
+                  "priority": 0,
+                  "price": 0
+                },
+                {
+                  "id": 1730602,
+                  "name": "Chuleta de Chancho",
+                  "priority": 0,
+                  "price": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 447172,
+          "category": "Promociones",
+          "description": "Bife de chorizo,matambre de cerdo+ 2 limonadas (Cada plato tiene 5 guarniciones)",
+          "name": "Promo mixta 2 x 98 BIFE DE CHORIZO + MATAMBRE DE CERDO ",
+          "price": 98,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1769718243207-471947.png",
+          "toppings": [
+            {
+              "id": 295451,
+              "name": "Termino",
+              "priority": 1,
+              "maxLimit": 1,
+              "minLimit": 0,
+              "type": "radio",
+              "subToppings": [
+                {
+                  "id": 1726822,
+                  "name": "Blue",
+                  "priority": 1,
+                  "price": 0
+                },
+                {
+                  "id": 1726823,
+                  "name": "Termino Medido",
+                  "priority": 1,
+                  "price": 0
+                },
+                {
+                  "id": 1726824,
+                  "name": "Tres Cuartos",
+                  "priority": 1,
+                  "price": 0
+                },
+                {
+                  "id": 1726825,
+                  "name": "Bien Cocido",
+                  "priority": 1,
+                  "price": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 447187,
+          "category": "Promociones",
+          "description": "Promo Ojo de Bife + Guarniciones + 1 Coca Cola 500 ML",
+          "name": "Promo Ojo de Bife",
+          "price": 70,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1769025426282-643748.png",
+          "toppings": []
+        },
+        {
+          "id": 447194,
+          "category": "Promociones",
+          "description": "Promo mixta (Bife al Vacio + Chuleta de Cerdo o Filete de Pollo)",
+          "name": "Promo Mixta 1 Bife de vacio",
+          "price": 85,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1768319534292-775695.png",
+          "toppings": [
+            {
+              "id": 294172,
+              "name": "Elegir Plato",
+              "priority": 1,
+              "maxLimit": 1,
+              "minLimit": 1,
+              "type": "increment",
+              "subToppings": [
+                {
+                  "id": 1718677,
+                  "name": "Chuleta de Cerdo",
+                  "priority": 1,
+                  "price": 0
+                },
+                {
+                  "id": 1718678,
+                  "name": "Filete de Pollo",
+                  "priority": 1,
+                  "price": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 447195,
+          "category": "Promociones",
+          "description": "Promo Mixta Bife  + 10 Guarniciones",
+          "name": "Promo mixta 2 Bife de vacio ",
+          "price": 94,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1768319442123-442886.png",
+          "toppings": []
+        }
+      ]
+    },
+    {
+      "id": 369,
+      "name": "Carnes a la parrilla",
+      "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1769028647502-779273.png",
+      "priority": 6,
+      "products": [
+        {
+          "id": 447145,
+          "category": "Carnes a la parrilla",
+          "description": "Cuadril + 5 Guarniciones",
+          "name": "Cuadril",
+          "price": 58,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770230353073-623359.png",
+          "toppings": [
+            {
+              "id": 294167,
+              "name": "Termino",
+              "priority": 1,
+              "maxLimit": 1,
+              "minLimit": 0,
+              "type": "radio",
+              "subToppings": [
+                {
+                  "id": 1718651,
+                  "name": "Blue",
+                  "priority": 1,
+                  "price": 0
+                },
+                {
+                  "id": 1718653,
+                  "name": "Termino Medio",
+                  "priority": 1,
+                  "price": 0
+                },
+                {
+                  "id": 1718654,
+                  "name": "Tres Cuartos",
+                  "priority": 1,
+                  "price": 0
+                },
+                {
+                  "id": 1718655,
+                  "name": "Bien Cocido",
+                  "priority": 1,
+                  "price": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 447150,
+          "category": "Carnes a la parrilla",
+          "description": "Bife de Chorizo + 5 Guarniciones",
+          "name": "Bife de Chorizo",
+          "price": 55,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1769717900372-358831.png",
+          "toppings": [
+            {
+              "id": 294168,
+              "name": "Termino",
+              "priority": 1,
+              "maxLimit": 1,
+              "minLimit": 0,
+              "type": "radio",
+              "subToppings": [
+                {
+                  "id": 1718656,
+                  "name": "Blue",
+                  "priority": 1,
+                  "price": 0
+                },
+                {
+                  "id": 1718658,
+                  "name": "Termino Medio",
+                  "priority": 1,
+                  "price": 0
+                },
+                {
+                  "id": 1718659,
+                  "name": "Tres Cuarto",
+                  "priority": 1,
+                  "price": 0
+                },
+                {
+                  "id": 1718660,
+                  "name": "Bien Cocido",
+                  "priority": 1,
+                  "price": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 447154,
+          "category": "Carnes a la parrilla",
+          "description": "Chuleta de Cerdo+ 5 Guarniciones",
+          "name": "Chuleta de Cerdo",
+          "price": 43,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1764704429482-885475.png",
+          "toppings": [
+            {
+              "id": 294169,
+              "name": "Termino",
+              "priority": 1,
+              "maxLimit": 1,
+              "minLimit": 0,
+              "type": "radio",
+              "subToppings": [
+                {
+                  "id": 1718661,
+                  "name": "Blue",
+                  "priority": 1,
+                  "price": 0
+                },
+                {
+                  "id": 1718662,
+                  "name": "En su Punto",
+                  "priority": 1,
+                  "price": 0
+                },
+                {
+                  "id": 1718663,
+                  "name": "Termino Medio",
+                  "priority": 1,
+                  "price": 0
+                },
+                {
+                  "id": 1718664,
+                  "name": "Tres Cuartos",
+                  "priority": 1,
+                  "price": 0
+                },
+                {
+                  "id": 1718665,
+                  "name": "Bien Cocido",
+                  "priority": 1,
+                  "price": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 447158,
+          "category": "Carnes a la parrilla",
+          "description": "Costilla de Cerdo + 5 Guarniciones",
+          "name": "Costilla de Cerdo",
+          "price": 55,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1769025307783-123573.png",
+          "toppings": []
+        },
+        {
+          "id": 447160,
+          "category": "Carnes a la parrilla",
+          "description": "Cuadril para 2 Personas  + 10 Guarniciones",
+          "name": "Cuadril para 2 Personas ",
+          "price": 106,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1764175583051-823008.png",
+          "toppings": [
+            {
+              "id": 296320,
+              "name": "Termino",
+              "priority": 1,
+              "maxLimit": 1,
+              "minLimit": 0,
+              "type": "radio",
+              "subToppings": [
+                {
+                  "id": 1730604,
+                  "name": "Blue",
+                  "priority": 0,
+                  "price": 0
+                },
+                {
+                  "id": 1730605,
+                  "name": "Termino medio",
+                  "priority": 0,
+                  "price": 0
+                },
+                {
+                  "id": 1730606,
+                  "name": "Tres Cuartos",
+                  "priority": 0,
+                  "price": 0
+                },
+                {
+                  "id": 1730607,
+                  "name": "Bien Cocido",
+                  "priority": 0,
+                  "price": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 447164,
+          "category": "Carnes a la parrilla",
+          "description": "Filete de Pollo + 5 Guarniciones",
+          "name": "Filete de Pollo",
+          "price": 40,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1769026541668-713797.png",
+          "toppings": []
+        },
+        {
+          "id": 447173,
+          "category": "Carnes a la parrilla",
+          "description": "Punta de S + 5 Guarniciones",
+          "name": "Punta de S",
+          "price": 75,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1769718285570-146551.png",
+          "toppings": [
+            {
+              "id": 294170,
+              "name": "Termino",
+              "priority": 1,
+              "maxLimit": 1,
+              "minLimit": 0,
+              "type": "radio",
+              "subToppings": [
+                {
+                  "id": 1718666,
+                  "name": "Blue",
+                  "priority": 1,
+                  "price": 0
+                },
+                {
+                  "id": 1718668,
+                  "name": "Termino medio",
+                  "priority": 1,
+                  "price": 0
+                },
+                {
+                  "id": 1718669,
+                  "name": "Tres Cuartos",
+                  "priority": 1,
+                  "price": 0
+                },
+                {
+                  "id": 1718670,
+                  "name": "Bien Cocido",
+                  "priority": 1,
+                  "price": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 447176,
+          "category": "Carnes a la parrilla",
+          "description": "Matambre de Cerdo + 5 Guarniciones",
+          "name": "Matambre de Cerdo",
+          "price": 50,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1769024401299-913504.png",
+          "toppings": []
+        },
+        {
+          "id": 447179,
+          "category": "Carnes a la parrilla",
+          "description": "Ojo de Bife + 5 Guarniciones",
+          "name": "Ojo de Bife",
+          "price": 65,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1763667494887-172639.jpeg",
+          "toppings": [
+            {
+              "id": 294171,
+              "name": "Termino",
+              "priority": 1,
+              "maxLimit": 1,
+              "minLimit": 0,
+              "type": "radio",
+              "subToppings": [
+                {
+                  "id": 1718671,
+                  "name": "Blue",
+                  "priority": 1,
+                  "price": 0
+                },
+                {
+                  "id": 1718673,
+                  "name": "Medio",
+                  "priority": 1,
+                  "price": 0
+                },
+                {
+                  "id": 1718674,
+                  "name": "Tres Cuartos",
+                  "priority": 1,
+                  "price": 0
+                },
+                {
+                  "id": 1718675,
+                  "name": "Bien Cocido",
+                  "priority": 1,
+                  "price": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 447181,
+          "category": "Carnes a la parrilla",
+          "description": "Pacumuto de Res + 5 guarniciones",
+          "name": "Pacumuto de Res",
+          "price": 45,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/pacumutoderes.webp",
+          "toppings": []
+        },
+        {
+          "id": 447192,
+          "category": "Carnes a la parrilla",
+          "description": "Tabla Para 4 Personas + 2 Chorizos + Guarniciones ",
+          "name": "Tabla Para 4 Personas",
+          "price": 240,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1769031228213-138023.png",
+          "toppings": [
+            {
+              "id": 295452,
+              "name": "Termino de Punta S",
+              "priority": 1,
+              "maxLimit": 1,
+              "minLimit": 0,
+              "type": "radio",
+              "subToppings": [
+                {
+                  "id": 1726826,
+                  "name": "Blue",
+                  "priority": 0,
+                  "price": 0
+                },
+                {
+                  "id": 1726827,
+                  "name": "Termino medio",
+                  "priority": 0,
+                  "price": 0
+                },
+                {
+                  "id": 1726828,
+                  "name": "Tres Cuarto",
+                  "priority": 0,
+                  "price": 0
+                },
+                {
+                  "id": 1726829,
+                  "name": "Bien Cocido",
+                  "priority": 0,
+                  "price": 0
+                }
+              ]
+            },
+            {
+              "id": 295453,
+              "name": "Termino Ojo de Bife",
+              "priority": 1,
+              "maxLimit": 1,
+              "minLimit": 0,
+              "type": "radio",
+              "subToppings": [
+                {
+                  "id": 1726830,
+                  "name": "Blue",
+                  "priority": 0,
+                  "price": 0
+                },
+                {
+                  "id": 1726831,
+                  "name": "Termino Medio",
+                  "priority": 0,
+                  "price": 0
+                },
+                {
+                  "id": 1726832,
+                  "name": "Tres Cuarto",
+                  "priority": 0,
+                  "price": 0
+                },
+                {
+                  "id": 1726833,
+                  "name": "Bien Cocido",
+                  "priority": 0,
+                  "price": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 447197,
+          "category": "Carnes a la parrilla",
+          "description": "Bife de vacio + 5 Guarniciones",
+          "name": "Bife de vacio",
+          "price": 50,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1769097296236-476852.png",
+          "toppings": []
+        }
+      ]
+    },
+    {
+      "id": 237,
+      "name": "Menú",
+      "urlImage": "",
+      "priority": 5,
+      "products": [
+        {
+          "id": 447183,
+          "category": "Menú",
+          "description": "Pedido Prueba",
+          "name": "Pedido Prueba",
+          "price": 0.01,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/pedidopruevaa.webp",
+          "toppings": []
+        }
+      ]
+    },
+    {
+      "id": 287,
+      "name": "Guarniciones",
+      "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1769028689536-719546.png",
+      "priority": 2,
+      "products": [
+        {
+          "id": 447147,
+          "category": "Guarniciones",
+          "description": "guarniciones",
+          "name": "5 Guarniciones",
+          "price": 20,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1764185037906-413710.png",
+          "toppings": []
+        },
+        {
+          "id": 447153,
+          "category": "Guarniciones",
+          "description": "Chorizo",
+          "name": "Chorizo",
+          "price": 10,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1764184678107-19006.png",
+          "toppings": []
+        },
+        {
+          "id": 447184,
+          "category": "Guarniciones",
+          "description": "Porcion de Papas Fritas",
+          "name": "Porcion de Papas Fritas",
+          "price": 15,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/papasfritas.webp",
+          "toppings": []
+        }
+      ]
+    },
+    {
+      "id": 238,
+      "name": "Bebidas",
+      "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1769028741852-559564.png",
+      "priority": 1,
+      "products": [
+        {
+          "id": 447148,
+          "category": "Bebidas",
+          "description": "Agua 600ml",
+          "name": "Agua 600ml",
+          "price": 8,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/aguasingas600.webp",
+          "toppings": []
+        },
+        {
+          "id": 447149,
+          "category": "Bebidas",
+          "description": "Aquarius 500ml",
+          "name": "Aquarius 500ml",
+          "price": 10,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1769027950620-416713.png",
+          "toppings": []
+        },
+        {
+          "id": 447156,
+          "category": "Bebidas",
+          "description": "CocaCola Sin Azucar 500ml",
+          "name": "CocaCola Sin Azucar 500ml",
+          "price": 10,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/500zero.webp",
+          "toppings": []
+        },
+        {
+          "id": 447163,
+          "category": "Bebidas",
+          "description": "Fanta 500ml",
+          "name": "Fanta 500ml",
+          "price": 10,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/fantanaranja500.webp",
+          "toppings": []
+        },
+        {
+          "id": 447167,
+          "category": "Bebidas",
+          "description": "Jugos de Frutas",
+          "name": "Jugos de Frutas",
+          "price": 10,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1769026429271-444952.png",
+          "toppings": []
+        },
+        {
+          "id": 447177,
+          "category": "Bebidas",
+          "description": "bebida ",
+          "name": "Mocochimchi",
+          "price": 10,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770412495222-628077.png",
+          "toppings": []
+        },
+        {
+          "id": 447188,
+          "category": "Bebidas",
+          "description": "Soda de 2 Litros ",
+          "name": "Soda de 2 Litros ",
+          "price": 25,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/soda2litros.webp",
+          "toppings": []
+        },
+        {
+          "id": 447191,
+          "category": "Bebidas",
+          "description": "Sprite 500ml",
+          "name": "Sprite 500ml",
+          "price": 10,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/sprite500.webp",
+          "toppings": []
+        },
+        {
+          "id": 447198,
+          "category": "Bebidas",
+          "description": "CocaCola 500ml",
+          "name": "CocaCola 500ml",
+          "price": 10,
+          "oldPrice": null,
+          "stock": 0,
+          "priority": 1,
+          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/coca500ml.webp",
+          "toppings": []
+        }
+      ]
+    }
+  ]
+}
