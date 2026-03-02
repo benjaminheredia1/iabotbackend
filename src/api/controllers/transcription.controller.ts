@@ -61,7 +61,9 @@ export class TranscriptionController {
 
       // 2. IDENTIFICAR PRODUCTOS (NLP) 🧠
       // Aquí conectamos el texto con el menú del restaurante
-      const products = this.nlp.identifyProd(text, phone);
+      // Usamos serverId o un key extraído para Orama
+      const locationKey = req.body.locationKey || req.query.locationKey || 'latest';
+      const products = await this.nlp.identifyProd(text, phone, locationKey);
 
       const record: TranscriptionRecord = {
         id: `txn_${Date.now()}`,

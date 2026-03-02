@@ -1,0 +1,8 @@
+root ::= ws command ws
+command ::= (quantity ws)? product (ws modify)* (ws "y" ws command)*
+
+ws ::= [ \t\n]*
+quantity ::= "un" | "una" | "dos" | "tres" | "cuatro" | "cinco"
+
+product ::= "empanada integral" | "queque de zanahoria" | "galleta oreo" | "galleta red velet" | "galleta" | "brownie" | "sandwich de pollo" | "sandwich de pernil" | "rollito chedar" | "rollto crapresse" | "croissant" | "queque de chocolate" | "media luna" | "chocolate caliente" | "cappuchino" | "cappuccino con esencia" | "americano" | "cortado" | "expresso" | "flat white" | "matcha latte" | "wild matcha" | "matcha latte frio" | "chocoberry" | "pink latte" | "latte frio con esencia" | "latte frio" | "americano frio" | "cold brew" | "matcha coco" | "salted vainilla" | "caramel macchiato frío" | "caramel macchiato"
+modify ::= ("con" | "sin" | "extra") ws ("queso" | "bacon" | "ketchup")

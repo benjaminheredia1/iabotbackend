@@ -4,27 +4,30 @@ import { logger } from '../utils/logger';
 import { NLPDictionaries } from './nlp/dictionaries';
 import { NLPMatcher } from './nlp/matcher';
 import { GrammarEngine } from './grammar/engine';
+import { OramaMenuService } from '../services/orama.service';
 
 export class NLP {
   private dictionaries: NLPDictionaries;
   private matcher: NLPMatcher;
+  public oramaMenuService: OramaMenuService;
 
-  constructor(private jsonContextFunction: (phone: string, mode: number) => boolean) {
+  constructor(private jsonContextFunction: (phone: string, mode: number) => boolean, oramaMenuService?: OramaMenuService) {
     // Inicializamos las piezas del rompecabezas
     this.dictionaries = new NLPDictionaries();
     this.matcher = new NLPMatcher();
+    this.oramaMenuService = oramaMenuService || new OramaMenuService();
     logger.info('🧠 Sistema NLP (Orquestador) inicializado correctamente.');
   }
 
   /**
    * Proceso principal de identificación de productos y comandos
    */
-  public identifyProd(text: string, phone: string): ProductResult[] {
+  public async identifyProd(text: string, phone: string, locationKey: string = 'latest'): Promise<ProductResult[]> {
     // 1. Actualizar el contexto del usuario (lógica original)
     this.jsonContextFunction(phone, 2);
 
-    // 2. Fase de Búsqueda: Localizar todos los términos conocidos
-    const rawResults = this.matcher.searchAll(text, this.dictionaries);
+    // 2. Fase de Búsqueda: Localizar todos los términos conocidos + Productos de Orama
+    const rawResults = await this.matcher.searchAllAsync(text, this.dictionaries, this.oramaMenuService, locationKey);
 
     // 3. Fase Gramatical: Aplicar motor de reglas (Pipeline)
     const grammarEngine = new GrammarEngine(

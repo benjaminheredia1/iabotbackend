@@ -3,9 +3,16 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { TotemLoginWebhookDto } from '../../types/webhook.types';
 import { logger } from '../../utils/logger';
+import { generateGbnf } from '../../utils/gbnf.generator';
+import { OramaMenuService } from '../../services/orama.service';
 
 export class WebhookController {
-  constructor() {}
+  private oramaService?: OramaMenuService;
+
+  // Inyectamos el servicio opcional de Orama
+  constructor(oramaService?: OramaMenuService) {
+    this.oramaService = oramaService;
+  }
 
   public handleTotemLogin = async (req: Request, res: Response): Promise<void> => {
     try {
@@ -61,6 +68,24 @@ export class WebhookController {
       fs.writeFileSync(menuFilePath, JSON.stringify(payload, null, 2), 'utf-8');
       logger.info(`Menú persistido correctamente en: ${menuFilePath}`);
       
+      // Construir la gramática GBNF basada en los productos y guardarla a disco
+      const gbnfString = generateGbnf(payload);
+      const gbnfFileName = payload.clientId && payload.locationId 
+        ? `menu_c${payload.clientId}_l${payload.locationId}.gbnf` 
+        : `menu_latest.gbnf`;
+      const gbnfFilePath = path.join(contextsDir, gbnfFileName);
+      
+      fs.writeFileSync(gbnfFilePath, gbnfString, 'utf-8');
+      logger.info(`Reglas GBNF generadas y persistidas en: ${gbnfFilePath}`);
+      
+      // Si tenemos Orama indexando en caliente, lo actualizamos también
+      if (this.oramaService) {
+        const key = payload.clientId && payload.locationId 
+          ? `c${payload.clientId}_l${payload.locationId}` 
+          : 'latest';
+        await this.oramaService.buildIndexForLocation(key, payload);
+      }
+
       // TODO: Implementar la lógica real de sincronización de menú aquí
       // 1. Validar que el clientId y locationId existen en la base de datos de Whisper.
       // 2. Generar/Obtener el Menú correspondiente a esa ubicación y cliente.

@@ -9,6 +9,7 @@ import { WebhookController } from './controllers/webhook.controller';
 import { WhisperService } from '../services/whisper';
 import { SocketService } from '../services/socket.service';
 import { HistoryService } from '../services/history.service';
+import { OramaMenuService } from '../services/orama.service';
 import { NLP } from '../core/nlp';
 
 /**
@@ -18,13 +19,16 @@ export const createApiRouter = (
   nlp: NLP,
   whisper: WhisperService,
   history: HistoryService,
-  socket: SocketService
+  socket: SocketService,
+  orama?: OramaMenuService
 ): Router => {
   const router = Router();
 
   // Inyectamos las 4 dependencias en el controlador
   const controller = new TranscriptionController(nlp, whisper, history, socket);
-  const webhookController = new WebhookController();
+  
+  // Inyectamos Orama en el webhook
+  const webhookController = new WebhookController(orama);
 
   // Configuración de Multer para archivos (Multipart)
   const upload = multer({

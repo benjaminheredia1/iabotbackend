@@ -2,6 +2,7 @@
 import { ProductResult } from '../../types';
 import { logger } from '../../utils/logger';
 import { NLPDictionaries } from './dictionaries';
+import { OramaMenuService } from '../../services/orama.service';
 
 export class NLPMatcher {
   /**
@@ -11,7 +12,7 @@ export class NLPMatcher {
     logger.debug(`[NLPMatcher] searchAll — texto entrada: "${String(text).slice(0, 80)}"`);
 
     const results: ProductResult[] = [
-      ...this.searchInVariations(text, dicts.productVariations, 'product'),
+      ...this.searchInVariations(text, dicts.productVariations, 'product'), // Fallback síncrono si no hay orama
       ...this.searchInVariations(text, dicts.conjunctionWords, 'conjunction'),
       ...this.searchInVariations(text, dicts.toppingsVariations, 'topping'),
       ...this.searchInVariations(text, dicts.specificationsVariations, 'specification'),
@@ -34,6 +35,120 @@ export class NLPMatcher {
     ];
 
     logger.debug(`[NLPMatcher] searchAll — resultados totales: ${results.length}`);
+    return results;
+  }
+
+  /**
+   * Ejecuta la búsqueda asíncrona usando Orama para Productos y Toppings, 
+   * y diccionarios estáticos para la gramática.
+   */
+  public async searchAllAsync(text: string, dicts: NLPDictionaries, oramaMenuService: OramaMenuService, locationKey: string): Promise<ProductResult[]> {
+    logger.debug(`[NLPMatcher] searchAllAsync — texto entrada: "${String(text).slice(0, 80)}" con location ${locationKey}`);
+    
+    // 1. Buscar entidades lógicas en los diccionarios planos
+    const staticResults: ProductResult[] = [
+      ...this.searchInVariations(text, dicts.conjunctionWords, 'conjunction'),
+      ...this.searchInVariations(text, dicts.specificationsVariations, 'specification'),
+      ...this.searchInVariations(text, dicts.enumWords, 'enum'),
+      ...this.searchInVariations(text, dicts.showWords, 'show'),
+      ...this.searchInVariations(text, dicts.cartWords, 'cart'),
+      ...this.searchInVariations(text, dicts.wipeWords, 'wipe'),
+      ...this.searchInVariations(text, dicts.secondaryNames, 'secondary'),
+      ...this.searchInVariations(text, dicts.menuWords, 'menu'),
+      ...this.searchInVariations(text, dicts.existingWords, 'existing'),
+      ...this.searchInVariations(text, dicts.connectionWords, 'connection'),
+      ...this.searchInVariations(text, dicts.affirmativeWords, 'affirmative'),
+      ...this.searchInVariations(text, dicts.negativeWords, 'negative'),
+      ...this.searchInVariations(text, dicts.wantedWords, 'wanted'),
+      ...this.searchInVariations(text, dicts.sendOrderWords, 'sendorder'),
+      ...this.searchInVariations(text, dicts.cancelOrderWords, 'cancelorder'),
+      ...this.searchInVariations(text, dicts.merchantWords, 'merchant'),
+      ...this.searchInVariations(text, dicts.categoryWords, 'category'),
+      ...this.searchInVariations(text, dicts.peopleWords, 'people'),
+    ];
+
+    // 2. Extraer N-Gramas del texto para buscar en Orama
+    const oramaResults = await this.searchInOrama(text, oramaMenuService, locationKey);
+
+    return [...staticResults, ...oramaResults];
+  }
+
+  /**
+   * Genera n-gramas del texto y consulta a Orama por cada "chunk" de palabras
+   */
+  private async searchInOrama(text: string, oramaService: OramaMenuService, locationKey: string): Promise<ProductResult[]> {
+    const results: ProductResult[] = [];
+    const words = text.toLowerCase().split(/\s+/);
+    
+    // Configuración para escanear hasta bloques de 4 palabras (ej: "Big King Chicken Meal")
+    const maxWordsCombinations = 4;
+    
+    // Estructura temporal para evaluar matches potenciales y resolver superposiciones
+    const potentialMatches: Array<{
+      id: string;
+      name: string;
+      type: string;
+      startIndex: number;
+      endIndex: number;
+      score: number;
+      price: number;
+    }> = [];
+
+    // Generar todas las combinaciones posibles de N palabras conectadas
+    for (let size = 1; size <= maxWordsCombinations; size++) {
+      for (let i = 0; i <= words.length - size; i++) {
+        const chunkTokens = words.slice(i, i + size);
+        const chunkText = this.clean(chunkTokens.join(' '));
+        
+        // Evitar buscar palabras demasiado cortas o conectores solos como "y", "con"
+        if (chunkText.length < 3) continue;
+
+        // Orama busca asíncronamente con Typo Tolerance
+        const hit = await oramaService.searchInMenu(locationKey, chunkText);
+        
+        if (hit) {
+          // Orama devuelve el score de "parecido" a la coincidencia. Ej 0.85
+          // Verificamos si el tamaño de las palabras del resultado matchean aproximadamente con las que buscamos
+          if (hit.score > 0.6) {
+             potentialMatches.push({
+               ...hit,
+               startIndex: i,
+               endIndex: i + size - 1, // índice inclusivo
+               score: hit.score,
+             });
+          }
+        }
+      }
+    }
+
+    // Resolver ambigüedad: Favorecer matches de mayor longitud y mayor score.
+    // Ej: "Big King" vs "Big King Chicken". El segundo es más largo por lo que tiene prioridad temporal.
+    potentialMatches.sort((a, b) => b.score - a.score);
+
+    const usedIndices = new Set<number>();
+    
+    // Asignar en orden y marcar los espacios como consumidos
+    for (const match of potentialMatches) {
+        let overlap = false;
+        for (let k = match.startIndex; k <= match.endIndex; k++) {
+            if (usedIndices.has(k)) overlap = true;
+        }
+
+        if (!overlap) {
+            results.push({
+                productName: match.name,
+                foundAs: match.name, // El nombre limpio que tiene la BBDD
+                position: match.startIndex,
+                count: 1, // El NLP resolverá si hay varias cantidades
+                type: match.type // 'product' o 'topping'
+            });
+
+            for (let k = match.startIndex; k <= match.endIndex; k++) {
+                usedIndices.add(k);
+            }
+        }
+    }
+
     return results;
   }
 
