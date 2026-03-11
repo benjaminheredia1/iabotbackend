@@ -10,38 +10,39 @@ export function generateGbnf(menuData: any): string {
   const productNames: string[] = [];
   const toppingNames: string[] = [];
 
-  // Extraemos los productos y toppings (suponiendo que mandan un array de categorías o productos en el payload)
-  // Como no conocemos la estructura exacta del payload de 'totem_login', adaptaremos la búsqueda libremente.
+  // Extraemos los productos y toppings
+  let categoriesToScan = [];
   
-  // Buscar de forma recursiva todo objeto que tenga "name", y determinar si es producto o subtopping.
-  // Según la data real, el arreglo viene en: payload.menu -> products -> toppings -> options (o subtoppings)
-  const categoriesToScan = menuData.menu || menuData.categories;
+  if (menuData.categories && Array.isArray(menuData.categories)) {
+    categoriesToScan = menuData.categories;
+  } else if (menuData.menu && menuData.menu.categories && Array.isArray(menuData.menu.categories)) {
+    categoriesToScan = menuData.menu.categories;
+  } else if (Array.isArray(menuData)) {
+    categoriesToScan = menuData;
+  } else if (menuData.menu && Array.isArray(menuData.menu)) {
+    categoriesToScan = menuData.menu;
+  }
   
   if (categoriesToScan && Array.isArray(categoriesToScan)) {
     categoriesToScan.forEach((cat: any) => {
       if (cat.products && Array.isArray(cat.products)) {
         cat.products.forEach((prod: any) => {
           if (prod.name) {
-            // Reemplazamos espacios múltiples o caracteres raros para evitar fallos en GBNF
-            const cleanName = prod.name.toLowerCase().trim().replace(/['"]/g, '');
+            const cleanName = prod.name.trim().replace(/['"]/g, '').toLowerCase();
             productNames.push(`"${cleanName}"`);
           }
           if (prod.toppings && Array.isArray(prod.toppings)) {
             prod.toppings.forEach((top: any) => {
-              // Si el topping tiene subtoppings (u options)
-              // Aquí arreglamos el typo de "subtoppings" a "subToppings"
               const subItems = top.subToppings || top.subtoppings || top.options || [];
-              
               if (Array.isArray(subItems) && subItems.length > 0) {
                 subItems.forEach((sub: any) => {
                   if (sub.name) {
-                    const cleanSub = sub.name.toLowerCase().trim().replace(/['"]/g, '');
+                    const cleanSub = sub.name.trim().replace(/['"]/g, '').toLowerCase();
                     toppingNames.push(`"${cleanSub}"`);
                   }
                 });
-              } else if (top.name) { // O si el topping en sí es el modificador y no tiene hijos
-                const cleanTop = top.name.toLowerCase().trim().replace(/['"]/g, '');
-                // Filtramos palabras genéricas de grupo como "Extra" o "Elije tu salsa"
+              } else if (top.name) {
+                const cleanTop = top.name.trim().replace(/['"]/g, '').toLowerCase();
                 if (cleanTop !== "extra" && cleanTop !== "opciones" && cleanTop !== "elige") {
                   toppingNames.push(`"${cleanTop}"`);
                 }

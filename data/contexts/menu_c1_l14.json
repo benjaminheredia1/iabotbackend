@@ -1,438 +1,441 @@
 {
-  "imei": "TOTEMBOT",
-  "locationId": 14,
-  "clientId": 1,
+  "imei": "totembot",
+  "locationId": "14",
+  "clientId": "1",
   "licenseKey": "totem001",
-  "timestamp": "2026-03-02T20:15:46.547Z",
+  "timestamp": "2026-03-11T11:50:25.041883",
   "event": "totem_login",
-  "menu": [
-    {
-      "id": 2144,
-      "name": "Acompañamiento",
-      "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771535194109-277873.jpg",
-      "priority": 1,
-      "products": [
-        {
-          "id": 452936,
-          "category": "Acompañamiento",
-          "description": "EMPANADA INTEGRAL",
-          "name": "EMPANADA INTEGRAL",
-          "price": 9,
-          "oldPrice": null,
-          "stock": 0,
-          "priority": 1,
-          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770764840352-294116.webp",
-          "toppings": []
-        },
-        {
-          "id": 452937,
-          "category": "Acompañamiento",
-          "description": "QUEQUE DE ZANAHORIA",
-          "name": "QUEQUE DE ZANAHORIA",
-          "price": 10,
-          "oldPrice": null,
-          "stock": 0,
-          "priority": 1,
-          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770765046278-76695.webp",
-          "toppings": []
-        },
-        {
-          "id": 452938,
-          "category": "Acompañamiento",
-          "description": "GALLETA OREO",
-          "name": "GALLETA OREO",
-          "price": 10,
-          "oldPrice": null,
-          "stock": 0,
-          "priority": 1,
-          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771539524103-811964.jpg",
-          "toppings": []
-        },
-        {
-          "id": 452939,
-          "category": "Acompañamiento",
-          "description": "GALLETA RED VELET",
-          "name": "GALLETA RED VELET",
-          "price": 10,
-          "oldPrice": null,
-          "stock": 0,
-          "priority": 1,
-          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771539112609-698418.jpg",
-          "toppings": []
-        },
-        {
-          "id": 452940,
-          "category": "Acompañamiento",
-          "description": "GALLETA  ",
-          "name": "GALLETA ",
-          "price": 10,
-          "oldPrice": null,
-          "stock": 0,
-          "priority": 1,
-          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771539594369-119199.jpg",
-          "toppings": []
-        },
-        {
-          "id": 452941,
-          "category": "Acompañamiento",
-          "description": "BROWNIE",
-          "name": "BROWNIE",
-          "price": 7,
-          "oldPrice": null,
-          "stock": 0,
-          "priority": 1,
-          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771533998514-570805.png",
-          "toppings": []
-        },
-        {
-          "id": 452942,
-          "category": "Acompañamiento",
-          "description": "SANDWICH DE POLLO",
-          "name": "SANDWICH DE POLLO",
-          "price": 15,
-          "oldPrice": null,
-          "stock": 0,
-          "priority": 1,
-          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771102782140-83308.webp",
-          "toppings": []
-        },
-        {
-          "id": 452943,
-          "category": "Acompañamiento",
-          "description": "SANDWICH DE PERNIL",
-          "name": "SANDWICH DE PERNIL",
-          "price": 15,
-          "oldPrice": null,
-          "stock": 0,
-          "priority": 1,
-          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771102804203-591173.webp",
-          "toppings": []
-        },
-        {
-          "id": 452944,
-          "category": "Acompañamiento",
-          "description": "ROLLITO CHEDAR",
-          "name": "ROLLITO CHEDAR",
-          "price": 13,
-          "oldPrice": null,
-          "stock": 0,
-          "priority": 1,
-          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771539447788-76957.jpg",
-          "toppings": []
-        },
-        {
-          "id": 452945,
-          "category": "Acompañamiento",
-          "description": "ROLLTO CRAPRESSE",
-          "name": "ROLLTO CRAPRESSE",
-          "price": 10,
-          "oldPrice": null,
-          "stock": 0,
-          "priority": 1,
-          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771102731332-668305.webp",
-          "toppings": []
-        },
-        {
-          "id": 452946,
-          "category": "Acompañamiento",
-          "description": "JAMON Y QUESO",
-          "name": "CROISSANT",
-          "price": 13,
-          "oldPrice": null,
-          "stock": 0,
-          "priority": 1,
-          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771535093920-506925.jpg",
-          "toppings": []
-        },
-        {
-          "id": 452947,
-          "category": "Acompañamiento",
-          "description": "QUEQUE DE CHOCOLATE",
-          "name": "QUEQUE DE CHOCOLATE",
-          "price": 10,
-          "oldPrice": null,
-          "stock": 0,
-          "priority": 1,
-          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771539357479-898649.jpg",
-          "toppings": []
-        },
-        {
-          "id": 452973,
-          "category": "Acompañamiento",
-          "description": "MEDIA LUNA",
-          "name": "MEDIA LUNA",
-          "price": 6,
-          "oldPrice": null,
-          "stock": 0,
-          "priority": 1,
-          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771534991793-134048.jpg",
-          "toppings": []
-        }
-      ]
-    },
-    {
-      "id": 2146,
-      "name": "Bebida calientes",
-      "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771535364323-571619.jpg",
-      "priority": 1,
-      "products": [
-        {
-          "id": 452957,
-          "category": "Bebida calientes",
-          "description": "CHOCOLATE + LECHE",
-          "name": "CHOCOLATE CALIENTE",
-          "price": 13,
-          "oldPrice": null,
-          "stock": 0,
-          "priority": 1,
-          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771102645905-44392.webp",
-          "toppings": []
-        },
-        {
-          "id": 452966,
-          "category": "Bebida calientes",
-          "description": "EXPRESSO + LECHE",
-          "name": "CAPPUCHINO",
-          "price": 12,
-          "oldPrice": null,
-          "stock": 0,
-          "priority": 1,
-          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771538016849-238520.jpg",
-          "toppings": []
-        },
-        {
-          "id": 452967,
-          "category": "Bebida calientes",
-          "description": "VAINILLA CARAMELO MOCCA",
-          "name": "CAPPUCCINO CON ESENCIA",
-          "price": 15,
-          "oldPrice": null,
-          "stock": 0,
-          "priority": 1,
-          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771538767222-239626.jpg",
-          "toppings": []
-        },
-        {
-          "id": 452968,
-          "category": "Bebida calientes",
-          "description": "EXPRESSO + AGUA",
-          "name": "AMERICANO",
-          "price": 0.04,
-          "oldPrice": null,
-          "stock": 0,
-          "priority": 1,
-          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771531325865-756432.png",
-          "toppings": []
-        },
-        {
-          "id": 452969,
-          "category": "Bebida calientes",
-          "description": "EXPRESSO DOBLE + LECHE",
-          "name": "CORTADO",
-          "price": 12,
-          "oldPrice": null,
-          "stock": 0,
-          "priority": 1,
-          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771102568278-904631.webp",
-          "toppings": []
-        },
-        {
-          "id": 452970,
-          "category": "Bebida calientes",
-          "description": "CAFE CORTO + AGUA",
-          "name": "EXPRESSO",
-          "price": 10,
-          "oldPrice": null,
-          "stock": 0,
-          "priority": 1,
-          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770762563741-253272.webp",
-          "toppings": []
-        },
-        {
-          "id": 452971,
-          "category": "Bebida calientes",
-          "description": "EXPRESSO DOBLE + LECHE",
-          "name": "FLAT WHITE",
-          "price": 12,
-          "oldPrice": null,
-          "stock": 0,
-          "priority": 1,
-          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771538956449-19624.jpg",
-          "toppings": []
-        },
-        {
-          "id": 452972,
-          "category": "Bebida calientes",
-          "description": "TE VERDE JAPONÉS + LECHE",
-          "name": "MATCHA LATTE",
-          "price": 12,
-          "oldPrice": null,
-          "stock": 0,
-          "priority": 1,
-          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771536034754-47433.jpg",
-          "toppings": []
-        }
-      ]
-    },
-    {
-      "id": 787,
-      "name": "Bebidas frías",
-      "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771535444864-768734.jpg",
-      "priority": 1,
-      "products": [
-        {
-          "id": 452958,
-          "category": "Bebidas frías",
-          "description": "TE VERDE JAPONES + LECHE + FRUTOS ROJOS + HIELO",
-          "name": "WILD MATCHA",
-          "price": 18,
-          "oldPrice": null,
-          "stock": 0,
-          "priority": 1,
-          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771538073971-920712.jpg",
-          "toppings": []
-        },
-        {
-          "id": 452959,
-          "category": "Bebidas frías",
-          "description": "TE VERDE JAPONES + LECHE + HIELO ",
-          "name": "MATCHA LATTE FRIO",
-          "price": 15,
-          "oldPrice": null,
-          "stock": 0,
-          "priority": 1,
-          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770764576779-910822.webp",
-          "toppings": []
-        },
-        {
-          "id": 452960,
-          "category": "Bebidas frías",
-          "description": "LECHE + JARABE DE CHOCOLATE + JARABE DE FRUTOS ROJOS + HIELO",
-          "name": "CHOCOBERRY",
-          "price": 18,
-          "oldPrice": null,
-          "stock": 0,
-          "priority": 1,
-          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771626788186-644432.png",
-          "toppings": []
-        },
-        {
-          "id": 452961,
-          "category": "Bebidas frías",
-          "description": "ESPRESSO DOBLE + LECHE + ESENCIA DE FRUTOS ROJOS + HIELO",
-          "name": "PINK LATTE",
-          "price": 18,
-          "oldPrice": null,
-          "stock": 0,
-          "priority": 1,
-          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771102684612-329782.webp",
-          "toppings": []
-        },
-        {
-          "id": 452962,
-          "category": "Bebidas frías",
-          "description": "VAINILLA CARAMELO MOCCA",
-          "name": "LATTE FRIO CON ESENCIA",
-          "price": 18,
-          "oldPrice": null,
-          "stock": 0,
-          "priority": 1,
-          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771539045828-38914.jpg",
-          "toppings": []
-        },
-        {
-          "id": 452963,
-          "category": "Bebidas frías",
-          "description": "EXPRESSO DOBLE + LECHE + HIELO",
-          "name": "LATTE FRIO",
-          "price": 15,
-          "oldPrice": null,
-          "stock": 0,
-          "priority": 1,
-          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771538288171-652616.jpg",
-          "toppings": []
-        },
-        {
-          "id": 452964,
-          "category": "Bebidas frías",
-          "description": "EXPRESSO DOBLE + AGUA + HIELO",
-          "name": "AMERICANO FRIO",
-          "price": 15,
-          "oldPrice": null,
-          "stock": 0,
-          "priority": 1,
-          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771538375990-670479.jpg",
-          "toppings": []
-        },
-        {
-          "id": 452965,
-          "category": "Bebidas frías",
-          "description": "CAFÉ INFUSIONADO POR 12 HRS",
-          "name": "COLD BREW",
-          "price": 15,
-          "oldPrice": null,
-          "stock": 0,
-          "priority": 1,
-          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771538810817-265971.jpg",
-          "toppings": []
-        }
-      ]
-    },
-    {
-      "id": 2145,
-      "name": "Nuevo",
-      "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771530277992-769583.png",
-      "priority": 1,
-      "products": [
-        {
-          "id": 452974,
-          "category": "Nuevo",
-          "description": "TE VERDE JAPONES + LECHE + JARABE DE COCO",
-          "name": "MATCHA COCO",
-          "price": 18,
-          "oldPrice": null,
-          "stock": 0,
-          "priority": 1,
-          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771102603600-771092.webp",
-          "toppings": []
-        },
-        {
-          "id": 452975,
-          "category": "Nuevo",
-          "description": "EXPRESSO DOBLE + LECHE + JARABE DE VAINILLA + HIELO + SAL",
-          "name": "SALTED VAINILLA",
-          "price": 18,
-          "oldPrice": null,
-          "stock": 0,
-          "priority": 1,
-          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771102448392-926594.webp",
-          "toppings": []
-        },
-        {
-          "id": 452976,
-          "category": "Nuevo",
-          "description": "EXPRESO DOBLE + LECHE +HIELO + JARABE DE CARAMELO",
-          "name": "CARAMEL MACCHIATO FRÍO ",
-          "price": 18,
-          "oldPrice": null,
-          "stock": 0,
-          "priority": 1,
-          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771534090932-724568.png",
-          "toppings": []
-        },
-        {
-          "id": 452977,
-          "category": "Nuevo",
-          "description": "EXPRESSO + LECHE + JARABE DE CARAMELO ",
-          "name": "CARAMEL MACCHIATO",
-          "price": 15,
-          "oldPrice": null,
-          "stock": 0,
-          "priority": 1,
-          "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771534114205-476292.png",
-          "toppings": []
-        }
-      ]
-    }
-  ]
+  "menu": {
+    "merchantId": 57,
+    "categories": [
+      {
+        "id": 2144,
+        "name": "Acompañamiento",
+        "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771535194109-277873.jpg",
+        "priority": 1,
+        "products": [
+          {
+            "id": 452936,
+            "category": "Acompañamiento",
+            "description": "EMPANADA INTEGRAL",
+            "name": "EMPANADA INTEGRAL",
+            "price": 9,
+            "oldPrice": null,
+            "stock": 0,
+            "priority": 1,
+            "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770764840352-294116.webp",
+            "toppings": []
+          },
+          {
+            "id": 452937,
+            "category": "Acompañamiento",
+            "description": "QUEQUE DE ZANAHORIA",
+            "name": "QUEQUE DE ZANAHORIA",
+            "price": 10,
+            "oldPrice": null,
+            "stock": 0,
+            "priority": 1,
+            "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770765046278-76695.webp",
+            "toppings": []
+          },
+          {
+            "id": 452938,
+            "category": "Acompañamiento",
+            "description": "GALLETA OREO",
+            "name": "GALLETA OREO",
+            "price": 10,
+            "oldPrice": null,
+            "stock": 0,
+            "priority": 1,
+            "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771539524103-811964.jpg",
+            "toppings": []
+          },
+          {
+            "id": 452939,
+            "category": "Acompañamiento",
+            "description": "GALLETA RED VELET",
+            "name": "GALLETA RED VELET",
+            "price": 10,
+            "oldPrice": null,
+            "stock": 0,
+            "priority": 1,
+            "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771539112609-698418.jpg",
+            "toppings": []
+          },
+          {
+            "id": 452940,
+            "category": "Acompañamiento",
+            "description": "GALLETA  ",
+            "name": "GALLETA ",
+            "price": 10,
+            "oldPrice": null,
+            "stock": 0,
+            "priority": 1,
+            "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771539594369-119199.jpg",
+            "toppings": []
+          },
+          {
+            "id": 452941,
+            "category": "Acompañamiento",
+            "description": "BROWNIE",
+            "name": "BROWNIE",
+            "price": 7,
+            "oldPrice": null,
+            "stock": 0,
+            "priority": 1,
+            "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771533998514-570805.png",
+            "toppings": []
+          },
+          {
+            "id": 452942,
+            "category": "Acompañamiento",
+            "description": "SANDWICH DE POLLO",
+            "name": "SANDWICH DE POLLO",
+            "price": 15,
+            "oldPrice": null,
+            "stock": 0,
+            "priority": 1,
+            "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771102782140-83308.webp",
+            "toppings": []
+          },
+          {
+            "id": 452943,
+            "category": "Acompañamiento",
+            "description": "SANDWICH DE PERNIL",
+            "name": "SANDWICH DE PERNIL",
+            "price": 15,
+            "oldPrice": null,
+            "stock": 0,
+            "priority": 1,
+            "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771102804203-591173.webp",
+            "toppings": []
+          },
+          {
+            "id": 452944,
+            "category": "Acompañamiento",
+            "description": "ROLLITO CHEDAR",
+            "name": "ROLLITO CHEDAR",
+            "price": 13,
+            "oldPrice": null,
+            "stock": 0,
+            "priority": 1,
+            "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771539447788-76957.jpg",
+            "toppings": []
+          },
+          {
+            "id": 452945,
+            "category": "Acompañamiento",
+            "description": "ROLLTO CRAPRESSE",
+            "name": "ROLLTO CRAPRESSE",
+            "price": 10,
+            "oldPrice": null,
+            "stock": 0,
+            "priority": 1,
+            "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771102731332-668305.webp",
+            "toppings": []
+          },
+          {
+            "id": 452946,
+            "category": "Acompañamiento",
+            "description": "JAMON Y QUESO",
+            "name": "CROISSANT",
+            "price": 13,
+            "oldPrice": null,
+            "stock": 0,
+            "priority": 1,
+            "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771535093920-506925.jpg",
+            "toppings": []
+          },
+          {
+            "id": 452947,
+            "category": "Acompañamiento",
+            "description": "QUEQUE DE CHOCOLATE",
+            "name": "QUEQUE DE CHOCOLATE",
+            "price": 10,
+            "oldPrice": null,
+            "stock": 0,
+            "priority": 1,
+            "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771539357479-898649.jpg",
+            "toppings": []
+          },
+          {
+            "id": 452973,
+            "category": "Acompañamiento",
+            "description": "MEDIA LUNA",
+            "name": "MEDIA LUNA",
+            "price": 6,
+            "oldPrice": null,
+            "stock": 0,
+            "priority": 1,
+            "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771534991793-134048.jpg",
+            "toppings": []
+          }
+        ]
+      },
+      {
+        "id": 2146,
+        "name": "Bebida calientes",
+        "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771535364323-571619.jpg",
+        "priority": 1,
+        "products": [
+          {
+            "id": 452957,
+            "category": "Bebida calientes",
+            "description": "CHOCOLATE + LECHE",
+            "name": "CHOCOLATE CALIENTE",
+            "price": 13,
+            "oldPrice": null,
+            "stock": 0,
+            "priority": 1,
+            "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771102645905-44392.webp",
+            "toppings": []
+          },
+          {
+            "id": 452966,
+            "category": "Bebida calientes",
+            "description": "EXPRESSO + LECHE",
+            "name": "CAPPUCHINO",
+            "price": 12,
+            "oldPrice": null,
+            "stock": 0,
+            "priority": 1,
+            "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771538016849-238520.jpg",
+            "toppings": []
+          },
+          {
+            "id": 452967,
+            "category": "Bebida calientes",
+            "description": "VAINILLA CARAMELO MOCCA",
+            "name": "CAPPUCCINO CON ESENCIA",
+            "price": 15,
+            "oldPrice": null,
+            "stock": 0,
+            "priority": 1,
+            "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771538767222-239626.jpg",
+            "toppings": []
+          },
+          {
+            "id": 452968,
+            "category": "Bebida calientes",
+            "description": "EXPRESSO + AGUA",
+            "name": "AMERICANO",
+            "price": 0.04,
+            "oldPrice": null,
+            "stock": 0,
+            "priority": 1,
+            "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771531325865-756432.png",
+            "toppings": []
+          },
+          {
+            "id": 452969,
+            "category": "Bebida calientes",
+            "description": "EXPRESSO DOBLE + LECHE",
+            "name": "CORTADO",
+            "price": 12,
+            "oldPrice": null,
+            "stock": 0,
+            "priority": 1,
+            "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771102568278-904631.webp",
+            "toppings": []
+          },
+          {
+            "id": 452970,
+            "category": "Bebida calientes",
+            "description": "CAFE CORTO + AGUA",
+            "name": "EXPRESSO",
+            "price": 10,
+            "oldPrice": null,
+            "stock": 0,
+            "priority": 1,
+            "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770762563741-253272.webp",
+            "toppings": []
+          },
+          {
+            "id": 452971,
+            "category": "Bebida calientes",
+            "description": "EXPRESSO DOBLE + LECHE",
+            "name": "FLAT WHITE",
+            "price": 12,
+            "oldPrice": null,
+            "stock": 0,
+            "priority": 1,
+            "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771538956449-19624.jpg",
+            "toppings": []
+          },
+          {
+            "id": 452972,
+            "category": "Bebida calientes",
+            "description": "TE VERDE JAPONÉS + LECHE",
+            "name": "MATCHA LATTE",
+            "price": 12,
+            "oldPrice": null,
+            "stock": 0,
+            "priority": 1,
+            "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771536034754-47433.jpg",
+            "toppings": []
+          }
+        ]
+      },
+      {
+        "id": 787,
+        "name": "Bebidas frías",
+        "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771535444864-768734.jpg",
+        "priority": 1,
+        "products": [
+          {
+            "id": 452958,
+            "category": "Bebidas frías",
+            "description": "TE VERDE JAPONES + LECHE + FRUTOS ROJOS + HIELO",
+            "name": "WILD MATCHA",
+            "price": 18,
+            "oldPrice": null,
+            "stock": 0,
+            "priority": 1,
+            "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771538073971-920712.jpg",
+            "toppings": []
+          },
+          {
+            "id": 452959,
+            "category": "Bebidas frías",
+            "description": "TE VERDE JAPONES + LECHE + HIELO ",
+            "name": "MATCHA LATTE FRIO",
+            "price": 15,
+            "oldPrice": null,
+            "stock": 0,
+            "priority": 1,
+            "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1770764576779-910822.webp",
+            "toppings": []
+          },
+          {
+            "id": 452960,
+            "category": "Bebidas frías",
+            "description": "LECHE + JARABE DE CHOCOLATE + JARABE DE FRUTOS ROJOS + HIELO",
+            "name": "CHOCOBERRY",
+            "price": 18,
+            "oldPrice": null,
+            "stock": 0,
+            "priority": 1,
+            "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771626788186-644432.png",
+            "toppings": []
+          },
+          {
+            "id": 452961,
+            "category": "Bebidas frías",
+            "description": "ESPRESSO DOBLE + LECHE + ESENCIA DE FRUTOS ROJOS + HIELO",
+            "name": "PINK LATTE",
+            "price": 18,
+            "oldPrice": null,
+            "stock": 0,
+            "priority": 1,
+            "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771102684612-329782.webp",
+            "toppings": []
+          },
+          {
+            "id": 452962,
+            "category": "Bebidas frías",
+            "description": "VAINILLA CARAMELO MOCCA",
+            "name": "LATTE FRIO CON ESENCIA",
+            "price": 18,
+            "oldPrice": null,
+            "stock": 0,
+            "priority": 1,
+            "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771539045828-38914.jpg",
+            "toppings": []
+          },
+          {
+            "id": 452963,
+            "category": "Bebidas frías",
+            "description": "EXPRESSO DOBLE + LECHE + HIELO",
+            "name": "LATTE FRIO",
+            "price": 15,
+            "oldPrice": null,
+            "stock": 0,
+            "priority": 1,
+            "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771538288171-652616.jpg",
+            "toppings": []
+          },
+          {
+            "id": 452964,
+            "category": "Bebidas frías",
+            "description": "EXPRESSO DOBLE + AGUA + HIELO",
+            "name": "AMERICANO FRIO",
+            "price": 15,
+            "oldPrice": null,
+            "stock": 0,
+            "priority": 1,
+            "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771538375990-670479.jpg",
+            "toppings": []
+          },
+          {
+            "id": 452965,
+            "category": "Bebidas frías",
+            "description": "CAFÉ INFUSIONADO POR 12 HRS",
+            "name": "COLD BREW",
+            "price": 15,
+            "oldPrice": null,
+            "stock": 0,
+            "priority": 1,
+            "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771538810817-265971.jpg",
+            "toppings": []
+          }
+        ]
+      },
+      {
+        "id": 2145,
+        "name": "Nuevo",
+        "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771530277992-769583.png",
+        "priority": 1,
+        "products": [
+          {
+            "id": 452974,
+            "category": "Nuevo",
+            "description": "TE VERDE JAPONES + LECHE + JARABE DE COCO",
+            "name": "MATCHA COCO",
+            "price": 18,
+            "oldPrice": null,
+            "stock": 0,
+            "priority": 1,
+            "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771102603600-771092.webp",
+            "toppings": []
+          },
+          {
+            "id": 452975,
+            "category": "Nuevo",
+            "description": "EXPRESSO DOBLE + LECHE + JARABE DE VAINILLA + HIELO + SAL",
+            "name": "SALTED VAINILLA",
+            "price": 18,
+            "oldPrice": null,
+            "stock": 0,
+            "priority": 1,
+            "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771102448392-926594.webp",
+            "toppings": []
+          },
+          {
+            "id": 452976,
+            "category": "Nuevo",
+            "description": "EXPRESO DOBLE + LECHE +HIELO + JARABE DE CARAMELO",
+            "name": "CARAMEL MACCHIATO FRÍO ",
+            "price": 18,
+            "oldPrice": null,
+            "stock": 0,
+            "priority": 1,
+            "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771534090932-724568.png",
+            "toppings": []
+          },
+          {
+            "id": 452977,
+            "category": "Nuevo",
+            "description": "EXPRESSO + LECHE + JARABE DE CARAMELO ",
+            "name": "CARAMEL MACCHIATO",
+            "price": 15,
+            "oldPrice": null,
+            "stock": 0,
+            "priority": 1,
+            "urlImage": "https://storage-patiodriver.s3.amazonaws.com/1771534114205-476292.png",
+            "toppings": []
+          }
+        ]
+      }
+    ]
+  }
 }

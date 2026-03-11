@@ -1,7 +1,7 @@
 {
   "serverId": "unknown",
   "createdAt": "2025-12-30T19:42:25.768Z",
-  "lastActivity": "2025-12-31T19:22:34.094Z",
+  "lastActivity": "2026-03-11T16:06:37.490Z",
   "translations": [
     {
       "id": "trans_1767123745768_abalfenha",
@@ -426,6 +426,350 @@
       "audioSize": 83566,
       "transcription": "2 combo napolitano",
       "processingTime": 1830
+    },
+    {
+      "id": "trans_1773180543196",
+      "timestamp": "2026-03-10T22:09:03.196Z",
+      "audioReceived": true,
+      "audioSize": 177196,
+      "transcription": "Quiero un queque de zanahoria.",
+      "processingTime": 3151
+    },
+    {
+      "id": "trans_1773180577461",
+      "timestamp": "2026-03-10T22:09:37.461Z",
+      "audioReceived": true,
+      "audioSize": 176172,
+      "transcription": "I want a cake of zanahoria.",
+      "processingTime": 985
+    },
+    {
+      "id": "trans_1773180590812",
+      "timestamp": "2026-03-10T22:09:50.812Z",
+      "audioReceived": true,
+      "audioSize": 164908,
+      "transcription": "Quiero un queque de zanahoria.",
+      "processingTime": 947
+    },
+    {
+      "id": "trans_1773238868455",
+      "timestamp": "2026-03-11T14:21:08.455Z",
+      "audioReceived": true,
+      "audioSize": 185388,
+      "transcription": "Quiero un queque de zanahoria.",
+      "processingTime": 2942
+    },
+    {
+      "id": "trans_1773238876058",
+      "timestamp": "2026-03-11T14:21:16.058Z",
+      "audioReceived": true,
+      "audioSize": 104492,
+      "transcription": "Bye.",
+      "processingTime": 881
+    },
+    {
+      "id": "trans_1773239405853",
+      "timestamp": "2026-03-11T14:30:05.853Z",
+      "audioReceived": true,
+      "audioSize": 166956,
+      "transcription": "I want a zanahoria.",
+      "processingTime": 867
+    },
+    {
+      "id": "trans_1773239410177",
+      "timestamp": "2026-03-11T14:30:10.177Z",
+      "audioReceived": true,
+      "audioSize": 114732,
+      "transcription": "*Captions*",
+      "processingTime": 1110
+    },
+    {
+      "id": "trans_1773239429546",
+      "timestamp": "2026-03-11T14:30:29.546Z",
+      "audioReceived": true,
+      "audioSize": 256044,
+      "transcription": "I want a cake of zanahoria",
+      "processingTime": 981
+    },
+    {
+      "id": "trans_1773239459102",
+      "timestamp": "2026-03-11T14:30:59.102Z",
+      "audioReceived": true,
+      "audioSize": 220204,
+      "transcription": "I want a cake of zanahoria.",
+      "processingTime": 900
+    },
+    {
+      "id": "trans_1773239464279",
+      "timestamp": "2026-03-11T14:31:04.279Z",
+      "audioReceived": true,
+      "audioSize": 111660,
+      "transcription": "Thank you.",
+      "processingTime": 833
+    },
+    {
+      "id": "trans_1773239482471",
+      "timestamp": "2026-03-11T14:31:22.471Z",
+      "audioReceived": true,
+      "audioSize": 175148,
+      "transcription": "Quiero queque de zanahoria.",
+      "processingTime": 908
+    },
+    {
+      "id": "trans_1773239518418",
+      "timestamp": "2026-03-11T14:31:58.418Z",
+      "audioReceived": true,
+      "audioSize": 179244,
+      "transcription": "Quiero un queque de zanahoria.",
+      "processingTime": 917
+    },
+    {
+      "id": "trans_1773239532514",
+      "timestamp": "2026-03-11T14:32:12.514Z",
+      "audioReceived": true,
+      "audioSize": 99372,
+      "transcription": "Bye.",
+      "processingTime": 861
+    },
+    {
+      "id": "trans_1773239901966",
+      "timestamp": "2026-03-11T14:38:21.966Z",
+      "audioReceived": true,
+      "audioSize": 157740,
+      "transcription": "Quiero un queque de zanahoria.",
+      "processingTime": 1191
+    },
+    {
+      "id": "trans_1773239930790",
+      "timestamp": "2026-03-11T14:38:50.790Z",
+      "audioReceived": true,
+      "audioSize": 142380,
+      "transcription": "Quiero un cappuccino.",
+      "processingTime": 876
+    },
+    {
+      "id": "trans_1773239942618",
+      "timestamp": "2026-03-11T14:39:02.618Z",
+      "audioReceived": true,
+      "audioSize": 112684,
+      "transcription": "¡Suscríbete al canal!",
+      "processingTime": 953
+    },
+    {
+      "id": "trans_1773240549141",
+      "timestamp": "2026-03-11T14:49:09.141Z",
+      "audioReceived": true,
+      "audioSize": 94252,
+      "transcription": "Gracias.",
+      "processingTime": 1449
+    },
+    {
+      "id": "trans_1773240662301",
+      "timestamp": "2026-03-11T14:51:02.301Z",
+      "audioReceived": true,
+      "audioSize": 94252,
+      "transcription": "Gracias.",
+      "processingTime": 1640
+    },
+    {
+      "id": "trans_1773241384286",
+      "timestamp": "2026-03-11T15:03:04.286Z",
+      "audioReceived": true,
+      "audioSize": 244780,
+      "transcription": "Quiero un queque de zanahoria.",
+      "processingTime": 1235
+    },
+    {
+      "id": "trans_1773241402883",
+      "timestamp": "2026-03-11T15:03:22.883Z",
+      "audioReceived": true,
+      "audioSize": 189484,
+      "transcription": "quiero un café\n cappuccino",
+      "processingTime": 878
+    },
+    {
+      "id": "trans_1773241424401",
+      "timestamp": "2026-03-11T15:03:44.401Z",
+      "audioReceived": true,
+      "audioSize": 130092,
+      "transcription": "y le dame dos cappuccinos.",
+      "processingTime": 887
+    },
+    {
+      "id": "trans_1773241440206",
+      "timestamp": "2026-03-11T15:04:00.206Z",
+      "audioReceived": true,
+      "audioSize": 131116,
+      "transcription": "quítame los capuchinos.",
+      "processingTime": 881
+    },
+    {
+      "id": "trans_1773241457835",
+      "timestamp": "2026-03-11T15:04:17.835Z",
+      "audioReceived": true,
+      "audioSize": 149548,
+      "transcription": "quítame el queque de zanahoria",
+      "processingTime": 895
+    },
+    {
+      "id": "trans_1773241474834",
+      "timestamp": "2026-03-11T15:04:34.834Z",
+      "audioReceived": true,
+      "audioSize": 156716,
+      "transcription": "Ya no quiero queque de zanahoria.",
+      "processingTime": 906
+    },
+    {
+      "id": "trans_1773241484059",
+      "timestamp": "2026-03-11T15:04:44.059Z",
+      "audioReceived": true,
+      "audioSize": 127020,
+      "transcription": "Limpiame el carrito.",
+      "processingTime": 873
+    },
+    {
+      "id": "trans_1773241499535",
+      "timestamp": "2026-03-11T15:04:59.535Z",
+      "audioReceived": true,
+      "audioSize": 120876,
+      "transcription": "limpia el carrito",
+      "processingTime": 856
+    },
+    {
+      "id": "trans_1773241503680",
+      "timestamp": "2026-03-11T15:05:03.680Z",
+      "audioReceived": true,
+      "audioSize": 94252,
+      "transcription": "¡Suscríbete al canal!",
+      "processingTime": 883
+    },
+    {
+      "id": "trans_1773242141451",
+      "timestamp": "2026-03-11T15:15:41.451Z",
+      "audioReceived": true,
+      "audioSize": 143404,
+      "transcription": "Quiero un queque de zanahoria.",
+      "processingTime": 1192
+    },
+    {
+      "id": "trans_1773242155276",
+      "timestamp": "2026-03-11T15:15:55.276Z",
+      "audioReceived": true,
+      "audioSize": 122924,
+      "transcription": "Quítame el queque de zanahoria.",
+      "processingTime": 901
+    },
+    {
+      "id": "trans_1773242172659",
+      "timestamp": "2026-03-11T15:16:12.659Z",
+      "audioReceived": true,
+      "audioSize": 148524,
+      "transcription": "Dame un expreso cappuccino.",
+      "processingTime": 903
+    },
+    {
+      "id": "trans_1773242186903",
+      "timestamp": "2026-03-11T15:16:26.903Z",
+      "audioReceived": true,
+      "audioSize": 93228,
+      "transcription": "el carrito.",
+      "processingTime": 850
+    },
+    {
+      "id": "trans_1773242196759",
+      "timestamp": "2026-03-11T15:16:36.759Z",
+      "audioReceived": true,
+      "audioSize": 117804,
+      "transcription": "limpiar el carrito",
+      "processingTime": 852
+    },
+    {
+      "id": "trans_1773242214721",
+      "timestamp": "2026-03-11T15:16:54.721Z",
+      "audioReceived": true,
+      "audioSize": 118828,
+      "transcription": "Ya no quiero nada.",
+      "processingTime": 862
+    },
+    {
+      "id": "trans_1773242227576",
+      "timestamp": "2026-03-11T15:17:07.577Z",
+      "audioReceived": true,
+      "audioSize": 122924,
+      "transcription": "Ya no quiero nada.",
+      "processingTime": 848
+    },
+    {
+      "id": "trans_1773242270286",
+      "timestamp": "2026-03-11T15:17:50.286Z",
+      "audioReceived": true,
+      "audioSize": 123948,
+      "transcription": "Quiero un americano.",
+      "processingTime": 856
+    },
+    {
+      "id": "trans_1773242287193",
+      "timestamp": "2026-03-11T15:18:07.193Z",
+      "audioReceived": true,
+      "audioSize": 131116,
+      "transcription": "Quiero dos cortado.",
+      "processingTime": 852
+    },
+    {
+      "id": "trans_1773242778519",
+      "timestamp": "2026-03-11T15:26:18.519Z",
+      "audioReceived": true,
+      "audioSize": 138284,
+      "transcription": "Dame dos cortados.",
+      "processingTime": 1469
+    },
+    {
+      "id": "trans_1773242781479",
+      "timestamp": "2026-03-11T15:26:21.479Z",
+      "audioReceived": true,
+      "audioSize": 94252,
+      "transcription": "Gracias.",
+      "processingTime": 1053
+    },
+    {
+      "id": "trans_1773244145409",
+      "timestamp": "2026-03-11T15:49:05.409Z",
+      "audioReceived": true,
+      "audioSize": 208940,
+      "transcription": "Quiero un queque de zanahoria.",
+      "processingTime": 1184
+    },
+    {
+      "id": "trans_1773244265034",
+      "timestamp": "2026-03-11T15:51:05.034Z",
+      "audioReceived": true,
+      "audioSize": 202796,
+      "transcription": "Quiero un queque de zanahoria.",
+      "processingTime": 1266
+    },
+    {
+      "id": "trans_1773245049856",
+      "timestamp": "2026-03-11T16:04:09.856Z",
+      "audioReceived": true,
+      "audioSize": 95276,
+      "transcription": "¡Gracias!",
+      "processingTime": 1275
+    },
+    {
+      "id": "trans_1773245184033",
+      "timestamp": "2026-03-11T16:06:24.033Z",
+      "audioReceived": true,
+      "audioSize": 170028,
+      "transcription": "Quiero un queque de zanahoria.",
+      "processingTime": 1394
+    },
+    {
+      "id": "trans_1773245197490",
+      "timestamp": "2026-03-11T16:06:37.490Z",
+      "audioReceived": true,
+      "audioSize": 141356,
+      "transcription": "Quiero dos americanos.",
+      "processingTime": 861
     }
   ]
 }

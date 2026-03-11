@@ -1,8 +1,0 @@
-root ::= ws command ws
-command ::= (quantity ws)? product (ws modify)* (ws "y" ws command)*
-
-ws ::= [ \t\n]*
-quantity ::= "un" | "una" | "dos" | "tres" | "cuatro" | "cinco"
-
-product ::= "big king chicken" | "double american cheeseburger" | "double whopper jr." | "original bk burger" | "combo mega stacker 2.0" | "combo napolitana" | "combo big king" | "combo extra long rodeo" | "combo mega stacker 1.0" | "10 piece chicken nuggets" | "combo bacon king simple" | "combo bacon king doble" | "double quarter pounder combo" | "quarter pounder combo" | "double grill master combo" | "grill master combo" | "small plantain chips" | "hershey’s pie" | "soft drinks" | "group 4" | "grupal 3" | "6 piece chicken nuggets combo" | "cheeseburger" | "king chicken salad" | "chips" | "classic whopper"
-modify ::= ("con" | "sin" | "extra") ws ("cheese" | "bacon" | "spicy sauce" | "medium" | "large" | "super king" | "king" | "apple pie" | "hersheys pie" | "coca-cola" | "sprite" | "coca-cola zero sugar" | "fanta" | "no drink" | "papaya fanta" | "aros de cebolla" | "chips" | "extra cheese" | "extra bacon" | "agua 500 ml" | "coca cola 500 ml" | "coca cola zero 500 ml" | "fanta 500 ml" | "fanta papaya 500 ml" | "sprite 500 ml" | "girl" | "boy" | "caesar" | "french dressing" | "italian" | "ranch" | "large chips" | "king chips" | "medium chips" | "super king chips" | "small")

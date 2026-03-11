@@ -104,18 +104,40 @@ export class NLPMatcher {
         if (chunkText.length < 3) continue;
 
         // Orama busca asíncronamente con Typo Tolerance
-        const hit = await oramaService.searchInMenu(locationKey, chunkText);
+        // Pasamos disableLog en true para no saturar de advertencias en cada chunk fallback
+        const hit = await oramaService.searchInMenu(locationKey, chunkText, true);
         
         if (hit) {
-          // Orama devuelve el score de "parecido" a la coincidencia. Ej 0.85
-          // Verificamos si el tamaño de las palabras del resultado matchean aproximadamente con las que buscamos
-          if (hit.score > 0.6) {
+          // Orama puede hacer match muy flexible por "typo tolerance" (ej: "quiero" -> "croissant").
+          // Filtramos aplicando un "Sanity Check" de superposición:
+          const hw = hit.name.toLowerCase().split(/\s+/);
+          const cw = chunkText.split(/\s+/);
+          let hasOverlap = false;
+
+          for (const h of hw) {
+            if (h.length < 3) continue;
+            for (const c of cw) {
+              if (c.length < 3) continue;
+              if (h === c || (h.includes(c) && Math.abs(h.length - c.length) <= 2) || (c.includes(h) && Math.abs(h.length - c.length) <= 2)) {
+                hasOverlap = true; 
+                break;
+              }
+            }
+            if (hasOverlap) break;
+          }
+          
+          const shortHit = hw.every(w => w.length < 3) && cw.some(w => w === hit.name.toLowerCase());
+          const isSane = hasOverlap || shortHit;
+
+          if (hit.score > 0.5 && isSane) {
              potentialMatches.push({
                ...hit,
                startIndex: i,
                endIndex: i + size - 1, // índice inclusivo
                score: hit.score,
              });
+          } else if (hit) {
+             logger.debug(`[Orama] Match ignorado por sanity check: "${chunkText}" -> "${hit.name}" (score: ${hit.score})`);
           }
         }
       }

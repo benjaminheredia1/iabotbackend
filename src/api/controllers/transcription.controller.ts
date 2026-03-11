@@ -1,4 +1,6 @@
 import { Request, Response } from 'express';
+import * as fs from 'fs';
+import * as path from 'path';
 import { WhisperService } from '../../services/whisper';
 import { logger } from '../../utils/logger';
 import { NLP } from '../../core/nlp'; // <-- El cerebro
@@ -47,10 +49,55 @@ export class TranscriptionController {
     const phone = String(req.body.phone || '00000000'); // Vital para el contexto del NLP
 
     try {
-      // 1. Transcribir audio (aceptamos parámetros opcionales desde la petición)
-      const lang = String(req.body.language || req.query.language || '').trim() || undefined;
+      // 1. Transcribir audio (aceptamos parámetros opcionales desde la petición, español por defecto)
+      const lang = String(req.body.language || req.query.language || 'es').trim() || undefined;
       const temp = req.body.temperature || req.body.temperatura || req.query.temperature || undefined;
-      const text = await this.whisper.transcribe(audioBuffer, { language: lang, temperature: temp });
+      const locationKey = req.body.locationKey || req.query.locationKey || 'latest';
+      
+// Magia Contextual Dinámica: Buscar el archivo JSON y usarlo de diccionario local
+    let localPrompt = "hamburguesa, papas, refresco, bebida"; // fallback
+    try {
+      const contextsDir = path.join(process.cwd(), 'data', 'contexts');
+      // Buscar el archivo temporal JSON de ESTE local
+      const jsonPath = path.join(contextsDir, `menu_${locationKey}.json`);
+      
+      if (fs.existsSync(jsonPath)) {
+          const rawJson = fs.readFileSync(jsonPath, 'utf-8');
+          const menuData = JSON.parse(rawJson);
+          const keywords: string[] = [];
+
+          if (menuData.menu && Array.isArray(menuData.menu.categories)) {
+              menuData.menu.categories.forEach((cat: any) => {
+                  if (Array.isArray(cat.products)) {
+                      cat.products.forEach((prod: any) => {
+                          if (prod.name) keywords.push(prod.name.toLowerCase());
+                          if (Array.isArray(prod.toppings)) {
+                              prod.toppings.forEach((top: any) => {
+                                  if (top.name) keywords.push(top.name.toLowerCase());
+                                  if (Array.isArray(top.options)) {
+                                      top.options.forEach((opt: any) => {
+                                          if (opt.name) keywords.push(opt.name.toLowerCase());
+                                      });
+                                  }
+                              });
+                          }
+                      });
+                  }
+              });
+          }
+          if (keywords.length > 0) {
+              localPrompt = [...new Set(keywords)].join(', ');
+          }
+      }
+    } catch (e) {
+        logger.warn(`No se pudo cargar el diccionario contexto JSON para ${locationKey}`);
+      }
+
+      const text = await this.whisper.transcribe(audioBuffer, { 
+        language: lang, 
+        temperature: temp,
+        prompt: localPrompt
+      });
       const processingTime = Date.now() - startTime;
 
       if (!text) {
@@ -62,8 +109,62 @@ export class TranscriptionController {
       // 2. IDENTIFICAR PRODUCTOS (NLP) 🧠
       // Aquí conectamos el texto con el menú del restaurante
       // Usamos serverId o un key extraído para Orama
-      const locationKey = req.body.locationKey || req.query.locationKey || 'latest';
       const products = await this.nlp.identifyProd(text, phone, locationKey);
+
+      // --- Mapeo al nuevo formato solicitado ---
+      const textLower = text.toLowerCase();
+      let action: "add" | "remove" | "confirm" | "cancel" = "add";
+
+      const hasWipeIntent = products.some(p => p.type === 'wipe' || p.type === 'negative');
+      const hasCancelIntent = products.some(p => p.type === 'cancelorder');
+      const hasConfirmIntent = products.some(p => p.type === 'sendorder');
+
+      // Orden de prioridad: Cancelar > Confirmar > Remover > Agregar
+      if (/\b(cancelar|abortar|nada|no quiero nada)\b/.test(textLower) || hasCancelIntent) {
+        action = "cancel";
+      } else if (/\b(confirmar|listo|pagar|terminar|finalizar|enviar|enviar pedido)\b/.test(textLower) || hasConfirmIntent) {
+        action = "confirm";
+      } else if (/\b(quitar|quítame|quitame|eliminar|sacar|borrar|remover|menos|limpiar|limpiame|vaciar|no quiero)\b/.test(textLower) || hasWipeIntent) {
+        action = "remove";
+      }
+
+      const items: any[] = [];
+      let currentItem: any = null;
+
+      for (const p of products) {
+        if (p.type === 'product' || !p.type) {
+          currentItem = {
+            id: `prod_${Math.floor(Math.random()*1000)}`, // ID opcional provisorio
+            name: p.productName,
+            quantity: p.count || 1,
+            modifications: []
+          };
+          items.push(currentItem);
+        } else if ((p.type === 'topping' || p.type === 'enum' || p.type === 'specification') && currentItem) {
+          currentItem.modifications.push(p.productName);
+        }
+      }
+
+      let message = "";
+      if (action === "add") {
+        if (items.length > 0) {
+          const desc = items.map(i => `${i.quantity} ${i.name}${i.modifications.length ? ' con ' + i.modifications.join(', ') : ''}`).join(' y ');
+          message = `Entendido, agrego ${desc} al carrito.`;
+        } else {
+          message = "No entendí qué producto deseas agregar.";
+        }
+      } else if (action === "remove") {
+        if (items.length > 0) {
+          const desc = items.map(i => `${i.quantity} ${i.name}`).join(' y ');
+          message = `Entendido, quito ${desc} del carrito.`;
+        } else {
+          message = "Entendido, quitaré los productos de tu carrito.";
+        }
+      } else if (action === "confirm") {
+        message = "Perfecto, tu pedido ha sido confirmado.";
+      } else if (action === "cancel") {
+        message = "Entendido, pedido cancelado.";
+      }
 
       const record: TranscriptionRecord = {
         id: `txn_${Date.now()}`,
@@ -79,8 +180,11 @@ export class TranscriptionController {
       this.socketService.emitNewTranscription(record);
       
       logger.success(`✅ [${serverId}] "${text.substring(0, 30)}..." | ${products.length} productos detectados.`);
-
-      res.json({ success: true, ...record, products });
+      
+      const responsePayload = { action, items, message };
+      logger.info(`📤 Payload JSON enviado a Flutter: \n${JSON.stringify(responsePayload, null, 2)}`);
+      
+      res.json(responsePayload);
 
     } catch (error: any) {
       const duration = Date.now() - startTime;

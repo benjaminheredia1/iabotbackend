@@ -8,6 +8,7 @@ import { ProductRule } from './rules/product.rule';
 import { ToppingRule } from './rules/topping.rule';
 import { PeopleRule } from './rules/people.rule';
 import { ConnectionRule } from './rules/connection.rule';
+import { QuantityRule } from './rules/quantity.rule';
 
 export class GrammarEngine {
   private rules: IGrammarRule[];
@@ -23,12 +24,14 @@ export class GrammarEngine {
      * 2. Unimos productos compuestos (Hamburguesa con Queso).
      * 3. Unimos productos adyacentes (Doble Carne).
      * 4. Unimos toppings con sus marcas/especificaciones.
+     * 5. Aplicamos cantides a los productos.
      */
     this.rules = [
       new PeopleRule(),
       new ConnectionRule(),
       new ProductRule(productVariations, originalText),
-      new ToppingRule(secondaryNames)
+      new ToppingRule(secondaryNames),
+      new QuantityRule()
     ];
   }
 

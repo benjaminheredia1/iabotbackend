@@ -1,7 +1,6 @@
 import { Request, Response } from 'express';
 import * as fs from 'fs';
 import * as path from 'path';
-import { TotemLoginWebhookDto } from '../../types/webhook.types';
 import { logger } from '../../utils/logger';
 import { generateGbnf } from '../../utils/gbnf.generator';
 import { OramaMenuService } from '../../services/orama.service';

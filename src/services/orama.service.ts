@@ -66,8 +66,15 @@ export class OramaMenuService {
         }
       });
 
-      // Extraer datos del JSON (soportando tanto array directo en .menu o .categories)
-      const categoriesToScan = menuData.menu || menuData.categories || [];
+      // Extraer datos del JSON (soportando tanto array directo en .menu o .categories o .menu.categories)
+      let categoriesToScan = [];
+      if (Array.isArray(menuData.categories)) {
+        categoriesToScan = menuData.categories;
+      } else if (Array.isArray(menuData.menu)) {
+        categoriesToScan = menuData.menu;
+      } else if (menuData.menu && Array.isArray(menuData.menu.categories)) {
+        categoriesToScan = menuData.menu.categories;
+      }
       
       if (Array.isArray(categoriesToScan)) {
         for (const cat of categoriesToScan) {
@@ -134,25 +141,36 @@ export class OramaMenuService {
   /**
    * Busca un término hablado dentro del menú específico de un local.
    */
-  public async searchInMenu(key: string, term: string): Promise<MenuSearchResult | null> {
-    const db = this.instances.get(key);
+  public async searchInMenu(key: string, term: string, disableLog = false): Promise<MenuSearchResult | null> {
+    let db = this.instances.get(key);
     
+    // Fallback: si no encuentra la key solicitada, intenta usar la primera que encuentre.
+    if (!db && this.instances.size > 0) {
+      const firstKey = this.instances.keys().next().value;
+      if (firstKey) {
+        if (!disableLog) logger.warn(`[Orama] No se encontró índice para key: ${key}. Cayendo a: ${firstKey}`);
+        db = this.instances.get(firstKey);
+      }
+    }
+
     if (!db) {
-      logger.warn(`[Orama] No se encontró índice para key: ${key}. ¿El tótem envió el menú?`);
+      if (!disableLog) logger.warn(`[Orama] No se encontró índice para key: ${key}. ¿El tótem envió el menú?`);
       return null;
     }
 
+    const toleranceLevel = term.length <= 4 ? 0 : term.length <= 7 ? 1 : 2;
+
     const results = await search(db, {
       term: term,
-      tolerance: 2, // Permite 2 errores ortográficos/letras (Ej: "bigin" vs "big king")
+      tolerance: toleranceLevel, 
       limit: 1,     // Solo queremos la coincidencia más probable
-      properties: ['name', 'description']
+      properties: ['name'] // Quitamos description para evitar falsos positivos con palabras de conectores o intenciones
     });
 
     if (results.hits.length > 0) {
       const hit = results.hits[0];
-      // Retornar solo si la coincidencia tiene buen score (evita devolver basura aleatoria)
-      if (hit.score > 0.5) {
+      // Incrementamos el score mínimo para evitar coincidencias pobres
+      if (hit.score > 1.5) {
          return {
             id: hit.document.id as string,
             name: hit.document.name as string,

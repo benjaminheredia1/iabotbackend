@@ -22,7 +22,7 @@ export class WhisperService {
   /**
    * Método principal: Envía el buffer de audio al motor Whisper.
    */
-  public async transcribe(audioBuffer: Buffer, opts?: { language?: string; temperature?: string | number; }): Promise<string> {
+  public async transcribe(audioBuffer: Buffer, opts?: { language?: string; temperature?: string | number; prompt?: string; }): Promise<string> {
     this.validateBuffer(audioBuffer);
 
     try {
@@ -53,7 +53,7 @@ export class WhisperService {
   /**
    * Construye el cuerpo multipart/form-data.
    */
-  private buildFormData(buffer: Buffer, opts?: { language?: string; temperature?: string | number; }): FormData {
+  private buildFormData(buffer: Buffer, opts?: { language?: string; temperature?: string | number; prompt?: string; }): FormData {
     const form = new FormData();
     form.append('file', buffer, {
       filename: 'audio.wav',
@@ -67,6 +67,10 @@ export class WhisperService {
 
     if (opts && opts.language) {
       form.append('language', String(opts.language));
+    }
+
+    if (opts && opts.prompt) {
+      form.append('initial_prompt', opts.prompt);
     }
 
     return form;

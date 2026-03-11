@@ -1,8 +1,0 @@
-root ::= ws command ws
-command ::= (quantity ws)? product (ws modify)* (ws "y" ws command)*
-
-ws ::= [ \t\n]*
-quantity ::= "un" | "una" | "dos" | "tres" | "cuatro" | "cinco"
-
-product ::= "2 matambre de cerdo promo" | "hamburguesa gol prmo" | "2 bife de vacio" | "promo mixta" | "promo mixta 2 x 98 bife de chorizo + matambre de cerdo" | "promo ojo de bife" | "promo mixta 1 bife de vacio" | "promo mixta 2 bife de vacio" | "cuadril" | "bife de chorizo" | "chuleta de cerdo" | "costilla de cerdo" | "cuadril para 2 personas" | "filete de pollo" | "punta de s" | "matambre de cerdo" | "ojo de bife" | "pacumuto de res" | "tabla para 4 personas" | "bife de vacio" | "pedido prueba" | "5 guarniciones" | "chorizo" | "porcion de papas fritas" | "agua 600ml" | "aquarius 500ml" | "cocacola sin azucar 500ml" | "fanta 500ml" | "jugos de frutas" | "mocochimchi" | "soda de 2 litros" | "sprite 500ml" | "cocacola 500ml"
-modify ::= ("con" | "sin" | "extra") ws ("filete de pollo" | "chuleta de chancho" | "blue" | "termino medido" | "tres cuartos" | "bien cocido" | "chuleta de cerdo" | "termino medio" | "tres cuarto" | "en su punto" | "medio")

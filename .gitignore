@@ -3,3 +3,7 @@ node_modules/
 .Ds_Store/
 Thumbs.db/
 *.log
+
+# Modelos
+data/models/
+*.onnx
