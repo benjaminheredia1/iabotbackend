@@ -3,9 +3,7 @@ import { ProductResult } from '../../../types';
 import { logger } from '../../../utils/logger';
 
 export class ToppingRule {
-  constructor(
-    private secondaryNames: Map<string, Set<string>>
-  ) {}
+  
 
   /**
    * Une toppings con nombres secundarios adyacentes
@@ -26,7 +24,7 @@ export class ToppingRule {
       // Buscar si hay algo exactamente en la posición siguiente
       const nextItem = items.find(item => item.position === topping.position + 1);
       
-      if (nextItem && this.isSecondaryName(nextItem.foundAs)) {
+      if (nextItem && nextItem.type === "secondary") {
         const concatenatedName = `${topping.foundAs} ${nextItem.foundAs}`;
         
         processedToppings.push({
@@ -57,14 +55,5 @@ export class ToppingRule {
   /**
    * Helper para validar si una palabra pertenece al diccionario de nombres secundarios
    */
-  private isSecondaryName(word: string): boolean {
-    const lowerWord = word.toLowerCase().trim();
-    
-    for (const variations of this.secondaryNames.values()) {
-      if (Array.from(variations).some(v => v.toLowerCase() === lowerWord)) {
-        return true;
-      }
-    }
-    return false;
-  }
+  
 }

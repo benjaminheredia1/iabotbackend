@@ -4,6 +4,8 @@ node_modules/
 Thumbs.db/
 *.log
 
+data/models/contexts/
+
 # Modelos
-data/models/
+data/models/piper/voices/
 *.onnx

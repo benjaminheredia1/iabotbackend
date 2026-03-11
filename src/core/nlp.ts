@@ -31,8 +31,8 @@ export class NLP {
 
     // 3. Fase Gramatical: Aplicar motor de reglas (Pipeline)
     const grammarEngine = new GrammarEngine(
-      this.dictionaries.secondaryNames,
-      this.dictionaries.productVariations,
+
+
       text
     );
 
@@ -45,16 +45,4 @@ export class NLP {
   /**
    * Helper para verificar si una palabra es una especificación (usado externamente)
    */
-  public isSpecification(word: string): boolean {
-    const lowerWord = word.toLowerCase().trim();
-    
-    for (const variations of this.dictionaries.specificationsVariations.values()) {
-      if (Array.from(variations).some(v => v.toLowerCase() === lowerWord)) {
-        logger.info(`✅ [NLP] "${word}" detectada como especificación.`);
-        return true;
-      }
-    }
-    
-    return false;
-  }
 }

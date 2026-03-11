@@ -4,8 +4,7 @@ import { logger } from '../../../utils/logger';
 
 export class ProductRule {
   constructor(
-    private productVariations: Map<string, Set<string>>,
-    private originalText: string
+        private originalText: string
   ) {}
 
   /**
@@ -95,11 +94,6 @@ export class ProductRule {
     if (this.originalText.includes(lowerName)) return true;
     
     // Check en mapa de variaciones
-    for (const [mainKey, variations] of this.productVariations) {
-      if (mainKey.toLowerCase() === lowerName) return true;
-      if (Array.from(variations).some(v => v.toLowerCase() === lowerName)) return true;
-    }
-    
     return false;
   }
 }

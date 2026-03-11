@@ -27,7 +27,7 @@ export class QuantityRule implements IGrammarRule {
              if (!isNaN(num)) pendingQuantity = num;
         }
         // No añadimos el enum al finalItems porque ya lo vamos a absorber
-      } else if (item.type === 'product') {
+      } else if (item.type === 'product' || item.type === 'topping') {
         item.count = pendingQuantity;
         pendingQuantity = 1; // reset después de aplicarlo
         finalItems.push(item);

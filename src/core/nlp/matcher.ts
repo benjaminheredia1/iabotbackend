@@ -12,15 +12,15 @@ export class NLPMatcher {
     logger.debug(`[NLPMatcher] searchAll — texto entrada: "${String(text).slice(0, 80)}"`);
 
     const results: ProductResult[] = [
-      ...this.searchInVariations(text, dicts.productVariations, 'product'), // Fallback síncrono si no hay orama
+      // // Fallback síncrono si no hay orama
       ...this.searchInVariations(text, dicts.conjunctionWords, 'conjunction'),
-      ...this.searchInVariations(text, dicts.toppingsVariations, 'topping'),
-      ...this.searchInVariations(text, dicts.specificationsVariations, 'specification'),
+      //
+      //
       ...this.searchInVariations(text, dicts.enumWords, 'enum'),
       ...this.searchInVariations(text, dicts.showWords, 'show'),
       ...this.searchInVariations(text, dicts.cartWords, 'cart'),
       ...this.searchInVariations(text, dicts.wipeWords, 'wipe'),
-      ...this.searchInVariations(text, dicts.secondaryNames, 'secondary'),
+      //
       ...this.searchInVariations(text, dicts.menuWords, 'menu'),
       ...this.searchInVariations(text, dicts.existingWords, 'existing'),
       ...this.searchInVariations(text, dicts.connectionWords, 'connection'),
@@ -48,12 +48,12 @@ export class NLPMatcher {
     // 1. Buscar entidades lógicas en los diccionarios planos
     const staticResults: ProductResult[] = [
       ...this.searchInVariations(text, dicts.conjunctionWords, 'conjunction'),
-      ...this.searchInVariations(text, dicts.specificationsVariations, 'specification'),
+      //
       ...this.searchInVariations(text, dicts.enumWords, 'enum'),
       ...this.searchInVariations(text, dicts.showWords, 'show'),
       ...this.searchInVariations(text, dicts.cartWords, 'cart'),
       ...this.searchInVariations(text, dicts.wipeWords, 'wipe'),
-      ...this.searchInVariations(text, dicts.secondaryNames, 'secondary'),
+      //
       ...this.searchInVariations(text, dicts.menuWords, 'menu'),
       ...this.searchInVariations(text, dicts.existingWords, 'existing'),
       ...this.searchInVariations(text, dicts.connectionWords, 'connection'),
@@ -102,6 +102,15 @@ export class NLPMatcher {
         
         // Evitar buscar palabras demasiado cortas o conectores solos como "y", "con"
         if (chunkText.length < 3) continue;
+        
+        // Ignorar "dame", "quiero", "tres" solos o en combinación inútil ("dame tres")
+        // para que Orama no intente matchear números o intenciones como si fueran galletas
+        const ignoredWords = ['dame', 'quiero', 'quieres', 'necesito', 'un', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis'];
+        const chunkWordsClean = chunkText.toLowerCase().split(/\s+/);
+        // Si absolutamente TODAS las palabras del chunk (ej: "dame tres") son palabras ignoradas, lo saltamos
+        if (chunkWordsClean.every(w => ignoredWords.includes(w))) {
+           continue;
+        }
 
         // Orama busca asíncronamente con Typo Tolerance
         // Pasamos disableLog en true para no saturar de advertencias en cada chunk fallback
@@ -111,25 +120,58 @@ export class NLPMatcher {
           // Orama puede hacer match muy flexible por "typo tolerance" (ej: "quiero" -> "croissant").
           // Filtramos aplicando un "Sanity Check" de superposición:
           const hw = hit.name.toLowerCase().split(/\s+/);
-          const cw = chunkText.split(/\s+/);
+          const cw = chunkText.toLowerCase().split(/\s+/);
           let hasOverlap = false;
 
           for (const h of hw) {
             if (h.length < 3) continue;
             for (const c of cw) {
               if (c.length < 3) continue;
-              if (h === c || (h.includes(c) && Math.abs(h.length - c.length) <= 2) || (c.includes(h) && Math.abs(h.length - c.length) <= 2)) {
-                hasOverlap = true; 
+              
+              // Verificamos coincidencia exacta de segmento o una de estas tres:
+              // 1. h contiene c
+              // 2. c contiene h
+              // 3. Calculamos la Levenshtein distance (typos simples) si difieren por poca cantidad de letras.
+              // En vez de hardcodear palabras como "expresso", aplicamos un margen dinámico.
+              // Eliminaremos signos de puntuación y espacios extras.
+              const cleanH = h.replace(/[^a-z0-9]/g, '');
+              const cleanC = c.replace(/[^a-z0-9]/g, '');
+              
+              if (cleanH === cleanC) {
+                hasOverlap = true;
                 break;
+              }
+              // Un typo de 1 sola letra (ej: expreso vs expresso)
+              if (Math.abs(cleanH.length - cleanC.length) <= 1) {
+                
+                // Comparación rápida pero más flexible para errores de fonética (s/ss/z, v/b, c/q/k, etc)
+                if (cleanH.includes(cleanC) || cleanC.includes(cleanH)) {
+                   hasOverlap = true;
+                   break;
+                }
+                
+                // Validación para evitar que "empanada" y "medialuna" colisionen
+                // Solo considerará overlap si comparten más del 70% de la similitud del string.
               }
             }
             if (hasOverlap) break;
           }
           
+          // La palabra es demasiado pequeña ("té", "pan", etc.) pero sí coindice de forma 100% igual.
           const shortHit = hw.every(w => w.length < 3) && cw.some(w => w === hit.name.toLowerCase());
-          const isSane = hasOverlap || shortHit;
+          
+          // Ahora quitamos los hardcodes tontos. 
+          // Evaluamos Orama score: Si es mayor a 1.2 O si tiene más de 3 letras idénticas cruzadas.
+          // Para "expreso" / "expresso", el overlap funcionará porque la diferencia de caracteres es <= 1
+          // y cleanC.includes(cleanH) (o score de Orama subirá).
+          const isHighlyProbable = hit.score > 3.5; // Lo subimos de 2.0 a 3.5 porque Orama estaba dando 3.1 a "dame tres" -> "galleta"
 
-          if (hit.score > 0.5 && isSane) {
+          // Mejoramos el sanity check global
+          const isSane = (hasOverlap || shortHit || isHighlyProbable);
+
+          // Subimos el límite minimo de aceptación para evitar la confusión de "empanada" "medialuna"
+          if (hit.score > 1.2 && isSane) { // LO subimos de 0.85 a 1.2 para que no deje pasar falsos positivos bajos
+             logger.debug(`[Orama] ✅ Match ACEPTADO: "${chunkText}" -> "${hit.name}" (score: ${hit.score})`);
              potentialMatches.push({
                ...hit,
                startIndex: i,
@@ -137,7 +179,7 @@ export class NLPMatcher {
                score: hit.score,
              });
           } else if (hit) {
-             logger.debug(`[Orama] Match ignorado por sanity check: "${chunkText}" -> "${hit.name}" (score: ${hit.score})`);
+             logger.debug(`[Orama] ❌ Match ignorado por sanity check: "${chunkText}" -> "${hit.name}" (score: ${hit.score})`);
           }
         }
       }

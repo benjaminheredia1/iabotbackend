@@ -2,12 +2,8 @@
 import { logger } from '../../utils/logger';
 
 export class NLPDictionaries {
-  public productVariations: Map<string, Set<string>> = new Map();
-  public secondaryNames: Map<string, Set<string>> = new Map();
   public conjunctionWords: Map<string, Set<string>> = new Map();
-  public toppingsVariations: Map<string, Set<string>> = new Map();
   public existingWords: Map<string, Set<string>> = new Map();
-  public specificationsVariations: Map<string, Set<string>> = new Map();
   public enumWords: Map<string, Set<string>> = new Map();
   public showWords: Map<string, Set<string>> = new Map();
   public cartWords: Map<string, Set<string>> = new Map();
@@ -29,16 +25,14 @@ export class NLPDictionaries {
   }
 
   private initializeAll(): void {
-    this.initProductVariations();
+    //
     this.initConjunctionWords();
-    this.initPeopleWords();
-    this.initToppingsVariations();
-    this.initSpecificationsVariations();
+    //
     this.initEnumWords();
     this.initShowWords();
     this.initCartWords();
     this.initWipeWords();
-    this.initSecondaryNames();
+    //
     this.initMenuWords();
     this.initExistingWords();
     this.initConnectionWords();
@@ -48,31 +42,8 @@ export class NLPDictionaries {
     this.initSendOrderWords();
     this.initCancelOrderWords();
     this.initMerchantWords();
-    this.initCategoryWords();
   }
 
-  private initCategoryWords(): void {
-    this.categoryWords.set('desayunos', new Set(['desayuno', 'desayunos', 'breakfast']));
-    this.categoryWords.set('almuerzos', new Set(['almuerzo', 'almuerzos', 'lunch', 'comida', 'comidas']));
-    this.categoryWords.set('bebidas', new Set(['bebida', 'bebidas', 'tomar', 'drink', 'drinks', 'refresco', 'refrescos']));
-    this.categoryWords.set('postres', new Set(['postre', 'postres', 'dulce', 'dulces', 'dessert', 'desserts']));
-    this.categoryWords.set('entradas', new Set(['entrada', 'entradas', 'aperitivo', 'aperitivos']));
-    this.categoryWords.set('platos fuertes', new Set(['plato fuerte', 'platos fuertes', 'plato principal', 'platos principales']));
-    this.categoryWords.set('ensaladas', new Set(['ensalada', 'ensaladas', 'salad', 'salads']));
-    this.categoryWords.set('sopas', new Set(['sopa', 'sopas', 'soup', 'soups']));
-    this.categoryWords.set('hamburguesas', new Set(['hamburguesa', 'hamburguesas', 'burger', 'burgers']));
-    this.categoryWords.set('pizzas', new Set(['pizza', 'pizzas']));
-    this.categoryWords.set('sandwiches', new Set(['sandwich', 'sandwiches', 'sándwich', 'sándwiches']));
-    this.categoryWords.set('pollos', new Set(['pollo', 'pollos', 'chicken']));
-    this.categoryWords.set('pastas', new Set(['pasta', 'pastas']));
-    this.categoryWords.set('carnes', new Set(['carne', 'carnes', 'meat']));
-    this.categoryWords.set('pescados', new Set(['pescado', 'pescados', 'fish']));
-    this.categoryWords.set('mariscos', new Set(['marisco', 'mariscos', 'seafood']));
-    this.categoryWords.set('vegetarianos', new Set(['vegetariano', 'vegetarianos', 'vegetarian', 'veggie']));
-    this.categoryWords.set('veganos', new Set(['vegano', 'veganos', 'vegan']));
-    this.categoryWords.set('especiales', new Set(['especial', 'especiales', 'special', 'specials']));
-    this.categoryWords.set('combos', new Set(['combo', 'combos', 'promocion', 'promociones', 'promo', 'promos']));
-  }
 
   private initCancelOrderWords(): void {
     this.cancelOrderWords.set('cancelar', new Set(['cancelar', 'cancela', 'cancelame', 'kancelar', 'kancela', 'cancelalo', 'cancélalo', 'cancelala', 'cancélala', 'cancelamelo', 'kancelamelo']));
@@ -99,14 +70,6 @@ export class NLPDictionaries {
 
   private initMerchantWords(): void {
     this.merchantWords.set('sucursal', new Set(['sucursal', 'sucursales', 'tienda', 'tiendas', 'local', 'locales', 'establecimiento', 'establecimientos', 'sede', 'sedes', 'punto', 'puntos', 'ubicacion', 'ubicaciones', 'donde', 'donde estan', 'donde quedan']));
-  }
-
-  private initProductVariations(): void {
-    this.productVariations.set('sandwich', new Set(['sandwich', 'sandwich', 'sándwich', 'sándwiches', 'sandwiche', 'sandwiches', 'sándwiche', 'sándwiches']));
-  }
-
-  private initSecondaryNames(): void {
-    this.secondaryNames.set('guarana', new Set(['guarana', 'guaranas']));
   }
 
   private initShowWords(): void {
@@ -160,43 +123,6 @@ export class NLPDictionaries {
     this.cartWords.set('carro', new Set(['carro']));
   }
 
-  private initToppingsVariations(): void {
-    this.toppingsVariations.set('personas', new Set(['personas', 'persona']));
-    this.toppingsVariations.set('si', new Set(['si']));
-  }
-
-  private initPeopleWords(): void {
-  this.peopleWords.set('personas', new Set(['personas', 'persona', 'pax']))
-  this.peopleWords.set('comensales', new Set(['comensales', 'comensal']))
-  this.peopleWords.set('gente', new Set(['gente', 'personas', 'invitados']))
-  this.peopleWords.set('porciones', new Set(['porciones', 'porcion', 'raciones']))
-  this.peopleWords.set('platos', new Set(['platos', 'plato']))
-  this.peopleWords.set('raciones', new Set(['raciones', 'racion']))
-  this.peopleWords.set('individuos', new Set(['individuos', 'individuo']))
-  this.peopleWords.set('invitados', new Set(['invitados', 'invitado']))
-  this.peopleWords.set('clientes', new Set(['clientes', 'cliente']))
-  this.peopleWords.set('amigos', new Set(['amigos', 'amigo']))
-  this.peopleWords.set('familiares', new Set(['familiares', 'familiar']))
-  this.peopleWords.set('acompañantes', new Set(['acompañantes', 'acompañante']))
-  this.peopleWords.set('asistentes', new Set(['asistentes', 'asistente']))
-  this.peopleWords.set('participantes', new Set(['participantes', 'participante']))
-  this.peopleWords.set('usuarios', new Set(['usuarios', 'usuario']))
-  this.peopleWords.set('consumidores', new Set(['consumidores', 'consumidor']))
-  this.peopleWords.set('compradores', new Set(['compradores', 'comprador']))
-  this.peopleWords.set('visitantes', new Set(['visitantes', 'visitante']))
-  this.peopleWords.set('huéspedes', new Set(['huéspedes', 'huésped', 'huespedes', 'huesped']))
-  this.peopleWords.set('miembros', new Set(['miembros', 'miembro']))
-  }
-
-  private initSpecificationsVariations(): void {
-    this.specificationsVariations.set('crapesse', new Set(['crapece', 'crapesse', 'crapeci', 'crapecis']));
-    this.specificationsVariations.set('jamon serrano', new Set(['jamon', 'serrano', 'jamon serrano']));
-    this.specificationsVariations.set('napolitana', new Set(['napolitana', 'napolitanas']));
-    this.specificationsVariations.set('clasica', new Set(['clasica', 'clasicas']));
-    this.specificationsVariations.set('300ml', new Set(['300', '300ml', 'pequeña', 'pequena', 'pequeño']));
-    this.specificationsVariations.set('600ml', new Set(['600', '600ml', 'seiscientos', 'seisientos']));
-    this.specificationsVariations.set('2lt', new Set(['2lt', 'litros', 'litro', '2l']));
-  }
 
   private initEnumWords(): void {
     this.enumWords.set('1', new Set(['1', 'uno']));
@@ -205,6 +131,10 @@ export class NLPDictionaries {
     this.enumWords.set('4', new Set(['4', 'cuatro']));
     this.enumWords.set('5', new Set(['cinco']));
     this.enumWords.set('6', new Set(['seis']));
+    this.enumWords.set('7', new Set(['siete']));
+    this.enumWords.set('8', new Set(['ocho']));
+    this.enumWords.set('9', new Set(['nueve']));
+    this.enumWords.set('10', new Set(['10', 'diez']));
   }
 
   private initConjunctionWords(): void {

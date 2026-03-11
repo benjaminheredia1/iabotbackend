@@ -6,6 +6,7 @@ import { logger } from '../../utils/logger';
 import { NLP } from '../../core/nlp'; // <-- El cerebro
 import { HistoryService } from '../../services/history.service'; // <-- La memoria
 import { SocketService } from '../../services/socket.service';
+import { PiperService } from '../../services/piper.service';
 import { TranscriptionRecord } from '../../types';
 
 export class TranscriptionController {
@@ -16,7 +17,8 @@ export class TranscriptionController {
     private nlp: NLP,
     private whisper: WhisperService,
     private history: HistoryService,
-    private socketService: SocketService
+    private socketService: SocketService,
+    private piperService?: PiperService
   ) {}
 
   public handleMultipart = async (req: Request, res: Response): Promise<void> => {
@@ -181,8 +183,18 @@ export class TranscriptionController {
       
       logger.success(`✅ [${serverId}] "${text.substring(0, 30)}..." | ${products.length} productos detectados.`);
       
-      const responsePayload = { action, items, message };
-      logger.info(`📤 Payload JSON enviado a Flutter: \n${JSON.stringify(responsePayload, null, 2)}`);
+      // 4. Generar Audio TTS de la respuesta
+      let audioBase64 = null;
+      if (this.piperService && message) {
+        try {
+          audioBase64 = await this.piperService.generateAudioBase64(message);
+        } catch (e: any) {
+          logger.warn(`No se pudo generar TTS con Piper: ${e.message}`);
+        }
+      }
+
+      const responsePayload = { action, items, message, audio: audioBase64 };
+      logger.info(`📤 Payload JSON enviado a Flutter: \n${JSON.stringify({ ...responsePayload, audio: audioBase64 ? '<base64_audio_data>' : null }, null, 2)}`);
       
       res.json(responsePayload);
 

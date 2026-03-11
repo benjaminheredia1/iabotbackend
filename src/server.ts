@@ -9,6 +9,7 @@ import { NLP } from './core/nlp';
 import { logger } from './utils/logger';
 import { createApiRouter } from './api/routes';
 import { OramaMenuService } from './services/orama.service';
+import { PiperService } from './services/piper.service';
 
 export class MainServer {
   private app: Application;
@@ -17,6 +18,7 @@ export class MainServer {
   private whisperService: WhisperService;
   private historyService?: HistoryService;
   private oramaService: OramaMenuService;
+  private piperService: PiperService;
   private nlp?: NLP;
 
   constructor(nlp: NLP, whisperService: WhisperService, historyService: HistoryService, socketService?: SocketService) {
@@ -26,6 +28,7 @@ export class MainServer {
     this.nlp = nlp;
     this.socketService = socketService ?? new SocketService(); // Usa el provisto o crea uno nuevo
     this.oramaService = new OramaMenuService();
+    this.piperService = new PiperService();
 
     this.setupMiddleware();
     this.setupRoutes();
@@ -66,7 +69,14 @@ export class MainServer {
     }
 
     // Rutas principales (mount en /api)
-    const apiRouter = createApiRouter(this.nlp, this.whisperService, this.historyService, this.socketService, this.oramaService);
+    const apiRouter = createApiRouter(
+      this.nlp, 
+      this.whisperService, 
+      this.historyService, 
+      this.socketService, 
+      this.oramaService, 
+      this.piperService
+    );
     this.app.use('/api', apiRouter);
 
     // Alias por compatibilidad: exponer endpoints clave también en la raíz

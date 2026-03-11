@@ -10,6 +10,7 @@ import { WhisperService } from '../services/whisper';
 import { SocketService } from '../services/socket.service';
 import { HistoryService } from '../services/history.service';
 import { OramaMenuService } from '../services/orama.service';
+import { PiperService } from '../services/piper.service';
 import { NLP } from '../core/nlp';
 
 /**
@@ -20,12 +21,13 @@ export const createApiRouter = (
   whisper: WhisperService,
   history: HistoryService,
   socket: SocketService,
-  orama?: OramaMenuService
+  orama?: OramaMenuService,
+  piper?: PiperService
 ): Router => {
   const router = Router();
 
-  // Inyectamos las 4 dependencias en el controlador
-  const controller = new TranscriptionController(nlp, whisper, history, socket);
+  // Inyectamos las 5 dependencias en el controlador
+  const controller = new TranscriptionController(nlp, whisper, history, socket, piper);
   
   // Inyectamos Orama en el webhook
   const webhookController = new WebhookController(orama);

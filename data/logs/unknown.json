@@ -1,192 +1,8 @@
 {
   "serverId": "unknown",
   "createdAt": "2025-12-30T19:42:25.768Z",
-  "lastActivity": "2026-03-11T16:06:37.490Z",
+  "lastActivity": "2026-03-11T19:15:46.108Z",
   "translations": [
-    {
-      "id": "trans_1767123745768_abalfenha",
-      "timestamp": "2025-12-30T19:42:25.768Z",
-      "audioReceived": true,
-      "audioSize": 932674,
-      "transcription": "1, 2, 3\n No te preocupes ahora\n Mmm... que raro\n Eso ya es de la credencial en la que yo lo estoy poniendo\n Dice el usuario bloqueado, dice el?",
-      "processingTime": 4279
-    },
-    {
-      "id": "trans_1767123801498_gmzv23ter",
-      "timestamp": "2025-12-30T19:43:21.498Z",
-      "audioReceived": true,
-      "audioSize": 1079284,
-      "transcription": "agregame 2 viki chicken\n Gracias.",
-      "processingTime": 4931
-    },
-    {
-      "id": "trans_1767123869904_4bgujuiuw",
-      "timestamp": "2025-12-30T19:44:29.904Z",
-      "audioReceived": true,
-      "audioSize": 1132922,
-      "transcription": "combo mega sticker 2.0\n esta que me fue de la de la cena de la línea. ¿Ya probaste con la cámara de la base de la pregunta?",
-      "processingTime": 5507
-    },
-    {
-      "id": "trans_1767123917930_oeylqbx6w",
-      "timestamp": "2025-12-30T19:45:17.930Z",
-      "audioReceived": true,
-      "audioSize": 893988,
-      "transcription": "el carrito\n esta que me fue de la de la cena de la línea\n ya probaste con la cámara",
-      "processingTime": 3693
-    },
-    {
-      "id": "trans_1767123957538_4oc5lpy4d",
-      "timestamp": "2025-12-30T19:45:57.538Z",
-      "audioReceived": true,
-      "audioSize": 810444,
-      "transcription": "Limpia el carrito.",
-      "processingTime": 3468
-    },
-    {
-      "id": "trans_1767124081199_05ac97uax",
-      "timestamp": "2025-12-30T19:48:01.199Z",
-      "audioReceived": true,
-      "audioSize": 1012318,
-      "transcription": "limpiar carritos\n Gracias.",
-      "processingTime": 10261
-    },
-    {
-      "id": "trans_1767124205567_u3ae7uddk",
-      "timestamp": "2025-12-30T19:50:05.567Z",
-      "audioReceived": true,
-      "audioSize": 952828,
-      "transcription": "Dame 10 piezas de nuggets de pollo\n Una vez que te conectas a nuestro clip como DSG\n Te habilita el menú de los focos\n Te lo...\n Te lo...\n Por tus piezas no va a agarrar 10\n Igual lo que tiene...\n Solo un sopengo dice, dame 10 piezas de...\n Acá subí en el 10 pedazos nomás\n O querés 10 nodos de focos...\n Literalmente el menú...\n Literalmente el menú dice 10",
-      "processingTime": 6505
-    },
-    {
-      "id": "trans_1767125456278_vws1zulum",
-      "timestamp": "2025-12-30T20:10:56.278Z",
-      "audioReceived": true,
-      "audioSize": 129940,
-      "transcription": "Dame Don't Beat King Chicken",
-      "processingTime": 3366
-    },
-    {
-      "id": "trans_1767125467990_pb0ou1213",
-      "timestamp": "2025-12-30T20:11:07.990Z",
-      "audioReceived": true,
-      "audioSize": 135060,
-      "transcription": "Dame dos Big King Chicken",
-      "processingTime": 3324
-    },
-    {
-      "id": "trans_1767125490794_9nkftbmef",
-      "timestamp": "2025-12-30T20:11:30.794Z",
-      "audioReceived": true,
-      "audioSize": 157140,
-      "transcription": "Dame tres Wofford Juniors.",
-      "processingTime": 3468
-    },
-    {
-      "id": "trans_1767125505704_z6hf3abs7",
-      "timestamp": "2025-12-30T20:11:45.704Z",
-      "audioReceived": true,
-      "audioSize": 150420,
-      "transcription": "Dame dos, doble, worker jr.",
-      "processingTime": 3385
-    },
-    {
-      "id": "trans_1767125577891_u06akuhxp",
-      "timestamp": "2025-12-30T20:12:57.891Z",
-      "audioReceived": true,
-      "audioSize": 119700,
-      "transcription": "Dame tres combo napolitano.",
-      "processingTime": 3337
-    },
-    {
-      "id": "trans_1767125590675_cnfxh5hj5",
-      "timestamp": "2025-12-30T20:13:10.675Z",
-      "audioReceived": true,
-      "audioSize": 145300,
-      "transcription": "Dame tres combo napolitanos.",
-      "processingTime": 3348
-    },
-    {
-      "id": "trans_1767125608014_us03gk1kj",
-      "timestamp": "2025-12-30T20:13:28.015Z",
-      "audioReceived": true,
-      "audioSize": 140820,
-      "transcription": "Dame tres combo napolitana.",
-      "processingTime": 3343
-    },
-    {
-      "id": "trans_1767125656238_1lqviwvjb",
-      "timestamp": "2025-12-30T20:14:16.238Z",
-      "audioReceived": true,
-      "audioSize": 125780,
-      "transcription": "Limpi il carbitto.",
-      "processingTime": 3348
-    },
-    {
-      "id": "trans_1767125665314_begps52z1",
-      "timestamp": "2025-12-30T20:14:25.314Z",
-      "audioReceived": true,
-      "audioSize": 94100,
-      "transcription": "Limpia el carrito.",
-      "processingTime": 3352
-    },
-    {
-      "id": "trans_1767125763918_lfwvz0dxe",
-      "timestamp": "2025-12-30T20:16:03.918Z",
-      "audioReceived": true,
-      "audioSize": 131220,
-      "transcription": "Dame un como beckum kim dole.",
-      "processingTime": 3688
-    },
-    {
-      "id": "trans_1767125778714_elfj3kx5f",
-      "timestamp": "2025-12-30T20:16:18.714Z",
-      "audioReceived": true,
-      "audioSize": 148180,
-      "transcription": "Dame un combo Bacon King doble.",
-      "processingTime": 3690
-    },
-    {
-      "id": "trans_1767125788191_nn3vn1meq",
-      "timestamp": "2025-12-30T20:16:28.191Z",
-      "audioReceived": true,
-      "audioSize": 52180,
-      "transcription": "Limpiar carrito.",
-      "processingTime": 3678
-    },
-    {
-      "id": "trans_1767125806542_esaf5cczh",
-      "timestamp": "2025-12-30T20:16:46.542Z",
-      "audioReceived": true,
-      "audioSize": 122900,
-      "transcription": "um",
-      "processingTime": 3644
-    },
-    {
-      "id": "trans_1767125815117_3pqb8if59",
-      "timestamp": "2025-12-30T20:16:55.117Z",
-      "audioReceived": true,
-      "audioSize": 77460,
-      "transcription": "I'm made of self-dreams.",
-      "processingTime": 3710
-    },
-    {
-      "id": "trans_1767125834750_j6fekzzx6",
-      "timestamp": "2025-12-30T20:17:14.750Z",
-      "audioReceived": true,
-      "audioSize": 137940,
-      "transcription": "Dame dos chesburguers.",
-      "processingTime": 3689
-    },
-    {
-      "id": "trans_1767125846861_u3hmzxfcm",
-      "timestamp": "2025-12-30T20:17:26.861Z",
-      "audioReceived": true,
-      "audioSize": 96020,
-      "transcription": "Dame dos chistes.",
-      "processingTime": 3680
-    },
     {
       "id": "trans_1767126130032_9hu4cxbws",
       "timestamp": "2025-12-30T20:22:10.032Z",
@@ -770,6 +586,222 @@
       "audioSize": 141356,
       "transcription": "Quiero dos americanos.",
       "processingTime": 861
+    },
+    {
+      "id": "trans_1773253375883",
+      "timestamp": "2026-03-11T18:22:55.883Z",
+      "audioReceived": true,
+      "audioSize": 183340,
+      "transcription": "Quiero un queque de zanahoria.",
+      "processingTime": 3010
+    },
+    {
+      "id": "trans_1773253400607",
+      "timestamp": "2026-03-11T18:23:20.607Z",
+      "audioReceived": true,
+      "audioSize": 104492,
+      "transcription": "Pero yo no.",
+      "processingTime": 855
+    },
+    {
+      "id": "trans_1773253432224",
+      "timestamp": "2026-03-11T18:23:52.224Z",
+      "audioReceived": true,
+      "audioSize": 192556,
+      "transcription": "Quiero dos cappuccinos.",
+      "processingTime": 874
+    },
+    {
+      "id": "trans_1773253439589",
+      "timestamp": "2026-03-11T18:23:59.589Z",
+      "audioReceived": true,
+      "audioSize": 94252,
+      "transcription": "todo es esa solidaridad.",
+      "processingTime": 866
+    },
+    {
+      "id": "trans_1773253453310",
+      "timestamp": "2026-03-11T18:24:13.310Z",
+      "audioReceived": true,
+      "audioSize": 326700,
+      "transcription": "no entendí qué producto deseas agregar\n dame dos queques de zanahoria",
+      "processingTime": 1014
+    },
+    {
+      "id": "trans_1773253460757",
+      "timestamp": "2026-03-11T18:24:20.757Z",
+      "audioReceived": true,
+      "audioSize": 94252,
+      "transcription": "que crezano a la área del cabito.",
+      "processingTime": 907
+    },
+    {
+      "id": "trans_1773253466532",
+      "timestamp": "2026-03-11T18:24:26.532Z",
+      "audioReceived": true,
+      "audioSize": 72748,
+      "transcription": "No entendí qué producto deseas agregar.",
+      "processingTime": 899
+    },
+    {
+      "id": "trans_1773253516896",
+      "timestamp": "2026-03-11T18:25:16.896Z",
+      "audioReceived": true,
+      "audioSize": 93228,
+      "transcription": "Dame un croissant",
+      "processingTime": 840
+    },
+    {
+      "id": "trans_1773253524482",
+      "timestamp": "2026-03-11T18:25:24.482Z",
+      "audioReceived": true,
+      "audioSize": 95276,
+      "transcription": "y uno croissant al cabito.",
+      "processingTime": 863
+    },
+    {
+      "id": "trans_1773253534641",
+      "timestamp": "2026-03-11T18:25:34.641Z",
+      "audioReceived": true,
+      "audioSize": 207916,
+      "transcription": "Entendido, haré uno croissant al carito.",
+      "processingTime": 895
+    },
+    {
+      "id": "trans_1773253547123",
+      "timestamp": "2026-03-11T18:25:47.123Z",
+      "audioReceived": true,
+      "audioSize": 261164,
+      "transcription": "¿Entendido? Haré uno croissant el carito.\n ¡Ah, se autodetecta la maldita troca!\n ¡Ya era eso! ¡No vemos!",
+      "processingTime": 1177
+    },
+    {
+      "id": "trans_1773253812046",
+      "timestamp": "2026-03-11T18:30:12.046Z",
+      "audioReceived": true,
+      "audioSize": 145452,
+      "transcription": "quiero dos queques de chocolate",
+      "processingTime": 884
+    },
+    {
+      "id": "trans_1773253819841",
+      "timestamp": "2026-03-11T18:30:19.841Z",
+      "audioReceived": true,
+      "audioSize": 112684,
+      "transcription": "haré uno que quede chocolate al carito.",
+      "processingTime": 905
+    },
+    {
+      "id": "trans_1773253829900",
+      "timestamp": "2026-03-11T18:30:29.900Z",
+      "audioReceived": true,
+      "audioSize": 180268,
+      "transcription": "y yo haré uno que esté de chocolate al cariño.",
+      "processingTime": 950
+    },
+    {
+      "id": "trans_1773253846571",
+      "timestamp": "2026-03-11T18:30:46.571Z",
+      "audioReceived": true,
+      "audioSize": 491564,
+      "transcription": "¿Qué pasa?",
+      "processingTime": 865
+    },
+    {
+      "id": "trans_1773253852922",
+      "timestamp": "2026-03-11T18:30:52.922Z",
+      "audioReceived": true,
+      "audioSize": 73772,
+      "transcription": "¿Qué productos deseas agregar?",
+      "processingTime": 899
+    },
+    {
+      "id": "trans_1773253863303",
+      "timestamp": "2026-03-11T18:31:03.303Z",
+      "audioReceived": true,
+      "audioSize": 79916,
+      "transcription": "Gracias.",
+      "processingTime": 843
+    },
+    {
+      "id": "trans_1773253878539",
+      "timestamp": "2026-03-11T18:31:18.539Z",
+      "audioReceived": true,
+      "audioSize": 121900,
+      "transcription": "Dame un expreso.",
+      "processingTime": 864
+    },
+    {
+      "id": "trans_1773253883997",
+      "timestamp": "2026-03-11T18:31:23.997Z",
+      "audioReceived": true,
+      "audioSize": 147500,
+      "transcription": "Gracias.",
+      "processingTime": 840
+    },
+    {
+      "id": "trans_1773253901782",
+      "timestamp": "2026-03-11T18:31:41.782Z",
+      "audioReceived": true,
+      "audioSize": 310316,
+      "transcription": "Dame un expreso",
+      "processingTime": 875
+    },
+    {
+      "id": "trans_1773253928679",
+      "timestamp": "2026-03-11T18:32:08.679Z",
+      "audioReceived": true,
+      "audioSize": 329772,
+      "transcription": "dame una empanada integral",
+      "processingTime": 879
+    },
+    {
+      "id": "trans_1773253934331",
+      "timestamp": "2026-03-11T18:32:14.331Z",
+      "audioReceived": true,
+      "audioSize": 110636,
+      "transcription": "¿Entendido?",
+      "processingTime": 841
+    },
+    {
+      "id": "trans_1773253940619",
+      "timestamp": "2026-03-11T18:32:20.619Z",
+      "audioReceived": true,
+      "audioSize": 154668,
+      "transcription": "No entendí que producto deseas agregar.",
+      "processingTime": 909
+    },
+    {
+      "id": "trans_1773255832008",
+      "timestamp": "2026-03-11T19:03:52.008Z",
+      "audioReceived": true,
+      "audioSize": 124972,
+      "transcription": "Quiero una empanada integral.",
+      "processingTime": 895
+    },
+    {
+      "id": "trans_1773256533695",
+      "timestamp": "2026-03-11T19:15:33.695Z",
+      "audioReceived": true,
+      "audioSize": 184364,
+      "transcription": "Dame tres queques de zanahoria.",
+      "processingTime": 1268
+    },
+    {
+      "id": "trans_1773256536961",
+      "timestamp": "2026-03-11T19:15:36.961Z",
+      "audioReceived": true,
+      "audioSize": 103468,
+      "transcription": "Gracias.",
+      "processingTime": 855
+    },
+    {
+      "id": "trans_1773256546108",
+      "timestamp": "2026-03-11T19:15:46.108Z",
+      "audioReceived": true,
+      "audioSize": 142380,
+      "transcription": "¡Suscríbete al canal!",
+      "processingTime": 875
     }
   ]
 }

@@ -14,8 +14,8 @@ export class GrammarEngine {
   private rules: IGrammarRule[];
 
   constructor(
-    secondaryNames: Map<string, Set<string>>,
-    productVariations: Map<string, Set<string>>,
+    
+    
     originalText: string
   ) {
     /**
@@ -29,8 +29,8 @@ export class GrammarEngine {
     this.rules = [
       new PeopleRule(),
       new ConnectionRule(),
-      new ProductRule(productVariations, originalText),
-      new ToppingRule(secondaryNames),
+      new ProductRule(originalText),
+      new ToppingRule(),
       new QuantityRule()
     ];
   }
