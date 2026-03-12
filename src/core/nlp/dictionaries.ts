@@ -125,15 +125,15 @@ export class NLPDictionaries {
 
 
   private initEnumWords(): void {
-    this.enumWords.set('1', new Set(['1', 'uno']));
+    this.enumWords.set('1', new Set(['1', 'uno', 'un', 'una']));
     this.enumWords.set('2', new Set(['2', 'dos']));
     this.enumWords.set('3', new Set(['3', 'tres', 'trs']));
     this.enumWords.set('4', new Set(['4', 'cuatro']));
-    this.enumWords.set('5', new Set(['cinco']));
-    this.enumWords.set('6', new Set(['seis']));
-    this.enumWords.set('7', new Set(['siete']));
-    this.enumWords.set('8', new Set(['ocho']));
-    this.enumWords.set('9', new Set(['nueve']));
+    this.enumWords.set('5', new Set(['5', 'cinco']));
+    this.enumWords.set('6', new Set(['6', 'seis']));
+    this.enumWords.set('7', new Set(['7', 'siete']));
+    this.enumWords.set('8', new Set(['8', 'ocho']));
+    this.enumWords.set('9', new Set(['9', 'nueve']));
     this.enumWords.set('10', new Set(['10', 'diez']));
   }
 

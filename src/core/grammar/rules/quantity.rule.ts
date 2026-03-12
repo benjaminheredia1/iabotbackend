@@ -5,6 +5,14 @@ export class QuantityRule implements IGrammarRule {
   public execute(items: ProductResult[]): ProductResult[] {
     const finalItems: ProductResult[] = [];
     let pendingQuantity = 1;
+    // Ordenar por posición; en caso de empate, enum va primero para que la cantidad
+    // se capture antes de que el producto la consuma.
+    items = [...items].sort((a, b) => {
+      if (a.position !== b.position) return a.position - b.position;
+      if (a.type === 'enum' && b.type !== 'enum') return -1;
+      if (b.type === 'enum' && a.type !== 'enum') return 1;
+      return 0;
+    });
 
     for (const item of items) {
       if (item.type === 'enum') {

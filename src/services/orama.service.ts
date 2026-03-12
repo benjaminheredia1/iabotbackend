@@ -158,7 +158,8 @@ export class OramaMenuService {
       return null;
     }
 
-    const toleranceLevel = term.length <= 4 ? 0 : term.length <= 7 ? 1 : 2;
+    // Tolerancia 3 para términos normales: cubre errores fonéticos de Whisper como "wheel"→"wild"
+    const toleranceLevel = term.length <= 3 ? 0 : term.length <= 4 ? 1 : 3;
 
     const results = await search(db, {
       term: term,

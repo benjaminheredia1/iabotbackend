@@ -82,6 +82,21 @@ export class NLPMatcher {
     
     // Configuración para escanear hasta bloques de 4 palabras (ej: "Big King Chicken Meal")
     const maxWordsCombinations = 4;
+
+    // Palabras de gramática y cantidad: nunca deben ser el inicio de un match de producto.
+    // Esto evita que "quisiera 5 pin latte" o "ahora quiero cuatro matcha" ganen sobre el match correcto.
+    const ignoredStartWords = new Set([
+      // Intención / show
+      'dame', 'ver', 'mostrar',
+      // Wanted
+      'quiero', 'quieres', 'quisiera', 'deseo', 'necesito',
+      // Marcadores discursivos (nunca inician un nombre de producto)
+      'ahora', 'ya', 'entonces', 'bueno', 'oye', 'mira', 'hola', 'eh', 'oiga',
+      // Cantidades en palabras
+      'un', 'una', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez',
+      // Cantidades en dígitos
+      '1', '2', '3', '4', '5', '6', '7', '8', '9', '10',
+    ]);
     
     // Estructura temporal para evaluar matches potenciales y resolver superposiciones
     const potentialMatches: Array<{
@@ -98,17 +113,14 @@ export class NLPMatcher {
     for (let size = 1; size <= maxWordsCombinations; size++) {
       for (let i = 0; i <= words.length - size; i++) {
         const chunkTokens = words.slice(i, i + size);
-        const chunkText = this.clean(chunkTokens.join(' '));
+        const chunkText = this.normalizeAccents(this.clean(chunkTokens.join(' ')));
         
         // Evitar buscar palabras demasiado cortas o conectores solos como "y", "con"
         if (chunkText.length < 3) continue;
         
-        // Ignorar "dame", "quiero", "tres" solos o en combinación inútil ("dame tres")
-        // para que Orama no intente matchear números o intenciones como si fueran galletas
-        const ignoredWords = ['dame', 'quiero', 'quieres', 'necesito', 'un', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis'];
-        const chunkWordsClean = chunkText.toLowerCase().split(/\s+/);
         // Si absolutamente TODAS las palabras del chunk (ej: "dame tres") son palabras ignoradas, lo saltamos
-        if (chunkWordsClean.every(w => ignoredWords.includes(w))) {
+        const chunkWordsClean = chunkText.toLowerCase().split(/\s+/);
+        if (chunkWordsClean.every(w => ignoredStartWords.has(w))) {
            continue;
         }
 
@@ -121,6 +133,15 @@ export class NLPMatcher {
           // Filtramos aplicando un "Sanity Check" de superposición:
           const hw = hit.name.toLowerCase().split(/\s+/);
           const cw = chunkText.toLowerCase().split(/\s+/);
+
+          // Filtro de proporción: si el chunk tiene más palabras que el producto + 1 tolerancia,
+          // es señal de que el chunk está contaminado con palabras de gramática.
+          // Ej: "ahora quiero cuatro matcha" (4 palabras) vs "MATCHA LATTE" (2) → 4 > 2+1 → RECHAZAR
+          if (chunkTokens.length > hw.length + 1) {
+            logger.debug(`[Orama] ❌ Match ignorado (chunk demasiado largo ${chunkTokens.length} vs producto ${hw.length} palabras): "${chunkText}" -> "${hit.name}"`);
+            continue;
+          }
+
           let hasOverlap = false;
 
           for (const h of hw) {
@@ -134,15 +155,15 @@ export class NLPMatcher {
               // 3. Calculamos la Levenshtein distance (typos simples) si difieren por poca cantidad de letras.
               // En vez de hardcodear palabras como "expresso", aplicamos un margen dinámico.
               // Eliminaremos signos de puntuación y espacios extras.
-              const cleanH = h.replace(/[^a-z0-9]/g, '');
-              const cleanC = c.replace(/[^a-z0-9]/g, '');
+              const cleanH = this.normalizeAccents(h).replace(/[^a-z0-9]/g, '');
+              const cleanC = this.normalizeAccents(c).replace(/[^a-z0-9]/g, '');
               
               if (cleanH === cleanC) {
                 hasOverlap = true;
                 break;
               }
-              // Un typo de 1 sola letra (ej: expreso vs expresso)
-              if (Math.abs(cleanH.length - cleanC.length) <= 1) {
+              // Un typo de 1 sola letra (ej: expreso vs expresso) o diferencias menores
+              if (Math.abs(cleanH.length - cleanC.length) <= 2) {
                 
                 // Comparación rápida pero más flexible para errores de fonética (s/ss/z, v/b, c/q/k, etc)
                 if (cleanH.includes(cleanC) || cleanC.includes(cleanH)) {
@@ -150,8 +171,18 @@ export class NLPMatcher {
                    break;
                 }
                 
-                // Validación para evitar que "empanada" y "medialuna" colisionen
-                // Solo considerará overlap si comparten más del 70% de la similitud del string.
+                // Validar distancia Levenshtein simplificada (hasta 3 diferencias para cubrir
+                // errores fonéticos de Whisper como "wheel"→"wild", "expreso"→"expresso")
+                if (cleanH.length >= 4 && cleanC.length >= 4) {
+                    let differences = 0;
+                    for (let x = 0; x < Math.min(cleanH.length, cleanC.length); x++) {
+                        if (cleanH[x] !== cleanC[x]) differences++;
+                    }
+                    if (differences <= 3 && Math.abs(cleanH.length - cleanC.length) <= 2) {
+                        hasOverlap = true;
+                        break;
+                    }
+                }
               }
             }
             if (hasOverlap) break;
@@ -171,13 +202,19 @@ export class NLPMatcher {
 
           // Subimos el límite minimo de aceptación para evitar la confusión de "empanada" "medialuna"
           if (hit.score > 1.2 && isSane) { // LO subimos de 0.85 a 1.2 para que no deje pasar falsos positivos bajos
-             logger.debug(`[Orama] ✅ Match ACEPTADO: "${chunkText}" -> "${hit.name}" (score: ${hit.score})`);
-             potentialMatches.push({
-               ...hit,
-               startIndex: i,
-               endIndex: i + size - 1, // índice inclusivo
-               score: hit.score,
-             });
+             // No permitir que un match de producto empiece en una palabra de gramática/cantidad.
+             // Ej: "dame tres cortado" (pos 0) no debe ganar sobre "cortado" (pos 2).
+             if (ignoredStartWords.has(words[i])) {
+               logger.debug(`[Orama] ❌ Match ignorado (empieza en palabra de gramática "${words[i]}"): "${chunkText}" -> "${hit.name}"`);
+             } else {
+               logger.debug(`[Orama] ✅ Match ACEPTADO: "${chunkText}" -> "${hit.name}" (score: ${hit.score})`);
+               potentialMatches.push({
+                 ...hit,
+                 startIndex: i,
+                 endIndex: i + size - 1, // índice inclusivo
+                 score: hit.score,
+               });
+             }
           } else if (hit) {
              logger.debug(`[Orama] ❌ Match ignorado por sanity check: "${chunkText}" -> "${hit.name}" (score: ${hit.score})`);
           }
@@ -185,9 +222,16 @@ export class NLPMatcher {
       }
     }
 
-    // Resolver ambigüedad: Favorecer matches de mayor longitud y mayor score.
-    // Ej: "Big King" vs "Big King Chicken". El segundo es más largo por lo que tiene prioridad temporal.
-    potentialMatches.sort((a, b) => b.score - a.score);
+    // Resolver ambigüedad: Favorecer productos sobre categorías; dentro del mismo tipo, mayor longitud y score.
+    // Ej: "LATTE FRIO" (producto) prevalece sobre "Bebidas frías" (categoría) aunque la categoría tenga mayor score.
+    const typePriority = (t: string) => t === 'product' ? 3 : t === 'topping' ? 2 : 1; // category = 1 (menor)
+    potentialMatches.sort((a, b) => {
+      const pd = typePriority(b.type) - typePriority(a.type);
+      if (pd !== 0) return pd;
+      const ld = (b.endIndex - b.startIndex) - (a.endIndex - a.startIndex);
+      if (ld !== 0) return ld;
+      return b.score - a.score;
+    });
 
     const usedIndices = new Set<number>();
     
@@ -301,6 +345,11 @@ export class NLPMatcher {
 
   private clean(text: string): string {
     return text.replace(/[¿?¡!,;:.\n\r\t]/g, '').trim();
+  }
+
+  /** Elimina tildes y diacríticos: frío → frio, máte → mate */
+  private normalizeAccents(text: string): string {
+    return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   }
 
   private consolidate(matches: any[], words: string[]): any[] {
