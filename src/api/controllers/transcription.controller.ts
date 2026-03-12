@@ -63,32 +63,49 @@ export class TranscriptionController {
       // Buscar el archivo temporal JSON de ESTE local
       const jsonPath = path.join(contextsDir, `menu_${locationKey}.json`);
       
-      if (fs.existsSync(jsonPath)) {
-          const rawJson = fs.readFileSync(jsonPath, 'utf-8');
+      // Fallback: si no existe menu_latest.json, usar el primer menu_*.json disponible
+      let resolvedJsonPath = jsonPath;
+      if (!fs.existsSync(resolvedJsonPath)) {
+          const files = fs.readdirSync(contextsDir).filter(f => f.startsWith('menu_') && f.endsWith('.json'));
+          if (files.length > 0) resolvedJsonPath = path.join(contextsDir, files[0]);
+      }
+
+      if (fs.existsSync(resolvedJsonPath)) {
+          const rawJson = fs.readFileSync(resolvedJsonPath, 'utf-8');
           const menuData = JSON.parse(rawJson);
           const keywords: string[] = [];
 
-          if (menuData.menu && Array.isArray(menuData.menu.categories)) {
-              menuData.menu.categories.forEach((cat: any) => {
-                  if (Array.isArray(cat.products)) {
-                      cat.products.forEach((prod: any) => {
-                          if (prod.name) keywords.push(prod.name.toLowerCase());
-                          if (Array.isArray(prod.toppings)) {
-                              prod.toppings.forEach((top: any) => {
-                                  if (top.name) keywords.push(top.name.toLowerCase());
-                                  if (Array.isArray(top.options)) {
-                                      top.options.forEach((opt: any) => {
-                                          if (opt.name) keywords.push(opt.name.toLowerCase());
-                                      });
-                                  }
-                              });
-                          }
-                      });
-                  }
-              });
+          // Mismo parser multi-formato que usa Orama
+          let categoriesToScan: any[] = [];
+          if (Array.isArray(menuData.categories)) {
+              categoriesToScan = menuData.categories;
+          } else if (Array.isArray(menuData.menu)) {
+              categoriesToScan = menuData.menu;
+          } else if (menuData.menu && Array.isArray(menuData.menu.categories)) {
+              categoriesToScan = menuData.menu.categories;
           }
+
+          for (const cat of categoriesToScan) {
+              if (Array.isArray(cat.products)) {
+                  for (const prod of cat.products) {
+                      if (prod.name) keywords.push(prod.name.toLowerCase());
+                      const toppings = prod.toppings || [];
+                      for (const top of toppings) {
+                          const subItems = top.subToppings || top.subtoppings || top.options || [];
+                          if (subItems.length > 0) {
+                              for (const sub of subItems) { if (sub.name) keywords.push(sub.name.toLowerCase()); }
+                          } else if (top.name) {
+                              keywords.push(top.name.toLowerCase());
+                          }
+                      }
+                  }
+              }
+          }
+
           if (keywords.length > 0) {
               localPrompt = [...new Set(keywords)].join(', ');
+              const fname = path.basename(resolvedJsonPath);
+              logger.debug(`[Whisper] initial_prompt cargado desde ${fname}: ${localPrompt.slice(0, 80)}...`);
           }
       }
     } catch (e) {
@@ -122,11 +139,11 @@ export class TranscriptionController {
       const hasConfirmIntent = products.some(p => p.type === 'sendorder');
 
       // Orden de prioridad: Cancelar > Confirmar > Remover > Agregar
-      if (/\b(cancelar|abortar|nada|no quiero nada)\b/.test(textLower) || hasCancelIntent) {
+      if (/\b(cancelar|abortar|nada|no quiero nada|limpiar carrito|limpia el carrito)\b/.test(textLower) || hasCancelIntent) {
         action = "cancel";
-      } else if (/\b(confirmar|listo|pagar|terminar|finalizar|enviar|enviar pedido)\b/.test(textLower) || hasConfirmIntent) {
+      } else if (/\b(confirmar|listo|pagar|terminar|finalizar|enviar|enviar pedido|confirmo mi pedido)\b/.test(textLower) || hasConfirmIntent) {
         action = "confirm";
-      } else if (/\b(quitar|quítame|quitame|eliminar|sacar|borrar|remover|menos|limpiar|limpiame|vaciar|no quiero)\b/.test(textLower) || hasWipeIntent) {
+      } else if (/\b(quitar|quítame|quitame|eliminar|sacar|borrar|remover|menos|vaciar|no quiero)\b/.test(textLower) || hasWipeIntent) {
         action = "remove";
       }
 
@@ -160,7 +177,7 @@ export class TranscriptionController {
           const desc = items.map(i => `${i.quantity} ${i.name}`).join(' y ');
           message = `Entendido, quito ${desc} del carrito.`;
         } else {
-          message = "Entendido, quitaré los productos de tu carrito.";
+          message = "Entendido, quitaré todos los productos de tu carrito.";
         }
       } else if (action === "confirm") {
         message = "Perfecto, tu pedido ha sido confirmado.";
