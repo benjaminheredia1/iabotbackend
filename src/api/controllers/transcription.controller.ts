@@ -274,4 +274,67 @@ export class TranscriptionController {
       return;
     }
   };
+
+  // ─── Saludo / Despedida ────────────────────────────────────────────────────
+
+  public handleGreeting = async (_req: Request, res: Response): Promise<void> => {
+    const hour = new Date().getHours();
+
+    const morningGreetings = [
+      '¡Buenos días! Bienvenido, ¿en qué te puedo ayudar hoy?',
+      '¡Buenos días! Es un placer atenderte, ¿qué vas a querer?',
+      '¡Buenas, buen día! Estoy listo para tomar tu pedido.',
+      '¡Hola! ¡Buenos días! ¿Qué te apetece hoy?',
+      '¡Buen día! Cuéntame, ¿en qué te puedo ayudar?',
+    ];
+    const afternoonGreetings = [
+      '¡Buenas tardes! Bienvenido, ¿en qué te puedo ayudar?',
+      '¡Buenas tardes! ¿Qué vas a querer hoy?',
+      '¡Hola, buenas tardes! Estoy listo para atenderte.',
+      '¡Buenas! ¿Te puedo ayudar con algo?',
+      '¡Buenas tardes! Cuéntame tu pedido cuando quieras.',
+    ];
+    const eveningGreetings = [
+      '¡Buenas noches! Bienvenido, ¿en qué te puedo ayudar?',
+      '¡Buenas noches! ¿Qué deseas esta noche?',
+      '¡Hola, buenas noches! ¿En qué te puedo ayudar?',
+      '¡Buenas noches! Con gusto tomo tu pedido.',
+      '¡Buenas! ¿Qué te apetece esta noche?',
+    ];
+
+    let pool: string[];
+    if (hour >= 5 && hour < 12)       pool = morningGreetings;
+    else if (hour >= 12 && hour < 20) pool = afternoonGreetings;
+    else                               pool = eveningGreetings;
+
+    const greeting = pool[Math.floor(Math.random() * pool.length)];
+
+    let audio: string | null = null;
+    if (this.piperService) {
+      try { audio = await this.piperService.generateAudioBase64(greeting); }
+      catch (e: any) { logger.warn(`No se pudo generar TTS de saludo: ${e.message}`); }
+    }
+    logger.info(`👋 Saludo generado: "${greeting}"`);
+    res.json({ message: greeting, audio });
+  };
+
+  public handleFarewell = async (_req: Request, res: Response): Promise<void> => {
+    const farewells = [
+      '¡Hasta luego! Fue un placer atenderte.',
+      '¡Nos vemos pronto! Que tengas un excelente día.',
+      '¡Chau! Espero haberte ayudado. ¡Vuelve pronto!',
+      '¡Hasta la próxima! Fue un gusto.',
+      '¡Adiós! Que disfrutes tu pedido.',
+    ];
+
+    const farewell = farewells[Math.floor(Math.random() * farewells.length)];
+
+    let audio: string | null = null;
+    if (this.piperService) {
+      try { audio = await this.piperService.generateAudioBase64(farewell); }
+      catch (e: any) { logger.warn(`No se pudo generar TTS de despedida: ${e.message}`); }
+    }
+    logger.info(`👋 Despedida generada: "${farewell}"`);
+    res.json({ message: farewell, audio });
+  };
 }

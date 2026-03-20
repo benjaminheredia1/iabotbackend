@@ -64,6 +64,12 @@ export const createApiRouter = (
   // Obtener historial de un servidor/dispositivo específico
   router.get('/server/:serverId/history', controller.getServerHistory);
 
+  // Saludo contextual por hora del día
+  router.get('/greeting', controller.handleGreeting);
+
+  // Despedida fija
+  router.get('/farewell', controller.handleFarewell);
+
   // Listar todos los servidores que han enviado audios
   // router.get('/servers', controller.getServers); // Activa esto cuando implementes getServers en el controlador
 
