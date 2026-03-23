@@ -132,14 +132,20 @@ export class TranscriptionController {
 
       // --- Mapeo al nuevo formato solicitado ---
       const textLower = text.toLowerCase();
-      let action: "add" | "remove" | "confirm" | "cancel" = "add";
+      let action: "add" | "remove" | "confirm" | "cancel" | "show_cart" | "hide_cart" = "add";
 
       const hasWipeIntent = products.some(p => p.type === 'wipe' || p.type === 'negative');
       const hasCancelIntent = products.some(p => p.type === 'cancelorder');
       const hasConfirmIntent = products.some(p => p.type === 'sendorder');
 
-      // Orden de prioridad: Cancelar > Confirmar > Remover > Agregar
-      if (/\b(cancelar|abortar|nada|no quiero nada|limpiar carrito|limpia el carrito)\b/.test(textLower) || hasCancelIntent) {
+      // Orden de prioridad: Carrito UI > Cancelar > Confirmar > Remover > Agregar
+      if (/\b(mostrar|ver|quiero ver|mu[eé]strame)\b.*\bcarrito\b/.test(textLower) ||
+          /\bmi carrito\b/.test(textLower)) {
+        action = "show_cart";
+      } else if (/\b(cerrar|esconder|ocultar|ya no quiero ver|quita|saca)\b.*\bcarrito\b/.test(textLower) ||
+                 /\bcerrar carrito\b/.test(textLower)) {
+        action = "hide_cart";
+      } else if (/\b(cancelar|abortar|nada|no quiero nada|limpiar carrito|limpia el carrito)\b/.test(textLower) || hasCancelIntent) {
         action = "cancel";
       } else if (/\b(confirmar|listo|pagar|terminar|finalizar|enviar|enviar pedido|confirmo mi pedido)\b/.test(textLower) || hasConfirmIntent) {
         action = "confirm";
@@ -183,6 +189,10 @@ export class TranscriptionController {
         message = "Perfecto, tu pedido ha sido confirmado.";
       } else if (action === "cancel") {
         message = "Entendido, pedido cancelado.";
+      } else if (action === "show_cart") {
+        message = "Aquí tienes tu carrito.";
+      } else if (action === "hide_cart") {
+        message = "Carrito cerrado.";
       }
 
       const record: TranscriptionRecord = {
