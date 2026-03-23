@@ -8,7 +8,9 @@ export class PiperService {
 
   constructor() {
     this.piperBin = path.join(process.cwd(), 'data', 'models', 'piper', 'piper', 'piper');
-    this.modelPath = path.join(process.cwd(), 'data', 'models', 'piper', 'voices', 'es_ar', 'es_AR-daniela-high.onnx');
+    //this.modelPath = path.join(process.cwd(), 'data', 'models', 'piper', 'voices', 'es_ar', 'es_AR-daniela-high.onnx');
+    this.modelPath = path.join(process.cwd(), 'data', 'models', 'piper', 'voices', 'es_es', 'es_ES-davefx-medium.onnx');
+    //this.modelPath = path.join(process.cwd(), 'data', 'models', 'piper', 'voices', 'es_mx', 'es_MX-claude-high.onnx');
   }
 
   public async generateAudioBase64(text: string): Promise<string> {
