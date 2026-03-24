@@ -47,6 +47,10 @@ export class NLPDictionaries {
 
   private initCancelOrderWords(): void {
     this.cancelOrderWords.set('cancelar', new Set(['cancelar', 'cancela', 'cancelame', 'kancelar', 'kancela', 'cancelalo', 'cancélalo', 'cancelala', 'cancélala', 'cancelamelo', 'kancelamelo']));
+    this.cancelOrderWords.set('vaciar', new Set(['vaciar', 'vaciame', 'vacía', 'vacia', 'vacíame', 'vacíalo']));
+    this.cancelOrderWords.set('borrar todo', new Set(['borrar todo', 'borrarlo todo', 'borra todo']));
+    this.cancelOrderWords.set('empezar de nuevo', new Set(['empezar de nuevo', 'comenzar de nuevo', 'reiniciar pedido', 'empecemos de nuevo']));
+    this.cancelOrderWords.set('quitar todo', new Set(['quitar todo', 'quitarlo todo', 'quita todo', 'eliminar todo']));
   }
 
   private initExistingWords(): void {
@@ -74,8 +78,13 @@ export class NLPDictionaries {
 
   private initShowWords(): void {
     this.showWords.set('ver', new Set(['ver']));
-    this.showWords.set('mostrar', new Set(['mostrar']));
+    this.showWords.set('mostrar', new Set(['mostrar', 'muéstrame', 'muestrame', 'muestra']));
     this.showWords.set('dame', new Set(['dame']));
+    this.showWords.set('enseñame', new Set(['enséñame', 'ensenname', 'ensenme', 'enséname', 'enseñame']));
+    this.showWords.set('revisar', new Set(['revisar', 'revisa', 'revisame', 'revísame']));
+    this.showWords.set('chequear', new Set(['chequear', 'chequeame', 'chequea', 'chequéame']));
+    this.showWords.set('quiero ver', new Set(['quiero ver', 'kiero ver']));
+    this.showWords.set('dime', new Set(['dime', 'dímelo']));
   }
 
   private initConnectionWords(): void {
@@ -115,12 +124,26 @@ export class NLPDictionaries {
     this.wantedWords.set('deseo', new Set(['deseo', 'deseoo']));
     this.wantedWords.set('quisiera', new Set(['quisiera', 'kisiera']));
     this.wantedWords.set('necesito', new Set(['necesito', 'nesesito', 'nececito']));
+    this.wantedWords.set('agrega', new Set(['agrega', 'agregame', 'agregar', 'agregalo', 'agrégame', 'agrégalo']));
+    this.wantedWords.set('añade', new Set(['añade', 'anade', 'añademe', 'anademe', 'añadir', 'anadir', 'añádeme']));
+    this.wantedWords.set('ponme', new Set(['ponme', 'pon', 'ponle', 'ponmelo', 'póngame', 'pongame']));
+    this.wantedWords.set('dame', new Set(['dame', 'deme', 'damelo', 'démelo']));
+    this.wantedWords.set('tráeme', new Set(['tráeme', 'traeme', 'traiganme', 'traigame', 'traeме']));
+    this.wantedWords.set('suma', new Set(['suma', 'sumame', 'sumar', 'súmame']));
+    this.wantedWords.set('incluye', new Set(['incluye', 'incluir', 'incluyeme', 'inclúyeme']));
+    this.wantedWords.set('me gustaría', new Set(['me gustaria', 'me gustaría', 'me gustaria']));
+    this.wantedWords.set('pídeme', new Set(['pideme', 'pídeme', 'pedirme']));
+    this.wantedWords.set('quiero pedir', new Set(['quiero pedir', 'kiero pedir']));
   }
 
   private initCartWords(): void {
     this.cartWords.set('carrito', new Set(['carrito']));
     this.cartWords.set('pedido', new Set(['pedido']));
     this.cartWords.set('carro', new Set(['carro']));
+    this.cartWords.set('orden', new Set(['orden', 'ordenn']));
+    this.cartWords.set('mi pedido', new Set(['mi pedido']));
+    this.cartWords.set('mi carrito', new Set(['mi carrito']));
+    this.cartWords.set('mi orden', new Set(['mi orden']));
   }
 
 
@@ -148,10 +171,16 @@ export class NLPDictionaries {
   }
 
   private initWipeWords(): void {
-    this.wipeWords.set('quitar', new Set(['quitar', 'quita', 'qita', 'kitame', 'quitame']));
-    this.wipeWords.set('saca', new Set(['saca', 'sacame', 'sakame', 'sacar', 'sacalo']));
-    this.wipeWords.set('elimina', new Set(['elimina', 'eliminame', 'eliminar']));
-    this.wipeWords.set('borra', new Set(['borra', 'borrame', 'borrar']));
-    this.wipeWords.set('limpiar', new Set(['limpiame', 'limpiar', 'limpiate', 'limpiarlo']));
+    this.wipeWords.set('quitar', new Set(['quitar', 'quita', 'qita', 'kitame', 'quitame', 'quitalo', 'quítatelo', 'quitamelo', 'quítame']));
+    this.wipeWords.set('saca', new Set(['saca', 'sacame', 'sakame', 'sacar', 'sacalo', 'sacamelo']));
+    this.wipeWords.set('elimina', new Set(['elimina', 'eliminame', 'eliminar', 'eliminalo', 'eliminamelo']));
+    this.wipeWords.set('borra', new Set(['borra', 'borrame', 'borrar', 'borralo', 'borramelo']));
+    this.wipeWords.set('limpiar', new Set(['limpiame', 'limpiar', 'limpiate', 'limpiarlo', 'limpia']));
+    this.wipeWords.set('remueve', new Set(['remueve', 'remover', 'remueveme', 'removeme', 'remuéveme']));
+    this.wipeWords.set('bota', new Set(['bota', 'botame', 'botar', 'botalo', 'bótame', 'bótalo']));
+    this.wipeWords.set('retira', new Set(['retira', 'retirame', 'retirar', 'retiralo', 'retírame', 'retíralo']));
+    this.wipeWords.set('descarta', new Set(['descarta', 'descartame', 'descartar', 'descártame']));
+    this.wipeWords.set('menos', new Set(['menos', 'meno']));
+    this.wipeWords.set('no quiero', new Set(['no quiero', 'ya no quiero', 'no quiero más', 'no quiero mas', 'ya no']));
   }
 }
