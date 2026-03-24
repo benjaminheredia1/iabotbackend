@@ -1,807 +1,807 @@
 {
   "serverId": "unknown",
   "createdAt": "2025-12-30T19:42:25.768Z",
-  "lastActivity": "2026-03-12T19:33:53.555Z",
+  "lastActivity": "2026-03-23T19:39:22.253Z",
   "translations": [
     {
-      "id": "trans_1773263251362",
-      "timestamp": "2026-03-11T21:07:31.362Z",
+      "id": "trans_1773693879822",
+      "timestamp": "2026-03-16T20:44:39.822Z",
       "audioReceived": true,
-      "audioSize": 90156,
-      "transcription": "limpiar el carrito, debería...",
-      "processingTime": 889
-    },
-    {
-      "id": "trans_1773263262509",
-      "timestamp": "2026-03-11T21:07:42.509Z",
-      "audioReceived": true,
-      "audioSize": 131116,
-      "transcription": "Quiero por favor un cappuccino.",
-      "processingTime": 896
-    },
-    {
-      "id": "trans_1773263275874",
-      "timestamp": "2026-03-11T21:07:55.874Z",
-      "audioReceived": true,
-      "audioSize": 69676,
+      "audioSize": 29612,
       "transcription": "Gracias.",
-      "processingTime": 823
+      "processingTime": 666
     },
     {
-      "id": "trans_1773263866597",
-      "timestamp": "2026-03-11T21:17:46.597Z",
+      "id": "trans_1773693881818",
+      "timestamp": "2026-03-16T20:44:41.818Z",
       "audioReceived": true,
-      "audioSize": 156716,
-      "transcription": "quiero dos queques de chocolate",
-      "processingTime": 878
+      "audioSize": 39852,
+      "transcription": "¡Llévete de eso!",
+      "processingTime": 739
     },
     {
-      "id": "trans_1773263919553",
-      "timestamp": "2026-03-11T21:18:39.553Z",
+      "id": "trans_1773951843408",
+      "timestamp": "2026-03-19T20:24:03.408Z",
       "audioReceived": true,
-      "audioSize": 80940,
-      "transcription": "quiero dos cappuccino",
-      "processingTime": 862
+      "audioSize": 115628,
+      "transcription": "Quiero un queque de zanahoria.",
+      "processingTime": 1195
     },
     {
-      "id": "trans_1773263936410",
-      "timestamp": "2026-03-11T21:18:56.410Z",
+      "id": "trans_1773951871170",
+      "timestamp": "2026-03-19T20:24:31.170Z",
       "audioReceived": true,
-      "audioSize": 136236,
-      "transcription": "Quiero 5 queque de zanahoria.",
-      "processingTime": 908
+      "audioSize": 97196,
+      "transcription": "Quiero un queque de zanahoria.",
+      "processingTime": 784
     },
     {
-      "id": "trans_1773264002834",
-      "timestamp": "2026-03-11T21:20:02.834Z",
+      "id": "trans_1773951900559",
+      "timestamp": "2026-03-19T20:25:00.559Z",
       "audioReceived": true,
-      "audioSize": 105516,
-      "transcription": "Dame dos machacoco.",
-      "processingTime": 883
+      "audioSize": 111532,
+      "transcription": "Quiero un machacoco.",
+      "processingTime": 769
     },
     {
-      "id": "trans_1773264015569",
-      "timestamp": "2026-03-11T21:20:15.569Z",
+      "id": "trans_1774031438253",
+      "timestamp": "2026-03-20T18:30:38.253Z",
       "audioReceived": true,
-      "audioSize": 112684,
-      "transcription": "Dame dos matcha coco.",
-      "processingTime": 885
+      "audioSize": 164780,
+      "transcription": "Buenas tardes. Bienvenido. ¿En qué te puedo ayudar?",
+      "processingTime": 1247
     },
     {
-      "id": "trans_1773264142571",
-      "timestamp": "2026-03-11T21:22:22.571Z",
+      "id": "trans_1774031563105",
+      "timestamp": "2026-03-20T18:32:43.105Z",
       "audioReceived": true,
-      "audioSize": 131116,
-      "transcription": "el carrito",
-      "processingTime": 844
+      "audioSize": 45996,
+      "transcription": "¿Qué pasa?",
+      "processingTime": 1110
     },
     {
-      "id": "trans_1773264151457",
-      "timestamp": "2026-03-11T21:22:31.457Z",
+      "id": "trans_1774031609811",
+      "timestamp": "2026-03-20T18:33:29.811Z",
       "audioReceived": true,
-      "audioSize": 86060,
-      "transcription": "Limpiar el carrito.",
-      "processingTime": 859
+      "audioSize": 148396,
+      "transcription": "Buenas tardes, cuéntame tu pedido cuando quieras.",
+      "processingTime": 779
     },
     {
-      "id": "trans_1773264188134",
-      "timestamp": "2026-03-11T21:23:08.134Z",
+      "id": "trans_1774031634232",
+      "timestamp": "2026-03-20T18:33:54.232Z",
       "audioReceived": true,
-      "audioSize": 92204,
-      "transcription": "Quiero dos queques de chocolate.",
+      "audioSize": 132012,
+      "transcription": "A ver, te has dado.\n Voy a preguntar.",
+      "processingTime": 752
+    },
+    {
+      "id": "trans_1774031639313",
+      "timestamp": "2026-03-20T18:33:59.313Z",
+      "audioReceived": true,
+      "audioSize": 123820,
+      "transcription": "Bueno, te puedo ayudar con algo.",
+      "processingTime": 727
+    },
+    {
+      "id": "trans_1774032913971",
+      "timestamp": "2026-03-20T18:55:13.971Z",
+      "audioReceived": true,
+      "audioSize": 91052,
+      "transcription": "Quiero dos galletas Oreo.",
+      "processingTime": 1061
+    },
+    {
+      "id": "trans_1774032927016",
+      "timestamp": "2026-03-20T18:55:27.016Z",
+      "audioReceived": true,
+      "audioSize": 78764,
+      "transcription": "quiero un macho coco",
+      "processingTime": 711
+    },
+    {
+      "id": "trans_1774032935784",
+      "timestamp": "2026-03-20T18:55:35.785Z",
+      "audioReceived": true,
+      "audioSize": 205740,
+      "transcription": "Hola, 1, 2, 3, 1, 2, hola.",
+      "processingTime": 792
+    },
+    {
+      "id": "trans_1774033186852",
+      "timestamp": "2026-03-20T18:59:46.852Z",
+      "audioReceived": true,
+      "audioSize": 99244,
+      "transcription": "quiero tres galletas Oreo",
+      "processingTime": 707
+    },
+    {
+      "id": "trans_1774033192735",
+      "timestamp": "2026-03-20T18:59:52.735Z",
+      "audioReceived": true,
+      "audioSize": 35756,
+      "transcription": "¿Qué tal?",
+      "processingTime": 737
+    },
+    {
+      "id": "trans_1774033196658",
+      "timestamp": "2026-03-20T18:59:56.658Z",
+      "audioReceived": true,
+      "audioSize": 76716,
+      "transcription": "Dame dos...",
+      "processingTime": 700
+    },
+    {
+      "id": "trans_1774033199968",
+      "timestamp": "2026-03-20T18:59:59.968Z",
+      "audioReceived": true,
+      "audioSize": 101292,
+      "transcription": "Dame dos expresos.",
+      "processingTime": 723
+    },
+    {
+      "id": "trans_1774033207582",
+      "timestamp": "2026-03-20T19:00:07.582Z",
+      "audioReceived": true,
+      "audioSize": 91052,
+      "transcription": "Hola 1,2,3",
+      "processingTime": 725
+    },
+    {
+      "id": "trans_1774033212689",
+      "timestamp": "2026-03-20T19:00:12.689Z",
+      "audioReceived": true,
+      "audioSize": 58284,
+      "transcription": "deseas agregar.",
+      "processingTime": 725
+    },
+    {
+      "id": "trans_1774034837008",
+      "timestamp": "2026-03-20T19:27:17.008Z",
+      "audioReceived": true,
+      "audioSize": 275372,
+      "transcription": "quiero\n ese es el show",
+      "processingTime": 726
+    },
+    {
+      "id": "trans_1774034840050",
+      "timestamp": "2026-03-20T19:27:20.050Z",
+      "audioReceived": true,
+      "audioSize": 45996,
+      "transcription": "Exacto.",
+      "processingTime": 700
+    },
+    {
+      "id": "trans_1774034842725",
+      "timestamp": "2026-03-20T19:27:22.725Z",
+      "audioReceived": true,
+      "audioSize": 123820,
+      "transcription": "Y ahora aquí.",
+      "processingTime": 692
+    },
+    {
+      "id": "trans_1774034851355",
+      "timestamp": "2026-03-20T19:27:31.355Z",
+      "audioReceived": true,
+      "audioSize": 469932,
+      "transcription": "No se escucha.\n No entendí que producto es asarear.\n No entendí que producto es asarear.\n Y acuera de ese traladero.",
+      "processingTime": 978
+    },
+    {
+      "id": "trans_1774034872975",
+      "timestamp": "2026-03-20T19:27:52.975Z",
+      "audioReceived": true,
+      "audioSize": 969644,
+      "transcription": "Ya lo que te he dado.\n ¿Por qué?\n Pasemos pronto.\n Que tengas un excelente día.\n Un poco de...\n Un poco de...\n Un poco de...\n Buenas tardes.\n ¿Qué vas a querer hoy?\n Machaco, ¿por qué?",
+      "processingTime": 1208
+    },
+    {
+      "id": "trans_1774034875647",
+      "timestamp": "2026-03-20T19:27:55.647Z",
+      "audioReceived": true,
+      "audioSize": 70572,
+      "transcription": "¡Machas, Coco!",
+      "processingTime": 728
+    },
+    {
+      "id": "trans_1774034890291",
+      "timestamp": "2026-03-20T19:28:10.291Z",
+      "audioReceived": true,
+      "audioSize": 777132,
+      "transcription": "No es que yo le he hecho.",
+      "processingTime": 815
+    },
+    {
+      "id": "trans_1774034899431",
+      "timestamp": "2026-03-20T19:28:19.431Z",
+      "audioReceived": true,
+      "audioSize": 439212,
+      "transcription": "Se la loca.\n Te quiero que te dé todos los productos de tu carita.",
+      "processingTime": 819
+    },
+    {
+      "id": "trans_1774034908369",
+      "timestamp": "2026-03-20T19:28:28.369Z",
+      "audioReceived": true,
+      "audioSize": 347052,
+      "transcription": "quita todo\n quita todo",
+      "processingTime": 738
+    },
+    {
+      "id": "trans_1774034910489",
+      "timestamp": "2026-03-20T19:28:30.489Z",
+      "audioReceived": true,
+      "audioSize": 107436,
+      "transcription": "¿Qué pasa?",
+      "processingTime": 814
+    },
+    {
+      "id": "trans_1774034914571",
+      "timestamp": "2026-03-20T19:28:34.571Z",
+      "audioReceived": true,
+      "audioSize": 195500,
+      "transcription": "Elimina el carrito.\n Entendido, quita uno más chaco con el carrito.",
+      "processingTime": 846
+    },
+    {
+      "id": "trans_1774034917990",
+      "timestamp": "2026-03-20T19:28:37.990Z",
+      "audioReceived": true,
+      "audioSize": 199596,
+      "transcription": "Elimina carritos.\n Elimina carritos.",
+      "processingTime": 772
+    },
+    {
+      "id": "trans_1774034928113",
+      "timestamp": "2026-03-20T19:28:48.113Z",
+      "audioReceived": true,
+      "audioSize": 566188,
+      "transcription": "Entendió, quita uno media luna y uno marcha poco del carito.\n Entendió, pero todos...\n Eliminan por uno de los caritos.\n El escucha ella misma.",
+      "processingTime": 1050
+    },
+    {
+      "id": "trans_1774034929438",
+      "timestamp": "2026-03-20T19:28:49.438Z",
+      "audioReceived": true,
+      "audioSize": 60332,
+      "transcription": "Gracias.",
+      "processingTime": 671
+    },
+    {
+      "id": "trans_1774034938579",
+      "timestamp": "2026-03-20T19:28:58.579Z",
+      "audioReceived": true,
+      "audioSize": 453548,
+      "transcription": "Gracias.",
+      "processingTime": 687
+    },
+    {
+      "id": "trans_1774034948972",
+      "timestamp": "2026-03-20T19:29:08.972Z",
+      "audioReceived": true,
+      "audioSize": 619436,
+      "transcription": "Elimina carrito\n Elimina carrito\n Elimina carrito",
+      "processingTime": 824
+    },
+    {
+      "id": "trans_1774034961489",
+      "timestamp": "2026-03-20T19:29:21.489Z",
+      "audioReceived": true,
+      "audioSize": 662444,
+      "transcription": "Elimina carrito.",
+      "processingTime": 718
+    },
+    {
+      "id": "trans_1774034962859",
+      "timestamp": "2026-03-20T19:29:22.859Z",
+      "audioReceived": true,
+      "audioSize": 48044,
+      "transcription": "Gracias.",
+      "processingTime": 664
+    },
+    {
+      "id": "trans_1774034968187",
+      "timestamp": "2026-03-20T19:29:28.187Z",
+      "audioReceived": true,
+      "audioSize": 244652,
+      "transcription": "Entendido, quitaré todos los productos de tu carito",
+      "processingTime": 785
+    },
+    {
+      "id": "trans_1774034974847",
+      "timestamp": "2026-03-20T19:29:34.847Z",
+      "audioReceived": true,
+      "audioSize": 314284,
+      "transcription": "No lo hice.\n Entendido.\n Quitaré todos los productos de tu carita.",
+      "processingTime": 834
+    },
+    {
+      "id": "trans_1774034976727",
+      "timestamp": "2026-03-20T19:29:36.727Z",
+      "audioReceived": true,
+      "audioSize": 43948,
+      "transcription": "¿Qué es lo que se llama?",
+      "processingTime": 839
+    },
+    {
+      "id": "trans_1774034980728",
+      "timestamp": "2026-03-20T19:29:40.728Z",
+      "audioReceived": true,
+      "audioSize": 201644,
+      "transcription": "Entendió, quito uno flatwitty del carito.",
+      "processingTime": 776
+    },
+    {
+      "id": "trans_1774035141417",
+      "timestamp": "2026-03-20T19:32:21.417Z",
+      "audioReceived": true,
+      "audioSize": 1110956,
+      "transcription": "Quiero tres galletas churros",
+      "processingTime": 746
+    },
+    {
+      "id": "trans_1774035150733",
+      "timestamp": "2026-03-20T19:32:30.733Z",
+      "audioReceived": true,
+      "audioSize": 555948,
+      "transcription": "- ¿Entendido?\n - ¿Agero tres galletas al carito?\n - Quiero tres galletas Oreo.",
+      "processingTime": 911
+    },
+    {
+      "id": "trans_1774035152791",
+      "timestamp": "2026-03-20T19:32:32.791Z",
+      "audioReceived": true,
+      "audioSize": 125868,
+      "transcription": "Gracias.",
+      "processingTime": 720
+    },
+    {
+      "id": "trans_1774035170355",
+      "timestamp": "2026-03-20T19:32:50.355Z",
+      "audioReceived": true,
+      "audioSize": 986028,
+      "transcription": "Me entendió, agrego una galleta de grego y tres galletas de grego al carrito.",
       "processingTime": 868
     },
     {
-      "id": "trans_1773264200311",
-      "timestamp": "2026-03-11T21:23:20.311Z",
+      "id": "trans_1774035186544",
+      "timestamp": "2026-03-20T19:33:06.544Z",
       "audioReceived": true,
-      "audioSize": 93228,
-      "transcription": "quiero dos cappuccinos.",
-      "processingTime": 869
-    },
-    {
-      "id": "trans_1773264226030",
-      "timestamp": "2026-03-11T21:23:46.030Z",
-      "audioReceived": true,
-      "audioSize": 109612,
-      "transcription": "Dame tres machacoco.",
-      "processingTime": 863
-    },
-    {
-      "id": "trans_1773264241236",
-      "timestamp": "2026-03-11T21:24:01.236Z",
-      "audioReceived": true,
-      "audioSize": 62508,
+      "audioSize": 1029036,
       "transcription": "Gracias.",
-      "processingTime": 830
+      "processingTime": 716
     },
     {
-      "id": "trans_1773264436902",
-      "timestamp": "2026-03-11T21:27:16.902Z",
+      "id": "trans_1774035194687",
+      "timestamp": "2026-03-20T19:33:14.687Z",
       "audioReceived": true,
-      "audioSize": 63532,
-      "transcription": "Hola",
-      "processingTime": 821
-    },
-    {
-      "id": "trans_1773264439716",
-      "timestamp": "2026-03-11T21:27:19.716Z",
-      "audioReceived": true,
-      "audioSize": 76844,
-      "transcription": "¿Está bien?",
-      "processingTime": 870
-    },
-    {
-      "id": "trans_1773264489063",
-      "timestamp": "2026-03-11T21:28:09.063Z",
-      "audioReceived": true,
-      "audioSize": 63532,
-      "transcription": "Gracias.",
-      "processingTime": 861
-    },
-    {
-      "id": "trans_1773264586109",
-      "timestamp": "2026-03-11T21:29:46.109Z",
-      "audioReceived": true,
-      "audioSize": 62508,
-      "transcription": "No está contestando a ver, creo que le ha hecho todo.",
-      "processingTime": 928
-    },
-    {
-      "id": "trans_1773264601210",
-      "timestamp": "2026-03-11T21:30:01.210Z",
-      "audioReceived": true,
-      "audioSize": 123948,
-      "transcription": "Dame dos.\n Macha Coco.",
-      "processingTime": 888
-    },
-    {
-      "id": "trans_1773264620133",
-      "timestamp": "2026-03-11T21:30:20.133Z",
-      "audioReceived": true,
-      "audioSize": 134188,
-      "transcription": "Dame dos latas fríos.",
-      "processingTime": 885
-    },
-    {
-      "id": "trans_1773264630213",
-      "timestamp": "2026-03-11T21:30:30.213Z",
-      "audioReceived": true,
-      "audioSize": 120876,
-      "transcription": "Dame dos machacoco.",
-      "processingTime": 873
-    },
-    {
-      "id": "trans_1773264701474",
-      "timestamp": "2026-03-11T21:31:41.474Z",
-      "audioReceived": true,
-      "audioSize": 65580,
-      "transcription": "dame dos americanos fríos",
-      "processingTime": 880
-    },
-    {
-      "id": "trans_1773264713889",
-      "timestamp": "2026-03-11T21:31:53.889Z",
-      "audioReceived": true,
-      "audioSize": 150572,
-      "transcription": "Dame dos late frío.",
-      "processingTime": 867
-    },
-    {
-      "id": "trans_1773264727889",
-      "timestamp": "2026-03-11T21:32:07.889Z",
-      "audioReceived": true,
-      "audioSize": 62508,
-      "transcription": "Dame dos lattes fríos.",
-      "processingTime": 896
-    },
-    {
-      "id": "trans_1773264763699",
-      "timestamp": "2026-03-11T21:32:43.699Z",
-      "audioReceived": true,
-      "audioSize": 86060,
-      "transcription": "Dame dos late frío.",
-      "processingTime": 888
-    },
-    {
-      "id": "trans_1773264860670",
-      "timestamp": "2026-03-11T21:34:20.670Z",
-      "audioReceived": true,
-      "audioSize": 92204,
-      "transcription": "Dame 2 lat de frío.",
-      "processingTime": 1245
-    },
-    {
-      "id": "trans_1773264874501",
-      "timestamp": "2026-03-11T21:34:34.501Z",
-      "audioReceived": true,
-      "audioSize": 153644,
-      "transcription": "Dame tres queques de chocolate.",
-      "processingTime": 879
-    },
-    {
-      "id": "trans_1773264895437",
-      "timestamp": "2026-03-11T21:34:55.437Z",
-      "audioReceived": true,
-      "audioSize": 169004,
-      "transcription": "Dame dos.\n Macha Coco.",
-      "processingTime": 905
-    },
-    {
-      "id": "trans_1773326462982",
-      "timestamp": "2026-03-12T14:41:02.982Z",
-      "audioReceived": true,
-      "audioSize": 133164,
-      "transcription": "Dos lattes fríos.",
-      "processingTime": 2956
-    },
-    {
-      "id": "trans_1773329181287",
-      "timestamp": "2026-03-12T15:26:21.287Z",
-      "audioReceived": true,
-      "audioSize": 113580,
-      "transcription": "Dame 5 late frío.",
-      "processingTime": 1192
-    },
-    {
-      "id": "trans_1773329740763",
-      "timestamp": "2026-03-12T15:35:40.763Z",
-      "audioReceived": true,
-      "audioSize": 117676,
-      "transcription": "Dame 5 late frío.",
-      "processingTime": 1573
-    },
-    {
-      "id": "trans_1773329753131",
-      "timestamp": "2026-03-12T15:35:53.131Z",
-      "audioReceived": true,
-      "audioSize": 191404,
-      "transcription": "Dame ocho queques de chocolate",
-      "processingTime": 871
-    },
-    {
-      "id": "trans_1773329764798",
-      "timestamp": "2026-03-12T15:36:04.798Z",
-      "audioReceived": true,
-      "audioSize": 138156,
-      "transcription": "Dame cuatro queques de chocolate",
+      "audioSize": 447404,
+      "transcription": "¿Qué producto deseas a variar?",
       "processingTime": 851
     },
     {
-      "id": "trans_1773330093506",
-      "timestamp": "2026-03-12T15:41:33.506Z",
+      "id": "trans_1774035202829",
+      "timestamp": "2026-03-20T19:33:22.829Z",
       "audioReceived": true,
-      "audioSize": 142252,
-      "transcription": "Dame ocho queques de zanahoria.",
-      "processingTime": 1223
+      "audioSize": 269228,
+      "transcription": "No entendí qué producto deseas agregar.\n Elimina el carrito.",
+      "processingTime": 826
     },
     {
-      "id": "trans_1773330105745",
-      "timestamp": "2026-03-12T15:41:45.745Z",
+      "id": "trans_1774035222147",
+      "timestamp": "2026-03-20T19:33:42.147Z",
       "audioReceived": true,
-      "audioSize": 154540,
-      "transcription": "Dame 7 latte frío.",
-      "processingTime": 855
+      "audioSize": 992172,
+      "transcription": "Entendido, quito uno que es presionaria del carito.",
+      "processingTime": 801
     },
     {
-      "id": "trans_1773330117251",
-      "timestamp": "2026-03-12T15:41:57.251Z",
+      "id": "trans_1774035224691",
+      "timestamp": "2026-03-20T19:33:44.691Z",
       "audioReceived": true,
-      "audioSize": 111532,
-      "transcription": "Dame tres cortado",
-      "processingTime": 845
+      "audioSize": 129964,
+      "transcription": "Gracias.",
+      "processingTime": 711
     },
     {
-      "id": "trans_1773330128773",
-      "timestamp": "2026-03-12T15:42:08.773Z",
+      "id": "trans_1774035234905",
+      "timestamp": "2026-03-20T19:33:54.905Z",
       "audioReceived": true,
-      "audioSize": 39852,
-      "transcription": "Dame...",
-      "processingTime": 828
+      "audioSize": 533420,
+      "transcription": "Entendido, agrego uno media luna y uno que te desanore al parito.",
+      "processingTime": 851
     },
     {
-      "id": "trans_1773330130689",
-      "timestamp": "2026-03-12T15:42:10.689Z",
+      "id": "trans_1774035245127",
+      "timestamp": "2026-03-20T19:34:05.127Z",
       "audioReceived": true,
-      "audioSize": 80812,
-      "transcription": "dos",
-      "processingTime": 827
-    },
-    {
-      "id": "trans_1773330133978",
-      "timestamp": "2026-03-12T15:42:13.978Z",
-      "audioReceived": true,
-      "audioSize": 39852,
-      "transcription": "Eh...",
-      "processingTime": 812
-    },
-    {
-      "id": "trans_1773330140222",
-      "timestamp": "2026-03-12T15:42:20.222Z",
-      "audioReceived": true,
-      "audioSize": 150444,
-      "transcription": "Dame dos expresos.",
-      "processingTime": 846
-    },
-    {
-      "id": "trans_1773331032244",
-      "timestamp": "2026-03-12T15:57:12.244Z",
-      "audioReceived": true,
-      "audioSize": 179116,
-      "transcription": "Dame ocho late frío con esencia.",
-      "processingTime": 1219
-    },
-    {
-      "id": "trans_1773331048270",
-      "timestamp": "2026-03-12T15:57:28.270Z",
-      "audioReceived": true,
-      "audioSize": 158636,
-      "transcription": "Tame 5 Latte Frío con Esencia.",
-      "processingTime": 906
-    },
-    {
-      "id": "trans_1773331061295",
-      "timestamp": "2026-03-12T15:57:41.295Z",
-      "audioReceived": true,
-      "audioSize": 183212,
-      "transcription": "Tame 5 latte frío con esencia.",
-      "processingTime": 896
-    },
-    {
-      "id": "trans_1773331074822",
-      "timestamp": "2026-03-12T15:57:54.822Z",
-      "audioReceived": true,
-      "audioSize": 64428,
-      "transcription": "Limpiame el carrito.",
-      "processingTime": 877
-    },
-    {
-      "id": "trans_1773331095511",
-      "timestamp": "2026-03-12T15:58:15.511Z",
-      "audioReceived": true,
-      "audioSize": 62380,
-      "transcription": "limpiar el carrito.",
-      "processingTime": 844
-    },
-    {
-      "id": "trans_1773331104345",
-      "timestamp": "2026-03-12T15:58:24.345Z",
-      "audioReceived": true,
-      "audioSize": 76716,
-      "transcription": "Ya no quiero nada.",
-      "processingTime": 859
-    },
-    {
-      "id": "trans_1773331135934",
-      "timestamp": "2026-03-12T15:58:55.934Z",
-      "audioReceived": true,
-      "audioSize": 136108,
-      "transcription": "Dame nueve Chocoberry.",
-      "processingTime": 895
-    },
-    {
-      "id": "trans_1773331151178",
-      "timestamp": "2026-03-12T15:59:11.178Z",
-      "audioReceived": true,
-      "audioSize": 138156,
-      "transcription": "Quiero 5 pinglate.",
-      "processingTime": 875
-    },
-    {
-      "id": "trans_1773331160493",
-      "timestamp": "2026-03-12T15:59:20.493Z",
-      "audioReceived": true,
-      "audioSize": 142252,
-      "transcription": "Ahora quisiera 5 pin latte.",
-      "processingTime": 863
-    },
-    {
-      "id": "trans_1773331188576",
-      "timestamp": "2026-03-12T15:59:48.576Z",
-      "audioReceived": true,
-      "audioSize": 146348,
-      "transcription": "quisiera 3 wheel matcha",
-      "processingTime": 870
-    },
-    {
-      "id": "trans_1773331981558",
-      "timestamp": "2026-03-12T16:13:01.558Z",
-      "audioReceived": true,
-      "audioSize": 125868,
-      "transcription": "Dame 7 wheel matcha.",
-      "processingTime": 1156
-    },
-    {
-      "id": "trans_1773332007801",
-      "timestamp": "2026-03-12T16:13:27.801Z",
-      "audioReceived": true,
-      "audioSize": 213932,
-      "transcription": "Ahora quiero cuatro matcha latte frío.",
-      "processingTime": 874
-    },
-    {
-      "id": "trans_1773342931908",
-      "timestamp": "2026-03-12T19:15:31.908Z",
-      "audioReceived": true,
-      "audioSize": 68524,
-      "transcription": "¿Cuál es el número de coles por usted?",
-      "processingTime": 3077
-    },
-    {
-      "id": "trans_1773342957585",
-      "timestamp": "2026-03-12T19:15:57.585Z",
-      "audioReceived": true,
-      "audioSize": 82860,
-      "transcription": "4 colbrio",
-      "processingTime": 857
-    },
-    {
-      "id": "trans_1773342968081",
-      "timestamp": "2026-03-12T19:16:08.081Z",
-      "audioReceived": true,
-      "audioSize": 74668,
-      "transcription": "4 of Colbrio.",
-      "processingTime": 942
-    },
-    {
-      "id": "trans_1773342982415",
-      "timestamp": "2026-03-12T19:16:22.415Z",
-      "audioReceived": true,
-      "audioSize": 91052,
-      "transcription": "Quiero cuatro cold brew.",
-      "processingTime": 850
-    },
-    {
-      "id": "trans_1773342994863",
-      "timestamp": "2026-03-12T19:16:34.863Z",
-      "audioReceived": true,
-      "audioSize": 68524,
-      "transcription": "Limpiame el carrito.",
-      "processingTime": 1079
-    },
-    {
-      "id": "trans_1773343007846",
-      "timestamp": "2026-03-12T19:16:47.846Z",
-      "audioReceived": true,
-      "audioSize": 125868,
-      "transcription": "Quiero 8 empanadas integral.",
-      "processingTime": 880
-    },
-    {
-      "id": "trans_1773343030852",
-      "timestamp": "2026-03-12T19:17:10.852Z",
-      "audioReceived": true,
-      "audioSize": 99244,
-      "transcription": "10 queques de zanahoria",
-      "processingTime": 878
-    },
-    {
-      "id": "trans_1773343046227",
-      "timestamp": "2026-03-12T19:17:26.227Z",
-      "audioReceived": true,
-      "audioSize": 76716,
-      "transcription": "Dos galletas Oreo.",
-      "processingTime": 859
-    },
-    {
-      "id": "trans_1773343062192",
-      "timestamp": "2026-03-12T19:17:42.192Z",
-      "audioReceived": true,
-      "audioSize": 95148,
-      "transcription": "Ayeta Red Bell Bell.",
+      "audioSize": 375724,
+      "transcription": "Entendido, haré uno media luna y uno media luna y uno que te zanahoria al carrito.",
       "processingTime": 868
     },
     {
-      "id": "trans_1773343074476",
-      "timestamp": "2026-03-12T19:17:54.476Z",
-      "audioReceived": true,
-      "audioSize": 220076,
-      "transcription": "No, yo lo que quiero son tres galletas red velvet.",
-      "processingTime": 903
-    },
-    {
-      "id": "trans_1773343108670",
-      "timestamp": "2026-03-12T19:18:28.670Z",
+      "id": "trans_1774035247389",
+      "timestamp": "2026-03-20T19:34:07.389Z",
       "audioReceived": true,
       "audioSize": 50092,
-      "transcription": "Ya no quiero nada.",
-      "processingTime": 858
+      "transcription": "Gracias.",
+      "processingTime": 708
     },
     {
-      "id": "trans_1773343280613",
-      "timestamp": "2026-03-12T19:21:20.613Z",
+      "id": "trans_1774035250269",
+      "timestamp": "2026-03-20T19:34:10.269Z",
       "audioReceived": true,
-      "audioSize": 78764,
-      "transcription": "limpiar el carrito.",
-      "processingTime": 1163
+      "audioSize": 140204,
+      "transcription": "Gracias.",
+      "processingTime": 720
     },
     {
-      "id": "trans_1773343378515",
-      "timestamp": "2026-03-12T19:22:58.515Z",
+      "id": "trans_1774035329178",
+      "timestamp": "2026-03-20T19:35:29.178Z",
       "audioReceived": true,
-      "audioSize": 68524,
-      "transcription": "Límpiame el carrito.",
-      "processingTime": 1227
+      "audioSize": 132012,
+      "transcription": "Quiero tres galletas Oreo.",
+      "processingTime": 1078
     },
     {
-      "id": "trans_1773343388496",
-      "timestamp": "2026-03-12T19:23:08.496Z",
+      "id": "trans_1774035340286",
+      "timestamp": "2026-03-20T19:35:40.286Z",
       "audioReceived": true,
-      "audioSize": 52140,
-      "transcription": "limpia el carrito.",
+      "audioSize": 437164,
+      "transcription": "Quiero un queque de zanahoria.",
+      "processingTime": 742
+    },
+    {
+      "id": "trans_1774035349624",
+      "timestamp": "2026-03-20T19:35:49.624Z",
+      "audioReceived": true,
+      "audioSize": 338860,
+      "transcription": "Entendido, haré uno que te de zanahoria al carrito.\n Quiero dos queques de chocolate.",
+      "processingTime": 876
+    },
+    {
+      "id": "trans_1774035363389",
+      "timestamp": "2026-03-20T19:36:03.389Z",
+      "audioReceived": true,
+      "audioSize": 529324,
+      "transcription": "agrego uno que quede zanahoria y uno que quede zanahoria y los chocolate caliente al caritón.",
       "processingTime": 872
     },
     {
-      "id": "trans_1773343400913",
-      "timestamp": "2026-03-12T19:23:20.913Z",
+      "id": "trans_1774035375890",
+      "timestamp": "2026-03-20T19:36:15.890Z",
       "audioReceived": true,
-      "audioSize": 56236,
-      "transcription": "el carrito.",
-      "processingTime": 856
+      "audioSize": 445356,
+      "transcription": "agregó un queso de zanahoria y un chocolate caliente al carito\n yo no quiero nada",
+      "processingTime": 840
     },
     {
-      "id": "trans_1773343410462",
-      "timestamp": "2026-03-12T19:23:30.462Z",
+      "id": "trans_1774035399155",
+      "timestamp": "2026-03-20T19:36:39.155Z",
       "audioReceived": true,
-      "audioSize": 78764,
-      "transcription": "limpiar el carrito",
-      "processingTime": 866
+      "audioSize": 170924,
+      "transcription": "Entendido, te digo cancelado.",
+      "processingTime": 730
     },
     {
-      "id": "trans_1773343499521",
-      "timestamp": "2026-03-12T19:24:59.521Z",
+      "id": "trans_1774035405005",
+      "timestamp": "2026-03-20T19:36:45.005Z",
       "audioReceived": true,
-      "audioSize": 80812,
-      "transcription": "Confirmo mi pedido.",
-      "processingTime": 1206
+      "audioSize": 320428,
+      "transcription": "¿Qué pregunta deseas agregar?",
+      "processingTime": 718
     },
     {
-      "id": "trans_1773343529268",
-      "timestamp": "2026-03-12T19:25:29.268Z",
+      "id": "trans_1774035748013",
+      "timestamp": "2026-03-20T19:42:28.013Z",
       "audioReceived": true,
-      "audioSize": 82860,
-      "transcription": "Confirmo mi pedido.",
-      "processingTime": 1224
+      "audioSize": 963500,
+      "transcription": "¡Macha coco!",
+      "processingTime": 813
     },
     {
-      "id": "trans_1773343555054",
-      "timestamp": "2026-03-12T19:25:55.054Z",
+      "id": "trans_1774035755250",
+      "timestamp": "2026-03-20T19:42:35.250Z",
       "audioReceived": true,
-      "audioSize": 103340,
-      "transcription": "Eso es todo, confirmo mi pedido.",
-      "processingTime": 925
+      "audioSize": 459692,
+      "transcription": "Yo no me escucho.",
+      "processingTime": 705
     },
     {
-      "id": "trans_1773343585346",
-      "timestamp": "2026-03-12T19:26:25.346Z",
+      "id": "trans_1774035757408",
+      "timestamp": "2026-03-20T19:42:37.408Z",
       "audioReceived": true,
-      "audioSize": 39852,
-      "transcription": "mondongo",
-      "processingTime": 842
+      "audioSize": 66476,
+      "transcription": "¿Qué es eso?",
+      "processingTime": 728
     },
     {
-      "id": "trans_1773343611135",
-      "timestamp": "2026-03-12T19:26:51.135Z",
+      "id": "trans_1774035764835",
+      "timestamp": "2026-03-20T19:42:44.835Z",
       "audioReceived": true,
-      "audioSize": 64428,
-      "transcription": "Ya no quiero nada.",
-      "processingTime": 846
+      "audioSize": 363436,
+      "transcription": "Entendido, quitaré todos los productos de tu carita\n ¿Quién?\n ¿No me te lo vi?\n ¿No?",
+      "processingTime": 904
     },
     {
-      "id": "trans_1773343626715",
-      "timestamp": "2026-03-12T19:27:06.715Z",
+      "id": "trans_1774035793077",
+      "timestamp": "2026-03-20T19:43:13.077Z",
       "audioReceived": true,
-      "audioSize": 119724,
-      "transcription": "7 late frío",
-      "processingTime": 855
+      "audioSize": 1565612,
+      "transcription": "Ya está el fondo base.\n Ah, la caída.\n Se mueve el nombre.\n Quitaré todas las preguntas de tu carita.\n Esa voz la odia.\n Sí, es otra de mis tareas igual de cambiar.\n Ya, pide tres voces, pero no le sigue.\n Y la verdad, la de la vida es la mejor.\n Medio baralla esa.\n Pide uno, ¿uno quiere mexicano a dónde?\n A ver, dígale algo, pígale algo.\n Queque de zanahoria.",
+      "processingTime": 1667
     },
     {
-      "id": "trans_1773343645857",
-      "timestamp": "2026-03-12T19:27:25.857Z",
+      "id": "trans_1774035795101",
+      "timestamp": "2026-03-20T19:43:15.101Z",
       "audioReceived": true,
-      "audioSize": 150444,
-      "transcription": "Quiero cinco empanadas que aprecie.",
-      "processingTime": 906
+      "audioSize": 211884,
+      "transcription": "¿No puede decirle quiero un queque de zanahoria?\n Quiero un queque de zanahoria.",
+      "processingTime": 859
     },
     {
-      "id": "trans_1773343657305",
-      "timestamp": "2026-03-12T19:27:37.305Z",
+      "id": "trans_1774035798497",
+      "timestamp": "2026-03-20T19:43:18.497Z",
       "audioReceived": true,
-      "audioSize": 121772,
-      "transcription": "Quiero cinco empanadas caprese.",
-      "processingTime": 920
+      "audioSize": 193452,
+      "transcription": "¿Está el señor Tecana?\n Está.",
+      "processingTime": 784
     },
     {
-      "id": "trans_1773343678044",
-      "timestamp": "2026-03-12T19:27:58.044Z",
+      "id": "trans_1774035816539",
+      "timestamp": "2026-03-20T19:43:36.539Z",
       "audioReceived": true,
-      "audioSize": 68524,
-      "transcription": "sándwich de pollo.",
-      "processingTime": 864
+      "audioSize": 1012652,
+      "transcription": "Entendido, quito uno flat twitter y uno medialuna y uno galleta oreo y tres medialuna\n uno flatte y uno medialuna y uno americano y uno que quede sonora y al carrito\n Elimina el carrito",
+      "processingTime": 1099
     },
     {
-      "id": "trans_1773343688011",
-      "timestamp": "2026-03-12T19:28:08.011Z",
+      "id": "trans_1774035866192",
+      "timestamp": "2026-03-20T19:44:26.192Z",
       "audioReceived": true,
-      "audioSize": 123820,
-      "transcription": "Quiero cuatro sándwiches de pollo.",
-      "processingTime": 897
+      "audioSize": 1833900,
+      "transcription": "*se hagan un buen día*\n *se hagan un buen día*\n *se hagan un buen día*\n *se hagan un buen día*\n *se hagan un buen día*\n *se hagan un buen día*\n *se hagan un buen día*\n *se hagan un buen día*\n *se hagan un buen día*\n *se hagan un buen día*\n *se hagan un buen día*\n *se hagan un buen día*\n *se hagan un buen día*\n *se hagan un buen día*\n *se hagan un buen día*",
+      "processingTime": 1678
     },
     {
-      "id": "trans_1773343699533",
-      "timestamp": "2026-03-12T19:28:19.533Z",
+      "id": "trans_1774035876068",
+      "timestamp": "2026-03-20T19:44:36.068Z",
       "audioReceived": true,
-      "audioSize": 129964,
-      "transcription": "Quiero dos sándwiches de pernil.",
-      "processingTime": 908
+      "audioSize": 738220,
+      "transcription": "Son dos segundos hasta que le dé la señal y todo eso, igual ya está grabado.\n ¿Está escuchando?\n Eso sí.\n Sí, ahorita sí.",
+      "processingTime": 956
     },
     {
-      "id": "trans_1773343712214",
-      "timestamp": "2026-03-12T19:28:32.214Z",
+      "id": "trans_1774035904752",
+      "timestamp": "2026-03-20T19:45:04.752Z",
       "audioReceived": true,
-      "audioSize": 113580,
-      "transcription": "Quiero un rollito cheddar.",
-      "processingTime": 863
+      "audioSize": 568236,
+      "transcription": "y se lo queda",
+      "processingTime": 688
     },
     {
-      "id": "trans_1773343762357",
-      "timestamp": "2026-03-12T19:29:22.357Z",
+      "id": "trans_1774036006577",
+      "timestamp": "2026-03-20T19:46:46.577Z",
       "audioReceived": true,
-      "audioSize": 132012,
-      "transcription": "Quiero tres rollitos caprese.",
-      "processingTime": 878
+      "audioSize": 109484,
+      "transcription": "Quiero un machacoco.",
+      "processingTime": 719
     },
     {
-      "id": "trans_1773343784388",
-      "timestamp": "2026-03-12T19:29:44.388Z",
-      "audioReceived": true,
-      "audioSize": 105388,
-      "transcription": "Dame seis croissants.",
-      "processingTime": 870
-    },
-    {
-      "id": "trans_1773343794836",
-      "timestamp": "2026-03-12T19:29:54.836Z",
-      "audioReceived": true,
-      "audioSize": 138156,
-      "transcription": "Dame siete croissants.",
-      "processingTime": 843
-    },
-    {
-      "id": "trans_1773343814225",
-      "timestamp": "2026-03-12T19:30:14.225Z",
-      "audioReceived": true,
-      "audioSize": 107436,
-      "transcription": "Quiero cuatro queques de chocolate.",
-      "processingTime": 901
-    },
-    {
-      "id": "trans_1773343825626",
-      "timestamp": "2026-03-12T19:30:25.626Z",
+      "id": "trans_1774036020765",
+      "timestamp": "2026-03-20T19:47:00.765Z",
       "audioReceived": true,
       "audioSize": 97196,
-      "transcription": "Dame una media luna",
-      "processingTime": 844
+      "transcription": "Quiero un machacoco.",
+      "processingTime": 710
     },
     {
-      "id": "trans_1773343837567",
-      "timestamp": "2026-03-12T19:30:37.567Z",
+      "id": "trans_1774036041375",
+      "timestamp": "2026-03-20T19:47:21.375Z",
+      "audioReceived": true,
+      "audioSize": 107436,
+      "transcription": "Quiero un match a Coco.",
+      "processingTime": 703
+    },
+    {
+      "id": "trans_1774036061632",
+      "timestamp": "2026-03-20T19:47:41.632Z",
+      "audioReceived": true,
+      "audioSize": 93100,
+      "transcription": "Dame dos queques de chocolate.",
+      "processingTime": 734
+    },
+    {
+      "id": "trans_1774036665793",
+      "timestamp": "2026-03-20T19:57:45.793Z",
+      "audioReceived": true,
+      "audioSize": 93100,
+      "transcription": "Quiero un queque de zanahoria.",
+      "processingTime": 733
+    },
+    {
+      "id": "trans_1774036675745",
+      "timestamp": "2026-03-20T19:57:55.745Z",
+      "audioReceived": true,
+      "audioSize": 103340,
+      "transcription": "Quiero dos galletas Oreo.",
+      "processingTime": 716
+    },
+    {
+      "id": "trans_1774036857592",
+      "timestamp": "2026-03-20T20:00:57.592Z",
+      "audioReceived": true,
+      "audioSize": 89004,
+      "transcription": "Hola, quiero un queque de zanahoria.",
+      "processingTime": 751
+    },
+    {
+      "id": "trans_1774036872615",
+      "timestamp": "2026-03-20T20:01:12.615Z",
+      "audioReceived": true,
+      "audioSize": 203692,
+      "transcription": "La 1, 2, 3, 4, 5, 6, 7, 8, 9, 10.",
+      "processingTime": 800
+    },
+    {
+      "id": "trans_1774292888772",
+      "timestamp": "2026-03-23T19:08:08.772Z",
       "audioReceived": true,
       "audioSize": 111532,
-      "transcription": "Quiero un chocolate caliente.",
-      "processingTime": 869
+      "transcription": "Quiero tres galletas red velvet.",
+      "processingTime": 1201
     },
     {
-      "id": "trans_1773343847759",
-      "timestamp": "2026-03-12T19:30:47.759Z",
+      "id": "trans_1774292896903",
+      "timestamp": "2026-03-23T19:08:16.903Z",
       "audioReceived": true,
-      "audioSize": 82860,
-      "transcription": "Dame dos cappuccino.",
-      "processingTime": 853
+      "audioSize": 66476,
+      "transcription": "Mostrame el carrito.",
+      "processingTime": 709
     },
     {
-      "id": "trans_1773343859471",
-      "timestamp": "2026-03-12T19:30:59.471Z",
+      "id": "trans_1774292902891",
+      "timestamp": "2026-03-23T19:08:22.891Z",
       "audioReceived": true,
-      "audioSize": 144300,
-      "transcription": "Dame tres capuchinos con esencia.",
-      "processingTime": 881
+      "audioSize": 80812,
+      "transcription": "Quiero ver mi carrito.",
+      "processingTime": 712
     },
     {
-      "id": "trans_1773343880437",
-      "timestamp": "2026-03-12T19:31:20.437Z",
+      "id": "trans_1774292910509",
+      "timestamp": "2026-03-23T19:08:30.509Z",
       "audioReceived": true,
-      "audioSize": 95148,
-      "transcription": "Dame cuatro americanos.",
-      "processingTime": 863
+      "audioSize": 54188,
+      "transcription": "Cerré el carrito.",
+      "processingTime": 718
     },
     {
-      "id": "trans_1773343913287",
-      "timestamp": "2026-03-12T19:31:53.287Z",
+      "id": "trans_1774292931295",
+      "timestamp": "2026-03-23T19:08:51.295Z",
+      "audioReceived": true,
+      "audioSize": 58284,
+      "transcription": "Cerrar carrito.",
+      "processingTime": 690
+    },
+    {
+      "id": "trans_1774292950944",
+      "timestamp": "2026-03-23T19:09:10.944Z",
+      "audioReceived": true,
+      "audioSize": 117676,
+      "transcription": "Quiero dos galletes de chocolate",
+      "processingTime": 714
+    },
+    {
+      "id": "trans_1774292961717",
+      "timestamp": "2026-03-23T19:09:21.717Z",
+      "audioReceived": true,
+      "audioSize": 113580,
+      "transcription": "Quiero cuatro cafés expreso.",
+      "processingTime": 712
+    },
+    {
+      "id": "trans_1774292968053",
+      "timestamp": "2026-03-23T19:09:28.053Z",
+      "audioReceived": true,
+      "audioSize": 45996,
+      "transcription": "Ver carrito.",
+      "processingTime": 688
+    },
+    {
+      "id": "trans_1774293050784",
+      "timestamp": "2026-03-23T19:10:50.784Z",
       "audioReceived": true,
       "audioSize": 74668,
-      "transcription": "M5 cortado.",
-      "processingTime": 853
+      "transcription": "limpiar el carrito.",
+      "processingTime": 780
     },
     {
-      "id": "trans_1773343923534",
-      "timestamp": "2026-03-12T19:32:03.534Z",
+      "id": "trans_1774293059489",
+      "timestamp": "2026-03-23T19:10:59.489Z",
       "audioReceived": true,
-      "audioSize": 107436,
-      "transcription": "Dame 5 cortados.",
-      "processingTime": 855
+      "audioSize": 52140,
+      "transcription": "Ya no quiero nada.",
+      "processingTime": 776
     },
     {
-      "id": "trans_1773343939673",
-      "timestamp": "2026-03-12T19:32:19.673Z",
+      "id": "trans_1774293070351",
+      "timestamp": "2026-03-23T19:11:10.351Z",
       "audioReceived": true,
-      "audioSize": 99244,
-      "transcription": "Dame seis expresos.",
-      "processingTime": 848
+      "audioSize": 84908,
+      "transcription": "5 queques de chocolate.",
+      "processingTime": 779
     },
     {
-      "id": "trans_1773343950129",
-      "timestamp": "2026-03-12T19:32:30.129Z",
+      "id": "trans_1774293084395",
+      "timestamp": "2026-03-23T19:11:24.395Z",
       "audioReceived": true,
-      "audioSize": 105388,
-      "transcription": "Dame 7 flat y.",
-      "processingTime": 870
+      "audioSize": 66476,
+      "transcription": "expresos",
+      "processingTime": 754
     },
     {
-      "id": "trans_1773343960258",
-      "timestamp": "2026-03-12T19:32:40.258Z",
+      "id": "trans_1774293091239",
+      "timestamp": "2026-03-23T19:11:31.239Z",
       "audioReceived": true,
-      "audioSize": 121772,
-      "transcription": "Dame 8 flat width.",
-      "processingTime": 843
+      "audioSize": 70572,
+      "transcription": "Dos espéxos.",
+      "processingTime": 790
     },
     {
-      "id": "trans_1773343971254",
-      "timestamp": "2026-03-12T19:32:51.254Z",
+      "id": "trans_1774293097730",
+      "timestamp": "2026-03-23T19:11:37.730Z",
       "audioReceived": true,
-      "audioSize": 105388,
-      "transcription": "Dame nueve, macha late.",
-      "processingTime": 877
+      "audioSize": 117676,
+      "transcription": "quiero dos cafés expresso",
+      "processingTime": 775
     },
     {
-      "id": "trans_1773343982720",
-      "timestamp": "2026-03-12T19:33:02.720Z",
+      "id": "trans_1774293145049",
+      "timestamp": "2026-03-23T19:12:25.049Z",
       "audioReceived": true,
-      "audioSize": 101292,
-      "transcription": "Dame 10 Will Matcha.",
-      "processingTime": 869
+      "audioSize": 113580,
+      "transcription": "Ya no quiero nada limpio el carrito",
+      "processingTime": 809
     },
     {
-      "id": "trans_1773344002550",
-      "timestamp": "2026-03-12T19:33:22.550Z",
+      "id": "trans_1774293148314",
+      "timestamp": "2026-03-23T19:12:28.314Z",
       "audioReceived": true,
-      "audioSize": 148396,
-      "transcription": "10 macha late frío",
-      "processingTime": 879
+      "audioSize": 31660,
+      "transcription": "Gracias.",
+      "processingTime": 686
     },
     {
-      "id": "trans_1773344013348",
-      "timestamp": "2026-03-12T19:33:33.348Z",
+      "id": "trans_1774293504469",
+      "timestamp": "2026-03-23T19:18:24.469Z",
       "audioReceived": true,
-      "audioSize": 107436,
-      "transcription": "Quiero 9 Chocoburries.",
-      "processingTime": 881
+      "audioSize": 113580,
+      "transcription": "Dame tres queques de zanahoria.",
+      "processingTime": 726
     },
     {
-      "id": "trans_1773344022584",
-      "timestamp": "2026-03-12T19:33:42.584Z",
+      "id": "trans_1774293518369",
+      "timestamp": "2026-03-23T19:18:38.369Z",
       "audioReceived": true,
-      "audioSize": 148396,
-      "transcription": "Lo que quiero son 9 chocoburries.",
-      "processingTime": 899
+      "audioSize": 70572,
+      "transcription": "Ya no quiero nada.",
+      "processingTime": 687
     },
     {
-      "id": "trans_1773344033555",
-      "timestamp": "2026-03-12T19:33:53.555Z",
+      "id": "trans_1774294751029",
+      "timestamp": "2026-03-23T19:39:11.029Z",
+      "audioReceived": true,
+      "audioSize": 121644,
+      "transcription": "Dame tres queques de zanahoria",
+      "processingTime": 717
+    },
+    {
+      "id": "trans_1774294762253",
+      "timestamp": "2026-03-23T19:39:22.253Z",
       "audioReceived": true,
       "audioSize": 76716,
-      "transcription": "Quiero 9 Chocoverril.",
-      "processingTime": 880
+      "transcription": "Cancelar el pedido.",
+      "processingTime": 698
     }
   ]
 }
