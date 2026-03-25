@@ -139,17 +139,18 @@ export class TranscriptionController {
       const hasConfirmIntent = products.some(p => p.type === 'sendorder');
 
       // Orden de prioridad: Carrito UI > Cancelar > Confirmar > Remover > Agregar
-      if (/\b(mostrar|mostrame mi|ver|quiero ver|mu[eé]strame)\b.*\bcarrito\b/.test(textLower) ||
-          /\bmi carrito\b/.test(textLower)) {
+
+      if (/\b(mostrar|ver|quiero ver|mu[eé]strame|ense[ñn]ame|revisa|chequea|dime)\b.*\b(carrito|pedido|orden|carro)\b/.test(textLower) ||
+          /\bmi (carrito|pedido|orden)\b/.test(textLower) ||
+          /\bqu[eé] (hay en|tengo en)\b.*\b(carrito|pedido)\b/.test(textLower)) {
         action = "show_cart";
-      } else if (/\b(cerrar|esconder|ocultar|ya no quiero ver|quita|saca)\b.*\bcarrito\b/.test(textLower) ||
-                 /\bcerrar carrito\b/.test(textLower)) {
+      } else if (/\b(cerrar|esconder|ocultar|ya no quiero ver|cierra|oculta|esconde)\b.*\b(carrito|pedido|orden)\b/.test(textLower)) {
         action = "hide_cart";
-      } else if (/\b(cancelar|abortar|nada|no quiero nada|limpiar carrito|limpia el carrito)\b/.test(textLower) || hasCancelIntent) {
+      } else if (/\b(cancelar|abortar|nada|no quiero nada|limpiar carrito|limpia el carrito|vaciar|vac[ií]a el carrito|borrar todo|empezar de nuevo|comenzar de nuevo|quitar todo)\b/.test(textLower) || hasCancelIntent) {
         action = "cancel";
-      } else if (/\b(confirmar|listo|pagar|terminar|finalizar|enviar|enviar pedido|confirmo mi pedido)\b/.test(textLower) || hasConfirmIntent) {
+      } else if (/\b(confirmar|listo|pagar|terminar|finalizar|enviar|enviar pedido|confirmo mi pedido|ya con eso|eso es todo|hacer el pedido|procesar pedido|finalizar pedido)\b/.test(textLower) || hasConfirmIntent) {
         action = "confirm";
-      } else if (/\b(quitar|quítame|quitame|eliminar|sacar|borrar|remover|menos|vaciar|no quiero)\b/.test(textLower) || hasWipeIntent) {
+      } else if (/\b(quitar|quita|q[ií]tame|quitame|eliminar|elimina|sacar|saca|borrar|borra|remover|remueve|bota|retira|descarta|menos|no quiero|ya no quiero|no quiero m[áa]s|no me pongas)\b/.test(textLower) || hasWipeIntent) {
         action = "remove";
       }
 
