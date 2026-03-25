@@ -139,7 +139,7 @@ export class TranscriptionController {
       const hasConfirmIntent = products.some(p => p.type === 'sendorder');
 
       // Orden de prioridad: Carrito UI > Cancelar > Confirmar > Remover > Agregar
-      if (/\b(mostrar|ver|quiero ver|mu[eé]strame)\b.*\bcarrito\b/.test(textLower) ||
+      if (/\b(mostrar|mostrame mi|ver|quiero ver|mu[eé]strame)\b.*\bcarrito\b/.test(textLower) ||
           /\bmi carrito\b/.test(textLower)) {
         action = "show_cart";
       } else if (/\b(cerrar|esconder|ocultar|ya no quiero ver|quita|saca)\b.*\bcarrito\b/.test(textLower) ||

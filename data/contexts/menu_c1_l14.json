@@ -3,10 +3,11 @@
   "locationId": "14",
   "clientId": "1",
   "licenseKey": "totem002",
-  "timestamp": "2026-03-23T15:38:13.345684",
+  "timestamp": "2026-03-25T17:00:26.806379",
   "event": "totem_login",
   "menu": {
     "merchantId": 57,
+    "merchantName": "",
     "categories": [
       {
         "id": 2144,
