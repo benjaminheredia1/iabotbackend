@@ -90,7 +90,7 @@ export class TranscriptionController {
           /\bmi (carrito|pedido|orden)\b/.test(textLower) ||
           /\bqu[eé] (hay en|tengo en)\b.*\b(carrito|pedido)\b/.test(textLower)) {
         action = "show_cart";
-      } else if (/\b(cerrar|esconder|ocultar|ya no quiero ver|cierra|oculta|esconde)\b.*\b(carrito|pedido|orden)\b/.test(textLower)) {
+      } else if (/\b(cerrar mi|esconder|ocultar|ya no quiero ver|cierra|oculta|esconde)\b.*\b(carrito|pedido|orden)\b/.test(textLower)) {
         action = "hide_cart";
       } else if (/\b(cancelar|abortar|nada|no quiero nada|limpiar carrito|limpia el carrito|vaciar|vac[ií]a el carrito|borrar todo|empezar de nuevo|comenzar de nuevo|quitar todo)\b/.test(textLower) || hasCancelIntent) {
         action = "cancel";

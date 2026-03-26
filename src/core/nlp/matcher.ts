@@ -92,6 +92,8 @@ export class NLPMatcher {
       'quiero', 'quieres', 'quisiera', 'deseo', 'necesito',
       // Marcadores discursivos (nunca inician un nombre de producto)
       'ahora', 'ya', 'entonces', 'bueno', 'oye', 'mira', 'hola', 'eh', 'oiga',
+      // Artículos y preposiciones (nunca inician un nombre de producto)
+      'el', 'la', 'los', 'las', 'le', 'lo', 'del', 'al',
       // Cantidades en palabras
       'un', 'una', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez',
       // Cantidades en dígitos

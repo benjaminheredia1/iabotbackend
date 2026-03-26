@@ -1,5 +1,6 @@
 dist/
 node_modules/
+src/**/*.js
 .Ds_Store/
 Thumbs.db/
 *.log
