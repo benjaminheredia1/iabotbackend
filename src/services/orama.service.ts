@@ -11,10 +11,19 @@ export interface MenuSearchResult {
   score: number;
 }
 
+// Prefijo fijo que ayuda a Whisper a entender el dominio de pedidos en español
+// Reducido al mínimo útil para dejar más espacio a los nombres del menú
+const WHISPER_PROMPT_PREFIX = 'quiero, dame, una, dos, tres, sin, con, extra, ';
+// Límite real de Whisper: 224 tokens. En español ~3.5 chars/token ≈ 784 chars.
+// Usamos 750 para estar seguros dentro del límite sin cortar tokens a la mitad.
+const PROMPT_MAX_CHARS = 750;
+
 export class OramaMenuService {
   // Map para guardar instancias de Orama indexadas por locationId (y opcionalmente clientId).
   // Por ejemplo: 'c1_l14' -> Orama instance
   private instances: Map<string, Orama<any>> = new Map();
+  // Cache de prompts precalculados para evitar lectura de disco en cada request
+  private promptCache: Map<string, string> = new Map();
 
   constructor() {
     // Al inicializar el servicio podemos pre-cargar los json existentes
@@ -131,11 +140,72 @@ export class OramaMenuService {
 
       // Guardar la instancia compilada en nuestro diccionario Map
       this.instances.set(key, db);
-      logger.info(`[Orama] Índice de memoria listo para ${key}.`);
+
+      // Precalcular y cachear el prompt para Whisper (evita lectura de disco por request)
+      const prompt = this.buildPromptFromMenu(menuData);
+      this.promptCache.set(key, prompt);
+      logger.info(`[Orama] Índice de memoria listo para ${key}. Prompt: ${prompt.slice(0, 60)}...`);
 
     } catch (err) {
       logger.error(`[Orama] Fallo construyendo el índice para ${key}:`, err);
     }
+  }
+
+  /**
+   * Extrae palabras clave del menú y construye el initial_prompt optimizado para Whisper.
+   * Incluye prefijo de vocabulario de pedidos + nombres de productos y toppings.
+   */
+  private buildPromptFromMenu(menuData: any): string {
+    const productNames: string[] = [];
+    const toppingNames: string[] = [];
+
+    let categoriesToScan: any[] = [];
+    if (Array.isArray(menuData.categories)) {
+      categoriesToScan = menuData.categories;
+    } else if (Array.isArray(menuData.menu)) {
+      categoriesToScan = menuData.menu;
+    } else if (menuData.menu && Array.isArray(menuData.menu.categories)) {
+      categoriesToScan = menuData.menu.categories;
+    }
+
+    for (const cat of categoriesToScan) {
+      if (Array.isArray(cat.products)) {
+        for (const prod of cat.products) {
+          if (prod.name) productNames.push(prod.name.toLowerCase());
+          for (const top of (prod.toppings || [])) {
+            const subItems = top.subToppings || top.subtoppings || top.options || [];
+            if (subItems.length > 0) {
+              for (const sub of subItems) { if (sub.name) toppingNames.push(sub.name.toLowerCase()); }
+            } else if (top.name) {
+              toppingNames.push(top.name.toLowerCase());
+            }
+          }
+        }
+      }
+    }
+
+    // Productos primero: si hay truncamiento, se pierden los toppings (palabras genéricas
+    // que Whisper ya conoce) y no los nombres específicos del menú que sí necesitan bias.
+    const uniqueProducts = [...new Set(productNames)].join(', ');
+    const uniqueToppings = [...new Set(toppingNames)].join(', ');
+    const keywords = uniqueToppings ? `${uniqueProducts}, ${uniqueToppings}` : uniqueProducts;
+
+    const full = WHISPER_PROMPT_PREFIX + keywords;
+    // Truncar respetando el límite real de tokens de Whisper
+    return full.length > PROMPT_MAX_CHARS ? full.slice(0, PROMPT_MAX_CHARS) : full;
+  }
+
+  /**
+   * Devuelve el prompt precalculado para una ubicación.
+   * Si no existe en cache (menú no recibido aún), devuelve fallback genérico.
+   */
+  public getCachedPrompt(key: string): string {
+    if (this.promptCache.has(key)) return this.promptCache.get(key)!;
+    // Fallback: buscar cualquier prompt disponible
+    if (this.promptCache.size > 0) {
+      return this.promptCache.values().next().value!;
+    }
+    return WHISPER_PROMPT_PREFIX + 'hamburguesa, papas, refresco, bebida';
   }
 
   /**

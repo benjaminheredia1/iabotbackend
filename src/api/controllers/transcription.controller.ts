@@ -1,6 +1,4 @@
 import { Request, Response } from 'express';
-import * as fs from 'fs';
-import * as path from 'path';
 import { WhisperService } from '../../services/whisper';
 import { logger } from '../../utils/logger';
 import { NLP } from '../../core/nlp'; // <-- El cerebro
@@ -56,61 +54,9 @@ export class TranscriptionController {
       const temp = req.body.temperature || req.body.temperatura || req.query.temperature || undefined;
       const locationKey = req.body.locationKey || req.query.locationKey || 'latest';
       
-// Magia Contextual Dinámica: Buscar el archivo JSON y usarlo de diccionario local
-    let localPrompt = "hamburguesa, papas, refresco, bebida"; // fallback
-    try {
-      const contextsDir = path.join(process.cwd(), 'data', 'contexts');
-      // Buscar el archivo temporal JSON de ESTE local
-      const jsonPath = path.join(contextsDir, `menu_${locationKey}.json`);
-      
-      // Fallback: si no existe menu_latest.json, usar el primer menu_*.json disponible
-      let resolvedJsonPath = jsonPath;
-      if (!fs.existsSync(resolvedJsonPath)) {
-          const files = fs.readdirSync(contextsDir).filter(f => f.startsWith('menu_') && f.endsWith('.json'));
-          if (files.length > 0) resolvedJsonPath = path.join(contextsDir, files[0]);
-      }
-
-      if (fs.existsSync(resolvedJsonPath)) {
-          const rawJson = fs.readFileSync(resolvedJsonPath, 'utf-8');
-          const menuData = JSON.parse(rawJson);
-          const keywords: string[] = [];
-
-          // Mismo parser multi-formato que usa Orama
-          let categoriesToScan: any[] = [];
-          if (Array.isArray(menuData.categories)) {
-              categoriesToScan = menuData.categories;
-          } else if (Array.isArray(menuData.menu)) {
-              categoriesToScan = menuData.menu;
-          } else if (menuData.menu && Array.isArray(menuData.menu.categories)) {
-              categoriesToScan = menuData.menu.categories;
-          }
-
-          for (const cat of categoriesToScan) {
-              if (Array.isArray(cat.products)) {
-                  for (const prod of cat.products) {
-                      if (prod.name) keywords.push(prod.name.toLowerCase());
-                      const toppings = prod.toppings || [];
-                      for (const top of toppings) {
-                          const subItems = top.subToppings || top.subtoppings || top.options || [];
-                          if (subItems.length > 0) {
-                              for (const sub of subItems) { if (sub.name) keywords.push(sub.name.toLowerCase()); }
-                          } else if (top.name) {
-                              keywords.push(top.name.toLowerCase());
-                          }
-                      }
-                  }
-              }
-          }
-
-          if (keywords.length > 0) {
-              localPrompt = [...new Set(keywords)].join(', ');
-              const fname = path.basename(resolvedJsonPath);
-              logger.debug(`[Whisper] initial_prompt cargado desde ${fname}: ${localPrompt.slice(0, 80)}...`);
-          }
-      }
-    } catch (e) {
-        logger.warn(`No se pudo cargar el diccionario contexto JSON para ${locationKey}`);
-      }
+      // Obtener prompt precalculado desde el cache en memoria (sin lectura de disco)
+      const localPrompt = this.nlp.oramaMenuService.getCachedPrompt(locationKey);
+      logger.debug(`[Whisper] initial_prompt (cache): ${localPrompt.slice(0, 80)}...`);
 
       const text = await this.whisper.transcribe(audioBuffer, { 
         language: lang, 
