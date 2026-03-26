@@ -2,7 +2,6 @@ import { Request, Response } from 'express';
 import * as fs from 'fs';
 import * as path from 'path';
 import { logger } from '../../utils/logger';
-import { generateGbnf } from '../../utils/gbnf.generator';
 import { OramaMenuService } from '../../services/orama.service';
 
 export class WebhookController {
@@ -66,17 +65,7 @@ export class WebhookController {
       // Guardamos todo el payload para persistir el menú y sus datos
       fs.writeFileSync(menuFilePath, JSON.stringify(payload, null, 2), 'utf-8');
       logger.info(`Menú persistido correctamente en: ${menuFilePath}`);
-      
-      // Construir la gramática GBNF basada en los productos y guardarla a disco
-      const gbnfString = generateGbnf(payload);
-      const gbnfFileName = payload.clientId && payload.locationId 
-        ? `menu_c${payload.clientId}_l${payload.locationId}.gbnf` 
-        : `menu_latest.gbnf`;
-      const gbnfFilePath = path.join(contextsDir, gbnfFileName);
-      
-      fs.writeFileSync(gbnfFilePath, gbnfString, 'utf-8');
-      logger.info(`Reglas GBNF generadas y persistidas en: ${gbnfFilePath}`);
-      
+
       // Si tenemos Orama indexando en caliente, lo actualizamos también
       if (this.oramaService) {
         const key = payload.clientId && payload.locationId 
