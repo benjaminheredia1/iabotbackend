@@ -6,7 +6,6 @@ Thumbs.db/
 
 data/contexts/
 data/logs/
-data/contexts/
 
 # Modelos
 data/models/piper/voices/es_ar/*.onnx
