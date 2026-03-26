@@ -117,6 +117,28 @@ export class TranscriptionController {
         }
       }
 
+      // Parsear el carrito actual enviado por Flutter
+      let cartItems: Array<{ name: string; quantity: number }> = [];
+      try {
+        const rawCart = req.body.cartItems;
+        if (rawCart) {
+          const parsed = typeof rawCart === 'string' ? JSON.parse(rawCart) : rawCart;
+          if (Array.isArray(parsed)) cartItems = parsed;
+        }
+      } catch { /* si falla el parse, cartItems queda vacío y no se valida */ }
+
+      // Si es una acción de remove con productos identificados, filtrar los que
+      // realmente están en el carrito (validación contra el estado enviado por Flutter)
+      if (action === 'remove' && items.length > 0 && cartItems.length > 0) {
+        const itemsInCart = items.filter(item =>
+          cartItems.some(ci =>
+            (ci.name as string).toLowerCase().trim() === item.name.toLowerCase().trim()
+          )
+        );
+        // Reemplazar items por los que sí están en el carrito
+        items.splice(0, items.length, ...itemsInCart);
+      }
+
       let message = "";
       if (action === "add") {
         if (items.length > 0) {
@@ -130,7 +152,7 @@ export class TranscriptionController {
           const desc = items.map(i => `${i.quantity} ${i.name}`).join(' y ');
           message = `Entendido, quito ${desc} del carrito.`;
         } else {
-          message = "Entendido, quitaré todos los productos de tu carrito.";
+          message = "No encontré ese producto en tu carrito. ¿Puedes repetirlo?";
         }
       } else if (action === "confirm") {
         message = "Perfecto, tu pedido ha sido confirmado.";
