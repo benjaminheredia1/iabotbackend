@@ -2,6 +2,7 @@
 import { Router } from 'express';
 import multer from 'multer';
 import express from 'express';
+import { logger } from '../utils/logger';
 
 // Importación de Controladores y Servicios
 import { TranscriptionController } from './controllers/transcription.controller';
@@ -50,8 +51,26 @@ export const createApiRouter = (
   router.post('/transcribe/raw', express.raw({ type: '*/*', limit: '50mb' }), controller.handleRaw);
 
 
+  // --- RUTA DE TTS DIRECTO ---
+
+  // Sintetizar texto a audio sin pasar por Whisper
+  router.post('/speak', express.json(), async (req, res) => {
+    const { text } = req.body as { text?: string };
+    if (!text || typeof text !== 'string' || text.trim().length === 0) {
+      return res.status(400).json({ error: 'text is required' });
+    }
+    try {
+      const audio = piper ? await piper.generateAudioBase64(text.trim()) : '';
+      return res.json({ audio });
+    } catch (err) {
+      logger.error(`Error en /speak: ${err}`);
+      return res.status(500).json({ error: 'TTS generation failed' });
+    }
+  });
+
+
   // --- RUTAS DE WEBHOOKS ---
-  
+
   // Webhook para login de tótem
   router.post('/webhooks/totem-login', webhookController.handleTotemLogin);
 
