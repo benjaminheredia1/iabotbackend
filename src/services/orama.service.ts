@@ -24,6 +24,8 @@ export class OramaMenuService {
   private instances: Map<string, Orama<any>> = new Map();
   // Cache de prompts precalculados para evitar lectura de disco en cada request
   private promptCache: Map<string, string> = new Map();
+  // Cache de nombres de productos válidos por location (para validación whitelist post-NLP)
+  private validNames: Map<string, Set<string>> = new Map();
 
   constructor() {
     // Al inicializar el servicio podemos pre-cargar los json existentes
@@ -85,6 +87,8 @@ export class OramaMenuService {
         categoriesToScan = menuData.menu.categories;
       }
       
+      const validProductNames = new Set<string>();
+
       if (Array.isArray(categoriesToScan)) {
         for (const cat of categoriesToScan) {
           // Insertamos la categoría como entidad reconocible
@@ -106,6 +110,8 @@ export class OramaMenuService {
                 price: prod.price || 0,
                 description: prod.description || '',
               });
+              // Registrar nombre en whitelist de productos válidos
+              if (prod.name) validProductNames.add(prod.name.toLowerCase().trim());
 
               // Insertamos los toppings o modificadores
               if (prod.toppings && Array.isArray(prod.toppings)) {
@@ -138,8 +144,9 @@ export class OramaMenuService {
         }
       }
 
-      // Guardar la instancia compilada en nuestro diccionario Map
+      // Guardar la instancia compilada y el whitelist de nombres válidos
       this.instances.set(key, db);
+      this.validNames.set(key, validProductNames);
 
       // Precalcular y cachear el prompt para Whisper (evita lectura de disco por request)
       const prompt = this.buildPromptFromMenu(menuData);
@@ -206,6 +213,22 @@ export class OramaMenuService {
       return this.promptCache.values().next().value!;
     }
     return WHISPER_PROMPT_PREFIX + 'hamburguesa, papas, refresco, bebida';
+  }
+
+  /**
+   * Verifica si un nombre de producto existe en el menú real del local.
+   * Usado como whitelist post-NLP para descartar alucinaciones de Whisper.
+   * - Si no hay menú cargado para la key → retorna true (no filtrar, evitar falsos negativos)
+   * - Si hay menú → retorna true solo si el nombre coincide exactamente (case-insensitive)
+   */
+  public isValidProduct(key: string, name: string): boolean {
+    let names = this.validNames.get(key);
+    // Fallback: si no existe la key exacta, usar la primera disponible
+    if (!names && this.validNames.size > 0) {
+      names = this.validNames.values().next().value!;
+    }
+    if (!names) return true; // Sin menú cargado → no filtrar
+    return names.has(name.toLowerCase().trim());
   }
 
   /**

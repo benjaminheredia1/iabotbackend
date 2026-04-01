@@ -117,6 +117,18 @@ export class TranscriptionController {
         }
       }
 
+      // Whitelist post-NLP: descartar items cuyo nombre no exista en el menú real del local.
+      // Evita que alucinaciones de Whisper (ej: "zanahoria de chocolate caliente") pasen al carrito.
+      const invalidItems = items.filter(item =>
+        !this.nlp.oramaMenuService.isValidProduct(locationKey, item.name)
+      );
+      if (invalidItems.length > 0) {
+        logger.warn(`[Whitelist] Descartando ${invalidItems.length} item(s) no encontrado(s) en el menú: ${invalidItems.map((i: any) => `"${i.name}"`).join(', ')}`);
+        items.splice(0, items.length, ...items.filter((item: any) =>
+          this.nlp.oramaMenuService.isValidProduct(locationKey, item.name)
+        ));
+      }
+
       // Parsear el carrito actual enviado por Flutter
       let cartItems: Array<{ name: string; quantity: number }> = [];
       try {
