@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  las-vegas-api:
+    image: tu-usuario-dockerhub/whisper-transcription-server:latest
+    container_name: las-vegas-server
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      # 👇 Configuramos para que busque un Whisper externo
+      - WHISPER_AUTO_START=false
+      - WHISPER_URL=${WHISPER_URL}
+      - NODE_ENV=production
+    restart: unless-stopped
+    # volumes:
+    #   - ./data:/app/data # Opcional: si la app guarda audios o historial de BBDD en disco
